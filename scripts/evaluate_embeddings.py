@@ -29,7 +29,8 @@ DEFAULT_MODELS = [
     "intfloat/multilingual-e5-base",
 ]
 BGE_ZH_INSTRUCTION = "为这个句子生成表示以用于检索相关文章："
-VECTOR_WEIGHTS = [0.16, 0.24, 0.32, 0.40]
+RRF_K_VALUES = [20, 60]
+VECTOR_WEIGHTS = [1.0, 1.50, 2.0, 2.50]
 
 
 def load_queries(paths: list[Path]) -> list[dict[str, Any]]:
@@ -85,6 +86,7 @@ def score_metrics(
     recalls: list[float] = []
     reciprocal_ranks: list[float] = []
     keyword_hits: list[float] = []
+    first_ranks: list[int | None] = []
     for query, results in zip(queries, ranked_chunks):
         expected_docs = set(query["expected_docs"])
         returned_docs = [
@@ -100,6 +102,7 @@ def score_metrics(
             ),
             None,
         )
+        first_ranks.append(first_rank)
         reciprocal_ranks.append(1 / first_rank if first_rank else 0.0)
         combined = "\n".join(item["text"] for item in results[:k]).lower()
         keyword_hits.append(
@@ -114,6 +117,7 @@ def score_metrics(
         f"doc_recall_at_{k}": round(float(np.mean(recalls)), 4),
         "mrr": round(float(np.mean(reciprocal_ranks)), 4),
         f"keyword_hit_at_{k}": round(float(np.mean(keyword_hits)), 4),
+        "first_ranks": first_ranks,
     }
 
 
@@ -190,32 +194,37 @@ def evaluate_model(
     model_chunks = [
         {
             **chunk,
-            "embedding": document_vectors[index].tolist(),
+            "embedding": json.dumps(
+                document_vectors[index].tolist(),
+                separators=(",", ":"),
+            ),
             "embedding_source": source,
         }
         for index, chunk in enumerate(chunks)
     ]
     hybrid_seconds = 0.0
-    for vector_weight in VECTOR_WEIGHTS:
-        started = time.perf_counter()
-        hybrid_ranked: list[list[dict[str, Any]]] = []
-        for query, vector in zip(queries, query_vectors):
-            hybrid_ranked.append(
-                hybrid_search(
-                    model_chunks,
-                    query["question"],
-                    query_embedding=vector.tolist(),
-                    query_source=source,
-                    top_k=top_k,
-                    vector_weight=vector_weight,
+    for rrf_k in RRF_K_VALUES:
+        for vector_weight in VECTOR_WEIGHTS:
+            started = time.perf_counter()
+            hybrid_ranked: list[list[dict[str, Any]]] = []
+            for query, vector in zip(queries, query_vectors):
+                hybrid_ranked.append(
+                    hybrid_search(
+                        model_chunks,
+                        query["question"],
+                        query_embedding=vector.tolist(),
+                        query_source=source,
+                        top_k=top_k,
+                        rrf_k=rrf_k,
+                        vector_weight=vector_weight,
+                    )
                 )
-            )
-        elapsed = time.perf_counter() - started
-        hybrid_seconds += elapsed
-        hybrid_sweep[f"vector_weight_{vector_weight:.2f}"] = {
-            "seconds": round(elapsed, 3),
-            **score_metrics(queries, hybrid_ranked, k=top_k),
-        }
+            elapsed = time.perf_counter() - started
+            hybrid_seconds += elapsed
+            hybrid_sweep[f"rrf_{rrf_k}_vector_{vector_weight:.2f}"] = {
+                "seconds": round(elapsed, 3),
+                **score_metrics(queries, hybrid_ranked, k=top_k),
+            }
 
     return {
         "model": model_name,

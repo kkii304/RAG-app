@@ -104,6 +104,9 @@ class Settings:
     embedding_local_model: str = "BAAI/bge-small-zh-v1.5"
     embedding_local_device: str = "cpu"
     embedding_query_prefix: str = "为这个句子生成表示以用于检索相关文章："
+    retrieval_lexical_weight: float = 1.0
+    retrieval_vector_weight: float = 1.5
+    retrieval_rrf_k: int = 60
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -169,6 +172,13 @@ class Settings:
                 "EMBEDDING_QUERY_PREFIX",
                 "为这个句子生成表示以用于检索相关文章：",
             ).strip(),
+            retrieval_lexical_weight=float(
+                os.getenv("RETRIEVAL_LEXICAL_WEIGHT", "1.0")
+            ),
+            retrieval_vector_weight=float(
+                os.getenv("RETRIEVAL_VECTOR_WEIGHT", "1.5")
+            ),
+            retrieval_rrf_k=int(os.getenv("RETRIEVAL_RRF_K", "60")),
             collab_enabled=_env_bool("COLLAB_ENABLED", True),
             collab_port=int(os.getenv("COLLAB_PORT", "8090")),
             collab_ws_url=os.getenv("COLLAB_WS_URL", "").strip(),

@@ -79,6 +79,44 @@ def test_hybrid_search_can_rank_with_vector_signal():
     assert results[0]["vector_rank"] == 1
 
 
+def test_hybrid_rrf_keeps_dense_only_semantic_result():
+    chunks = [
+        {
+            "id": "lexical",
+            "document_id": "d1",
+            "document_name": "差旅制度.md",
+            "text": "差旅报销标准。",
+            "location": "全文",
+            "search_tokens": json.dumps(["差旅", "报销", "标准"]),
+            "embedding": json.dumps([0.0, 1.0]),
+            "embedding_source": "local_hash_v1",
+        },
+        {
+            "id": "semantic",
+            "document_id": "d2",
+            "document_name": "到账说明.md",
+            "text": "审批后三个工作日到账。",
+            "location": "全文",
+            "search_tokens": json.dumps(["审批", "工作日", "到账"]),
+            "embedding": json.dumps([1.0, 0.0]),
+            "embedding_source": "local_hash_v1",
+        },
+    ]
+
+    results = hybrid_search(
+        chunks,
+        "差旅报销",
+        query_embedding=[1.0, 0.0],
+        query_source="local_hash_v1",
+        top_k=2,
+    )
+
+    semantic = next(item for item in results if item["id"] == "semantic")
+    assert semantic["vector_rank"] == 1
+    assert semantic["term_coverage"] == 0
+    assert semantic["score"] > 0
+
+
 def test_rag_acronym_survives_generic_question_wording():
     chunks = [
         {

@@ -4,7 +4,7 @@ import json
 import math
 import re
 from collections import Counter
-from typing import Any
+from typing import Any, Literal
 
 from .embeddings import LOCAL_SOURCE, cosine_similarity, local_embedding
 from .text import tokenize
@@ -165,13 +165,21 @@ def hybrid_search(
     query_embedding: list[float] | None = None,
     query_source: str = LOCAL_SOURCE,
     top_k: int = 8,
-    vector_weight: float = 0.16,
+    fusion_mode: Literal["rrf", "weighted"] = "rrf",
+    lexical_weight: float = 1.0,
+    vector_weight: float = 1.5,
+    rrf_k: int = 60,
+    weighted_vector_weight: float = 0.16,
 ) -> list[dict[str, Any]]:
+    lexical_weight = max(0.0, lexical_weight)
+    vector_weight = max(0.0, vector_weight)
+    rrf_k = max(1, rrf_k)
     query_tokens = significant_query_tokens(question)
+    candidate_k = max(top_k * 2, 30)
     lexical = bm25_search(
         chunks,
         question,
-        top_k=max(top_k * 4, 30),
+        top_k=candidate_k,
         query_tokens=query_tokens,
     )
     lexical_rank = {item["id"]: rank for rank, item in enumerate(lexical, start=1)}
@@ -200,16 +208,17 @@ def hybrid_search(
         if score > 0:
             vector_scored.append((score, chunk))
     vector_scored.sort(key=lambda item: item[0], reverse=True)
+    vector_candidates = vector_scored[:candidate_k]
     vector_rank = {
-        item[1]["id"]: rank for rank, item in enumerate(vector_scored[: max(top_k * 4, 30)], start=1)
+        item[1]["id"]: rank for rank, item in enumerate(vector_candidates, start=1)
     }
 
     merged: dict[str, dict[str, Any]] = {}
     for item in lexical:
         merged[item["id"]] = dict(item)
-    for score, item in vector_scored:
+    for score, item in vector_candidates:
         merged.setdefault(item["id"], dict(item))
-    vector_scores = {item["id"]: score for score, item in vector_scored}
+    vector_scores = {item["id"]: score for score, item in vector_candidates}
     max_lexical = max(lexical_scores.values(), default=0.0)
     max_vector = max(vector_scores.values(), default=0.0)
     total_query_weight = sum(_term_weight(token) for token in query_tokens) or 1.0
@@ -240,26 +249,45 @@ def hybrid_search(
             if max_vector
             else 0.0
         )
-        score = (
-            lexical_normalized * 0.62
-            + coverage * 0.24
-            + title_coverage * 0.18
-            + vector_normalized * vector_weight
-        )
-        if coverage == 0 and query_tokens:
-            score -= 0.12
+        if fusion_mode == "weighted":
+            score = (
+                lexical_normalized * 0.62
+                + coverage * 0.24
+                + title_coverage * 0.18
+                + vector_normalized * weighted_vector_weight
+            )
+            if coverage == 0 and query_tokens:
+                score -= 0.12
+        else:
+            lexical_rrf = lexical_rank.get(item["id"])
+            vector_rrf = vector_rank.get(item["id"])
+            score = (
+                (
+                    lexical_weight / (rrf_k + lexical_rrf)
+                    if lexical_rrf
+                    else 0.0
+                )
+                + (
+                    vector_weight / (rrf_k + vector_rrf)
+                    if vector_rrf
+                    else 0.0
+                )
+                + coverage * 0.01
+                + title_coverage * 0.01
+            )
         item["score"] = round(max(score, 0.0), 8)
         item["lexical_rank"] = lexical_rank.get(item["id"])
         item["vector_rank"] = vector_rank.get(item["id"])
+        item["lexical_score"] = round(
+            lexical_scores.get(item["id"], 0.0),
+            8,
+        )
+        item["vector_score"] = round(
+            vector_scores.get(item["id"], 0.0),
+            8,
+        )
         item["term_coverage"] = round(coverage, 4)
         reranked.append(item)
     reranked.sort(key=lambda item: item["score"], reverse=True)
-    max_coverage = max((item.get("term_coverage", 0.0) for item in reranked), default=0.0)
-    if max_coverage > 0:
-        reranked = [
-            item
-            for item in reranked
-            if item.get("term_coverage", 0.0) > 0 or item.get("lexical_rank")
-        ]
     return reranked[:top_k]
 

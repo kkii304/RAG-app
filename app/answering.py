@@ -131,6 +131,9 @@ def prepare_answer_context(
             query_embedding=query_embedding,
             query_source=embedding.source,
             top_k=candidate_k,
+            lexical_weight=settings.retrieval_lexical_weight,
+            vector_weight=settings.retrieval_vector_weight,
+            rrf_k=settings.retrieval_rrf_k,
         )
         if query_index == 0:
             query_weight = 2.0
