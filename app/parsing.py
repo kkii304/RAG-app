@@ -18,8 +18,6 @@ from .ocr import OcrUnavailable
 
 
 MAX_UNITS_PER_FILE = 20_000
-CHUNK_SIZE = 900
-CHUNK_OVERLAP = 140
 MAX_IMAGE_DIMENSION = 20_000
 
 OcrFunction = Callable[[Path], str]
@@ -29,9 +27,12 @@ OcrFunction = Callable[[Path], str]
 class ParsedUnit:
     text: str
     location: str
+    unit_type: str = "text"
+    heading_path: tuple[str, ...] = ()
     page_number: int | None = None
     slide_number: int | None = None
     sheet_name: str | None = None
+    embedding_text: str | None = None
 
 
 @dataclass
@@ -71,6 +72,7 @@ def _parse_pdf(path: Path, ocr_func: OcrFunction | None, max_ocr_pages: int) -> 
                 ParsedUnit(
                     text=text,
                     location=f"第 {page_index} 页",
+                    unit_type="page",
                     page_number=page_index,
                 )
             )
@@ -103,6 +105,7 @@ def _parse_pdf(path: Path, ocr_func: OcrFunction | None, max_ocr_pages: int) -> 
                             ParsedUnit(
                                 text=text,
                                 location=f"第 {page_index} 页（OCR）",
+                                unit_type="page",
                                 page_number=page_index,
                             )
                         )
@@ -125,21 +128,42 @@ def _parse_pdf(path: Path, ocr_func: OcrFunction | None, max_ocr_pages: int) -> 
     return result
 
 
+def _docx_heading_level(style_name: str) -> int | None:
+    normalized = normalize_text(style_name).lower()
+    if normalized in {"title", "标题"}:
+        return 1
+    match = re.search(r"(?:heading|标题)\s*([1-6])", normalized)
+    return int(match.group(1)) if match else None
+
+
 def _parse_docx(path: Path) -> ParseResult:
     document = DocxDocument(str(path))
     result = ParseResult()
     paragraph_index = 0
+    heading_stack: list[str] = []
     for paragraph in document.paragraphs:
         paragraph_index += 1
         text = normalize_text(paragraph.text)
         if not text:
             continue
         style = paragraph.style.name if paragraph.style else ""
-        prefix = f"{style}：" if style and style.lower().startswith("heading") else ""
+        heading_level = _docx_heading_level(style)
+        if heading_level is not None:
+            heading_stack = heading_stack[: heading_level - 1]
+            while len(heading_stack) < heading_level - 1:
+                heading_stack.append("")
+            heading_stack.append(text)
+            heading_path = tuple(value for value in heading_stack if value)
+            unit_type = "heading"
+        else:
+            heading_path = tuple(value for value in heading_stack if value)
+            unit_type = "paragraph"
         result.units.append(
             ParsedUnit(
-                text=f"{prefix}{text}",
+                text=text,
                 location=f"段落 {paragraph_index}",
+                unit_type=unit_type,
+                heading_path=heading_path,
             )
         )
         _ensure_unit_limit(result.units)
@@ -155,6 +179,10 @@ def _parse_docx(path: Path) -> ParseResult:
                 ParsedUnit(
                     text="\n".join(rows),
                     location=f"表格 {table_index}",
+                    unit_type="table",
+                    heading_path=tuple(
+                        value for value in heading_stack if value
+                    ),
                 )
             )
         _ensure_unit_limit(result.units)
@@ -169,6 +197,13 @@ def _parse_pptx(path: Path) -> ParseResult:
     result = ParseResult()
     for slide_index, slide in enumerate(presentation.slides, start=1):
         parts: list[str] = []
+        title_shape = slide.shapes.title
+        slide_title = (
+            normalize_text(title_shape.text)
+            if title_shape is not None and getattr(title_shape, "has_text_frame", False)
+            else ""
+        )
+        heading_path = (slide_title,) if slide_title else ()
         for shape in slide.shapes:
             if getattr(shape, "has_text_frame", False):
                 text = normalize_text(shape.text)
@@ -184,6 +219,8 @@ def _parse_pptx(path: Path) -> ParseResult:
                 ParsedUnit(
                     text="\n".join(parts),
                     location=f"第 {slide_index} 页幻灯片",
+                    unit_type="slide",
+                    heading_path=heading_path,
                     slide_number=slide_index,
                 )
             )
@@ -194,6 +231,8 @@ def _parse_pptx(path: Path) -> ParseResult:
                     ParsedUnit(
                         text=notes,
                         location=f"第 {slide_index} 页演讲者备注",
+                        unit_type="slide_notes",
+                        heading_path=heading_path,
                         slide_number=slide_index,
                     )
                 )
@@ -232,6 +271,8 @@ def _parse_xlsx(path: Path) -> ParseResult:
                         ParsedUnit(
                             text="\n".join(buffer),
                             location=f"工作表 {sheet.title} 第 {block_start}-{row_index} 行",
+                            unit_type="row_block",
+                            heading_path=(sheet.title,),
                             sheet_name=sheet.title,
                         )
                     )
@@ -243,6 +284,8 @@ def _parse_xlsx(path: Path) -> ParseResult:
                     ParsedUnit(
                         text="\n".join(buffer),
                         location=f"工作表 {sheet.title} 第 {block_start}-{block_start + len(buffer) - 1} 行",
+                        unit_type="row_block",
+                        heading_path=(sheet.title,),
                         sheet_name=sheet.title,
                     )
                 )
@@ -280,6 +323,7 @@ def _parse_csv(path: Path) -> ParseResult:
                 ParsedUnit(
                     text="\n".join(buffer),
                     location=f"第 {block_start}-{row_index} 行",
+                    unit_type="row_block",
                 )
             )
             buffer = []
@@ -290,6 +334,7 @@ def _parse_csv(path: Path) -> ParseResult:
             ParsedUnit(
                 text="\n".join(buffer),
                 location=f"第 {block_start}-{block_start + len(buffer) - 1} 行",
+                unit_type="row_block",
             )
         )
     if not result.units:
@@ -297,11 +342,19 @@ def _parse_csv(path: Path) -> ParseResult:
     return result
 
 
-def _parse_text(path: Path) -> ParseResult:
+def _parse_text(path: Path, ext: str) -> ParseResult:
     text = normalize_text(_decode_text(path))
     if not text:
         raise ValueError("文本文件为空")
-    return ParseResult(units=[ParsedUnit(text=text, location="全文")])
+    return ParseResult(
+        units=[
+            ParsedUnit(
+                text=text,
+                location="全文",
+                unit_type="markdown" if ext == ".md" else "text",
+            )
+        ]
+    )
 
 
 def _parse_image(path: Path, ocr_func: OcrFunction | None) -> ParseResult:
@@ -331,7 +384,7 @@ def _parse_image(path: Path, ocr_func: OcrFunction | None) -> ParseResult:
     if not text:
         raise ValueError("图片 OCR 未识别出文字")
     return ParseResult(
-        units=[ParsedUnit(text=text, location="图片全文（OCR）")],
+        units=[ParsedUnit(text=text, location="图片全文（OCR）", unit_type="image")],
         warnings=["内容由 OCR 识别，可能存在少量字符误差"],
     )
 
@@ -355,42 +408,8 @@ def parse_file(
     if ext == ".csv":
         return _parse_csv(path)
     if ext in {".txt", ".md"}:
-        return _parse_text(path)
+        return _parse_text(path, ext)
     if ext in {".png", ".jpg", ".jpeg", ".webp"}:
         return _parse_image(path, ocr_func)
     raise ValueError(f"暂不支持 {ext} 格式")
-
-
-def _split_oversized(text: str) -> list[str]:
-    if len(text) <= CHUNK_SIZE:
-        return [text]
-    pieces: list[str] = []
-    start = 0
-    while start < len(text):
-        end = min(start + CHUNK_SIZE, len(text))
-        if end < len(text):
-            candidate = text.rfind("\n", start + CHUNK_SIZE // 2, end)
-            if candidate > start:
-                end = candidate
-        pieces.append(text[start:end].strip())
-        if end >= len(text):
-            break
-        start = max(end - CHUNK_OVERLAP, start + 1)
-    return [piece for piece in pieces if piece]
-
-
-def chunk_units(result: ParseResult) -> list[ParsedUnit]:
-    chunks: list[ParsedUnit] = []
-    for unit in result.units:
-        for piece in _split_oversized(unit.text):
-            chunks.append(
-                ParsedUnit(
-                    text=piece,
-                    location=unit.location,
-                    page_number=unit.page_number,
-                    slide_number=unit.slide_number,
-                    sheet_name=unit.sheet_name,
-                )
-            )
-    return chunks
 

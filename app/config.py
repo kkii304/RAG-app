@@ -94,6 +94,9 @@ class Settings:
     trusted_proxy_headers: bool
     max_upload_bytes: int
     model_encryption_key: str
+    chunk_strategy: str = "recursive_v2"
+    chunk_size: int = 700
+    chunk_overlap: int = 100
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -175,6 +178,9 @@ class Settings:
                 float(os.getenv("MAX_UPLOAD_MB", "100")) * 1024 * 1024
             ),
             model_encryption_key=os.getenv("MODEL_ENCRYPTION_KEY", "").strip(),
+            chunk_strategy=os.getenv("CHUNK_STRATEGY", "recursive_v2").strip(),
+            chunk_size=int(os.getenv("CHUNK_SIZE", "700")),
+            chunk_overlap=int(os.getenv("CHUNK_OVERLAP", "100")),
         )
 
     def ensure_directories(self) -> None:

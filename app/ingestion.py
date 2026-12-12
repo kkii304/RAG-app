@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Any
 
+from .chunking import ChunkConfig, chunk_units
 from .classification import classify_document
 from .config import Settings
 from .db import Database, new_id
@@ -19,7 +20,7 @@ from .file_types import (
     ARCHIVE_MAX_FILES,
     FILE_LIMITS,
 )
-from .parsing import chunk_units, parse_file
+from .parsing import ParseResult, parse_file
 from .ocr import ocr_image
 from .storage import get_storage
 from .text import tokenize
@@ -152,6 +153,51 @@ def file_sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _prepare_chunk_rows(
+    *,
+    parsed: ParseResult,
+    settings: Settings,
+    kb_id: str,
+    display_name: str,
+    ext: str,
+) -> list[dict[str, Any]]:
+    config = ChunkConfig(
+        strategy=settings.chunk_strategy,
+        chunk_size=settings.chunk_size,
+        chunk_overlap=settings.chunk_overlap,
+    )
+    units = chunk_units(
+        parsed,
+        document_name=display_name,
+        ext=ext,
+        config=config,
+    )
+    rows: list[dict[str, Any]] = []
+    for index, unit in enumerate(units):
+        embedding_text = unit.embedding_text or (
+            f"{display_name}\n{unit.location}\n{unit.text}"
+        )
+        rows.append(
+            {
+                "id": new_id(),
+                "kb_id": kb_id,
+                "chunk_index": index,
+                "text": unit.text,
+                "location": unit.location,
+                "page_number": unit.page_number,
+                "slide_number": unit.slide_number,
+                "sheet_name": unit.sheet_name,
+                "heading_path": " > ".join(unit.heading_path),
+                "chunk_kind": unit.unit_type,
+                "chunk_strategy": config.strategy,
+                "chunk_config_hash": config.config_hash,
+                "embedding_text": embedding_text,
+                "search_tokens": tokenize(embedding_text),
+            }
+        )
+    return rows
+
+
 def ingest_path(
     *,
     database: Database,
@@ -203,25 +249,17 @@ def ingest_path(
                 ocr_func=lambda image_path: ocr_image(image_path, settings),
                 max_ocr_pages=settings.ocr_max_pages,
             )
-        units = chunk_units(parsed)
-        chunk_rows = []
-        for index, unit in enumerate(units):
-            chunk_rows.append(
-                {
-                    "id": new_id(),
-                    "kb_id": kb_id,
-                    "chunk_index": index,
-                    "text": unit.text,
-                    "location": unit.location,
-                    "page_number": unit.page_number,
-                    "slide_number": unit.slide_number,
-                    "sheet_name": unit.sheet_name,
-                    "search_tokens": tokenize(
-                        f"{display_name}\n{unit.location}\n{unit.text}"
-                    ),
-                }
-            )
-        embeddings = embed_texts([row["text"] for row in chunk_rows], settings)
+        chunk_rows = _prepare_chunk_rows(
+            parsed=parsed,
+            settings=settings,
+            kb_id=kb_id,
+            display_name=display_name,
+            ext=ext,
+        )
+        embeddings = embed_texts(
+            [row["embedding_text"] for row in chunk_rows],
+            settings,
+        )
         if embeddings.warning:
             parsed.warnings.append(embeddings.warning)
         for row, vector in zip(chunk_rows, embeddings.vectors):
@@ -354,25 +392,17 @@ def reprocess_document(
                 ocr_func=lambda image_path: ocr_image(image_path, settings),
                 max_ocr_pages=settings.ocr_max_pages,
             )
-        units = chunk_units(parsed)
-        chunk_rows = []
-        for index, unit in enumerate(units):
-            chunk_rows.append(
-                {
-                    "id": new_id(),
-                    "kb_id": kb_id,
-                    "chunk_index": index,
-                    "text": unit.text,
-                    "location": unit.location,
-                    "page_number": unit.page_number,
-                    "slide_number": unit.slide_number,
-                    "sheet_name": unit.sheet_name,
-                    "search_tokens": tokenize(
-                        f"{document['name']}\n{unit.location}\n{unit.text}"
-                    ),
-                }
-            )
-        embeddings = embed_texts([row["text"] for row in chunk_rows], settings)
+        chunk_rows = _prepare_chunk_rows(
+            parsed=parsed,
+            settings=settings,
+            kb_id=kb_id,
+            display_name=document["name"],
+            ext=document["ext"],
+        )
+        embeddings = embed_texts(
+            [row["embedding_text"] for row in chunk_rows],
+            settings,
+        )
         if embeddings.warning:
             parsed.warnings.append(embeddings.warning)
         for row, vector in zip(chunk_rows, embeddings.vectors):

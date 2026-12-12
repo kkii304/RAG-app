@@ -121,6 +121,10 @@ CREATE TABLE IF NOT EXISTS chunks (
     page_number INTEGER,
     slide_number INTEGER,
     sheet_name TEXT,
+    heading_path TEXT NOT NULL DEFAULT '',
+    chunk_kind TEXT NOT NULL DEFAULT 'text',
+    chunk_strategy TEXT NOT NULL DEFAULT 'legacy',
+    chunk_config_hash TEXT NOT NULL DEFAULT '',
     search_tokens TEXT NOT NULL,
     embedding TEXT NOT NULL DEFAULT '[]',
     embedding_source TEXT NOT NULL DEFAULT 'local_hash_v1',
@@ -423,6 +427,22 @@ class Database:
                     "ALTER TABLE collab_comments "
                     "ADD COLUMN IF NOT EXISTS parent_id TEXT"
                 )
+                conn.execute(
+                    "ALTER TABLE chunks ADD COLUMN IF NOT EXISTS "
+                    "heading_path TEXT NOT NULL DEFAULT ''"
+                )
+                conn.execute(
+                    "ALTER TABLE chunks ADD COLUMN IF NOT EXISTS "
+                    "chunk_kind TEXT NOT NULL DEFAULT 'text'"
+                )
+                conn.execute(
+                    "ALTER TABLE chunks ADD COLUMN IF NOT EXISTS "
+                    "chunk_strategy TEXT NOT NULL DEFAULT 'legacy'"
+                )
+                conn.execute(
+                    "ALTER TABLE chunks ADD COLUMN IF NOT EXISTS "
+                    "chunk_config_hash TEXT NOT NULL DEFAULT ''"
+                )
             conn.commit()
 
     def ping(self) -> bool:
@@ -472,6 +492,22 @@ class Database:
     @staticmethod
     def _migrate_chunks(conn: sqlite3.Connection) -> None:
         columns = {row["name"] for row in conn.execute("PRAGMA table_info(chunks)").fetchall()}
+        if "heading_path" not in columns:
+            conn.execute(
+                "ALTER TABLE chunks ADD COLUMN heading_path TEXT NOT NULL DEFAULT ''"
+            )
+        if "chunk_kind" not in columns:
+            conn.execute(
+                "ALTER TABLE chunks ADD COLUMN chunk_kind TEXT NOT NULL DEFAULT 'text'"
+            )
+        if "chunk_strategy" not in columns:
+            conn.execute(
+                "ALTER TABLE chunks ADD COLUMN chunk_strategy TEXT NOT NULL DEFAULT 'legacy'"
+            )
+        if "chunk_config_hash" not in columns:
+            conn.execute(
+                "ALTER TABLE chunks ADD COLUMN chunk_config_hash TEXT NOT NULL DEFAULT ''"
+            )
         if "embedding" not in columns:
             conn.execute("ALTER TABLE chunks ADD COLUMN embedding TEXT NOT NULL DEFAULT '[]'")
         if "embedding_source" not in columns:
@@ -2036,9 +2072,10 @@ class Database:
             conn.execute("DELETE FROM chunks WHERE document_id = ?", (document_id,))
             conn.executemany(
                 "INSERT INTO chunks(id, document_id, kb_id, chunk_index, text, location, "
-                "page_number, slide_number, sheet_name, search_tokens, embedding, "
+                "page_number, slide_number, sheet_name, heading_path, chunk_kind, "
+                "chunk_strategy, chunk_config_hash, search_tokens, embedding, "
                 "embedding_source, created_at) "
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 [
                     (
                         chunk["id"],
@@ -2050,6 +2087,10 @@ class Database:
                         chunk.get("page_number"),
                         chunk.get("slide_number"),
                         chunk.get("sheet_name"),
+                        chunk.get("heading_path", ""),
+                        chunk.get("chunk_kind", "text"),
+                        chunk.get("chunk_strategy", "legacy"),
+                        chunk.get("chunk_config_hash", ""),
                         json.dumps(chunk["search_tokens"], ensure_ascii=False),
                         json.dumps(chunk.get("embedding", []), separators=(",", ":")),
                         chunk.get("embedding_source", "local_hash_v1"),
