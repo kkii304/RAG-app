@@ -192,6 +192,7 @@ def _prepare_chunk_rows(
                 "chunk_strategy": config.strategy,
                 "chunk_config_hash": config.config_hash,
                 "embedding_text": embedding_text,
+                "parent_text": unit.parent_text or "",
                 "search_tokens": tokenize(embedding_text),
             }
         )

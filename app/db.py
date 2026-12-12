@@ -125,6 +125,7 @@ CREATE TABLE IF NOT EXISTS chunks (
     chunk_kind TEXT NOT NULL DEFAULT 'text',
     chunk_strategy TEXT NOT NULL DEFAULT 'legacy',
     chunk_config_hash TEXT NOT NULL DEFAULT '',
+    parent_text TEXT NOT NULL DEFAULT '',
     search_tokens TEXT NOT NULL,
     embedding TEXT NOT NULL DEFAULT '[]',
     embedding_source TEXT NOT NULL DEFAULT 'local_hash_v1',
@@ -443,6 +444,10 @@ class Database:
                     "ALTER TABLE chunks ADD COLUMN IF NOT EXISTS "
                     "chunk_config_hash TEXT NOT NULL DEFAULT ''"
                 )
+                conn.execute(
+                    "ALTER TABLE chunks ADD COLUMN IF NOT EXISTS "
+                    "parent_text TEXT NOT NULL DEFAULT ''"
+                )
             conn.commit()
 
     def ping(self) -> bool:
@@ -507,6 +512,10 @@ class Database:
         if "chunk_config_hash" not in columns:
             conn.execute(
                 "ALTER TABLE chunks ADD COLUMN chunk_config_hash TEXT NOT NULL DEFAULT ''"
+            )
+        if "parent_text" not in columns:
+            conn.execute(
+                "ALTER TABLE chunks ADD COLUMN parent_text TEXT NOT NULL DEFAULT ''"
             )
         if "embedding" not in columns:
             conn.execute("ALTER TABLE chunks ADD COLUMN embedding TEXT NOT NULL DEFAULT '[]'")
@@ -2073,9 +2082,9 @@ class Database:
             conn.executemany(
                 "INSERT INTO chunks(id, document_id, kb_id, chunk_index, text, location, "
                 "page_number, slide_number, sheet_name, heading_path, chunk_kind, "
-                "chunk_strategy, chunk_config_hash, search_tokens, embedding, "
+                "chunk_strategy, chunk_config_hash, parent_text, search_tokens, embedding, "
                 "embedding_source, created_at) "
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 [
                     (
                         chunk["id"],
@@ -2091,6 +2100,7 @@ class Database:
                         chunk.get("chunk_kind", "text"),
                         chunk.get("chunk_strategy", "legacy"),
                         chunk.get("chunk_config_hash", ""),
+                        chunk.get("parent_text", ""),
                         json.dumps(chunk["search_tokens"], ensure_ascii=False),
                         json.dumps(chunk.get("embedding", []), separators=(",", ":")),
                         chunk.get("embedding_source", "local_hash_v1"),

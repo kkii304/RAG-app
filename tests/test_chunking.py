@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from docx import Document
+from openpyxl import Workbook
 import pytest
 
 from app.chunking import ChunkConfig, chunk_units
@@ -21,6 +22,49 @@ def test_docx_parser_tracks_heading_hierarchy(tmp_path):
     assert parsed.units[1].heading_path == ("项目计划", "预算")
     assert parsed.units[2].heading_path == ("项目计划", "预算")
     assert parsed.units[2].location == "段落 3"
+
+
+def test_docx_preserves_body_and_table_order(tmp_path):
+    path = tmp_path / "ordered.docx"
+    document = Document()
+    document.add_heading("预算", level=1)
+    document.add_paragraph("表格之前。")
+    table = document.add_table(rows=2, cols=2)
+    table.cell(0, 0).text = "项目"
+    table.cell(0, 1).text = "金额"
+    table.cell(1, 0).text = "服务器"
+    table.cell(1, 1).text = "120000"
+    document.add_paragraph("表格之后。")
+    document.save(path)
+
+    parsed = parse_file(path, ".docx")
+
+    assert [unit.unit_type for unit in parsed.units] == [
+        "heading",
+        "paragraph",
+        "table",
+        "paragraph",
+    ]
+    assert parsed.units[2].table_header == "项目 | 金额"
+    assert parsed.units[2].text == "服务器 | 120000"
+    assert parsed.units[3].text == "表格之后。"
+
+
+def test_xlsx_parser_keeps_header_for_each_row_block(tmp_path):
+    path = tmp_path / "budget.xlsx"
+    workbook = Workbook()
+    sheet = workbook.active
+    sheet.title = "预算"
+    sheet.append(["项目", "金额"])
+    for index in range(35):
+        sheet.append([f"项目{index + 1}", index + 1])
+    workbook.save(path)
+
+    parsed = parse_file(path, ".xlsx")
+
+    assert len(parsed.units) == 2
+    assert all(unit.table_header == "第 1 行：项目 | 金额" for unit in parsed.units)
+    assert all("项目 | 金额" not in unit.text for unit in parsed.units)
 
 
 def test_short_paragraphs_merge_within_one_heading():
@@ -114,6 +158,57 @@ def test_table_is_not_merged_with_body_paragraph():
     assert chunks[1].unit_type == "table_chunk"
     assert "服务器 | 120000" in chunks[1].text
     assert "预算说明" not in chunks[1].text
+
+
+def test_every_split_table_chunk_repeats_header():
+    result = ParseResult(
+        units=[
+            ParsedUnit(
+                text="\n".join(f"第 {index + 2} 行：项目{index} | {index}" for index in range(20)),
+                location="表格 1",
+                unit_type="table",
+                heading_path=("预算",),
+                table_header="项目 | 金额",
+            )
+        ]
+    )
+
+    chunks = chunk_units(
+        result,
+        document_name="预算.docx",
+        ext=".docx",
+        config=ChunkConfig(chunk_size=100, chunk_overlap=15),
+    )
+
+    assert len(chunks) > 1
+    assert all(chunk.text.startswith("项目 | 金额\n") for chunk in chunks)
+    assert all(len(chunk.text) <= 100 for chunk in chunks)
+
+
+def test_parent_context_is_bounded_and_available():
+    text = "".join(f"第 {index + 1} 句话。" for index in range(800))
+    result = ParseResult(
+        units=[
+            ParsedUnit(
+                text=text,
+                location="全文",
+                unit_type="text",
+                heading_path=("长文档",),
+            )
+        ]
+    )
+
+    chunks = chunk_units(
+        result,
+        document_name="长文档.txt",
+        ext=".txt",
+        config=ChunkConfig(chunk_size=200, chunk_overlap=30),
+    )
+
+    assert len(chunks) > 1
+    assert all(chunk.parent_text for chunk in chunks)
+    assert all(len(chunk.parent_text) <= 2_400 for chunk in chunks)
+    assert all(len(chunk.parent_text) > len(chunk.text) for chunk in chunks)
 
 
 def test_long_text_splits_at_sentence_boundaries_within_size_limit():

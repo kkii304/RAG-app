@@ -14,7 +14,8 @@ from langchain_text_splitters import (
 from .parsing import ParseResult, ParsedUnit
 
 
-CHUNK_STRATEGY = "recursive_v2"
+CHUNK_STRATEGY = "recursive_v3"
+PARENT_CONTEXT_SIZE = 2_400
 CHUNK_SEPARATORS = [
     "\n\n",
     "\n",
@@ -77,6 +78,7 @@ class _Section:
     units: list[tuple[int, int, ParsedUnit]] = field(default_factory=list)
     heading_path: tuple[str, ...] = ()
     category: str = "content"
+    table_header: str | None = None
 
     @property
     def first_unit(self) -> ParsedUnit | None:
@@ -143,6 +145,7 @@ def _build_sections(units: list[ParsedUnit]) -> list[_Section]:
             current = _Section(
                 heading_path=unit.heading_path,
                 category=_group_category(unit),
+                table_header=unit.table_header,
             )
             sections.append(current)
             current_key = key
@@ -165,35 +168,47 @@ def _paragraph_range(locations: list[str]) -> str | None:
 
 
 def _sheet_row_range(locations: list[str]) -> str | None:
-    parsed: list[tuple[str, int, int]] = []
+    parsed: list[tuple[str, int, int, int | None]] = []
     for value in locations:
-        match = re.fullmatch(r"(工作表\s+.+?\s+第\s+)(\d+)(?:-(\d+))?(\s+行)", value)
+        match = re.fullmatch(
+            r"(工作表\s+.+?\s+第\s+)(\d+)(?:、(\d+)-(\d+))?(\s+行)",
+            value,
+        )
         if match is None:
             return None
-        start = int(match.group(2))
-        end = int(match.group(3) or start)
-        parsed.append((match.group(1), start, end))
-    if not parsed or len({prefix for prefix, _, _ in parsed}) != 1:
+        header = int(match.group(2))
+        start = int(match.group(3) or header)
+        end = int(match.group(4) or start)
+        parsed.append((match.group(1), header, start, end))
+    if not parsed or len({prefix for prefix, _, _, _ in parsed}) != 1:
         return None
     prefix = parsed[0][0]
-    first = min(start for _, start, _ in parsed)
-    last = max(end for _, _, end in parsed)
-    suffix = " 行"
-    return f"{prefix}{first}-{last}{suffix}"
+    headers = {header for _, header, _, _ in parsed}
+    data_start = min(start for _, _, start, _ in parsed)
+    last = max(end for _, _, _, end in parsed)
+    if len(headers) == 1 and data_start != next(iter(headers)):
+        return f"{prefix}{next(iter(headers))}、{data_start}-{last} 行"
+    return f"{prefix}{min(headers)}-{last} 行"
 
 
 def _csv_row_range(locations: list[str]) -> str | None:
-    parsed: list[tuple[int, int]] = []
+    parsed: list[tuple[int, int, int]] = []
     for value in locations:
-        match = re.fullmatch(r"第\s+(\d+)(?:-(\d+))?\s+行", value)
+        match = re.fullmatch(r"第\s+(\d+)(?:、(\d+)-(\d+))?\s+行", value)
         if match is None:
             return None
-        start = int(match.group(1))
-        end = int(match.group(2) or start)
-        parsed.append((start, end))
+        header = int(match.group(1))
+        start = int(match.group(2) or header)
+        end = int(match.group(3) or start)
+        parsed.append((header, start, end))
     if not parsed:
         return None
-    return f"第 {min(start for start, _ in parsed)}-{max(end for _, end in parsed)} 行"
+    headers = {header for header, _, _ in parsed}
+    data_start = min(start for _, start, _ in parsed)
+    last = max(end for _, _, end in parsed)
+    if len(headers) == 1 and data_start != next(iter(headers)):
+        return f"第 {next(iter(headers))}、{data_start}-{last} 行"
+    return f"第 {min(headers)}-{last} 行"
 
 
 def _merge_locations(units: list[ParsedUnit]) -> str:
@@ -247,28 +262,61 @@ def _embedding_text(
     return "\n".join(part for part in parts if part)
 
 
+def _parent_context(
+    section: _Section,
+    *,
+    start: int,
+    end: int,
+) -> str:
+    header = section.table_header or ""
+    if len(section.text) <= PARENT_CONTEXT_SIZE:
+        return "\n".join(part for part in (header, section.text) if part)
+    center = (start + end) // 2
+    left = max(0, center - PARENT_CONTEXT_SIZE // 2)
+    right = min(len(section.text), left + PARENT_CONTEXT_SIZE)
+    left = max(0, right - PARENT_CONTEXT_SIZE)
+    return "\n".join(
+        part for part in (header, section.text[left:right].strip()) if part
+    )
+
+
 def _split_section(
     section: _Section,
     *,
     document_name: str,
     config: ChunkConfig,
 ) -> list[ParsedUnit]:
+    table_header = section.table_header or ""
+    is_table = (
+        section.category.startswith("table:")
+        or bool(table_header)
+        or (
+            section.first_unit is not None
+            and section.first_unit.unit_type == "row_block"
+        )
+    )
+    body_size = max(50, config.chunk_size - len(table_header) - (1 if table_header else 0))
+    body_overlap = min(config.chunk_overlap, body_size - 1)
     splitter = RecursiveCharacterTextSplitter(
         separators=CHUNK_SEPARATORS,
         keep_separator="end",
         is_separator_regex=False,
         strip_whitespace=True,
-        chunk_size=config.chunk_size,
-        chunk_overlap=config.chunk_overlap,
+        chunk_size=body_size,
+        chunk_overlap=body_overlap,
         length_function=len,
         add_start_index=True,
     )
-    documents = splitter.create_documents([section.text])
+    documents = splitter.create_documents([section.text]) if section.text else []
     chunks: list[ParsedUnit] = []
+    if table_header and not documents:
+        documents = splitter.create_documents([table_header])
+        documents[0].metadata["start_index"] = 0
     for document in documents:
-        text = document.page_content.strip()
-        if not text:
+        body = document.page_content.strip()
+        if not body:
             continue
+        text = f"{table_header}\n{body}" if table_header and body != table_header else body
         start = int(document.metadata.get("start_index", 0))
         end = start + len(document.page_content)
         covered_units = _units_for_span(section, start, end)
@@ -283,13 +331,15 @@ def _split_section(
                 location=location,
                 unit_type=(
                     "table_chunk"
-                    if section.category.startswith("table:")
+                    if is_table
                     else "chunk"
                 ),
                 heading_path=heading_path,
                 page_number=first.page_number,
                 slide_number=first.slide_number,
                 sheet_name=first.sheet_name,
+                table_header=section.table_header,
+                parent_text=_parent_context(section, start=start, end=end),
                 embedding_text=_embedding_text(
                     document_name=document_name,
                     heading_path=heading_path,

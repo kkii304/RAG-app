@@ -9,6 +9,9 @@ from typing import Callable, Iterable
 
 import pypdfium2 as pdfium
 from docx import Document as DocxDocument
+from docx.oxml.ns import qn
+from docx.table import Table as DocxTable
+from docx.text.paragraph import Paragraph as DocxParagraph
 from openpyxl import load_workbook
 from PIL import Image, UnidentifiedImageError
 from pypdf import PdfReader
@@ -33,6 +36,8 @@ class ParsedUnit:
     slide_number: int | None = None
     sheet_name: str | None = None
     embedding_text: str | None = None
+    table_header: str | None = None
+    parent_text: str | None = None
 
 
 @dataclass
@@ -140,51 +145,57 @@ def _parse_docx(path: Path) -> ParseResult:
     document = DocxDocument(str(path))
     result = ParseResult()
     paragraph_index = 0
+    table_index = 0
     heading_stack: list[str] = []
-    for paragraph in document.paragraphs:
-        paragraph_index += 1
-        text = normalize_text(paragraph.text)
-        if not text:
-            continue
-        style = paragraph.style.name if paragraph.style else ""
-        heading_level = _docx_heading_level(style)
-        if heading_level is not None:
-            heading_stack = heading_stack[: heading_level - 1]
-            while len(heading_stack) < heading_level - 1:
-                heading_stack.append("")
-            heading_stack.append(text)
-            heading_path = tuple(value for value in heading_stack if value)
-            unit_type = "heading"
-        else:
-            heading_path = tuple(value for value in heading_stack if value)
-            unit_type = "paragraph"
-        result.units.append(
-            ParsedUnit(
-                text=text,
-                location=f"段落 {paragraph_index}",
-                unit_type=unit_type,
-                heading_path=heading_path,
-            )
-        )
-        _ensure_unit_limit(result.units)
-
-    for table_index, table in enumerate(document.tables, start=1):
-        rows: list[str] = []
-        for row in table.rows:
-            values = [normalize_text(cell.text) for cell in row.cells]
-            if any(values):
-                rows.append(" | ".join(values))
-        if rows:
+    for child in document.element.body.iterchildren():
+        if child.tag == qn("w:p"):
+            paragraph = DocxParagraph(child, document)
+            paragraph_index += 1
+            text = normalize_text(paragraph.text)
+            if not text:
+                continue
+            style = paragraph.style.name if paragraph.style else ""
+            heading_level = _docx_heading_level(style)
+            if heading_level is not None:
+                heading_stack = heading_stack[: heading_level - 1]
+                while len(heading_stack) < heading_level - 1:
+                    heading_stack.append("")
+                heading_stack.append(text)
+                heading_path = tuple(value for value in heading_stack if value)
+                unit_type = "heading"
+            else:
+                heading_path = tuple(value for value in heading_stack if value)
+                unit_type = "paragraph"
             result.units.append(
                 ParsedUnit(
-                    text="\n".join(rows),
-                    location=f"表格 {table_index}",
-                    unit_type="table",
-                    heading_path=tuple(
-                        value for value in heading_stack if value
-                    ),
+                    text=text,
+                    location=f"段落 {paragraph_index}",
+                    unit_type=unit_type,
+                    heading_path=heading_path,
                 )
             )
+        elif child.tag == qn("w:tbl"):
+            table_index += 1
+            table = DocxTable(child, document)
+            rows: list[str] = []
+            for row in table.rows:
+                values = [normalize_text(cell.text) for cell in row.cells]
+                if any(values):
+                    rows.append(" | ".join(values))
+            if rows:
+                table_header = rows[0] if len(rows) > 1 else None
+                body = rows[1:] if table_header else rows
+                result.units.append(
+                    ParsedUnit(
+                        text="\n".join(body),
+                        location=f"表格 {table_index}",
+                        unit_type="table",
+                        heading_path=tuple(
+                            value for value in heading_stack if value
+                        ),
+                        table_header=table_header,
+                    )
+                )
         _ensure_unit_limit(result.units)
 
     if not result.units:
@@ -254,40 +265,85 @@ def _row_text(values: Iterable[object]) -> str:
     return " | ".join(parts)
 
 
+def _append_tabular_unit(
+    result: ParseResult,
+    *,
+    rows: list[str],
+    header: str | None,
+    location: str,
+    heading_path: tuple[str, ...],
+    sheet_name: str | None = None,
+) -> None:
+    if rows:
+        text = "\n".join(rows)
+        table_header = header
+    elif header:
+        text = header
+        table_header = None
+    else:
+        return
+    result.units.append(
+        ParsedUnit(
+            text=text,
+            location=location,
+            unit_type="row_block",
+            heading_path=heading_path,
+            sheet_name=sheet_name,
+            table_header=table_header,
+        )
+    )
+
+
 def _parse_xlsx(path: Path) -> ParseResult:
     workbook = load_workbook(str(path), read_only=True, data_only=True)
     result = ParseResult()
     try:
         for sheet in workbook.worksheets:
             buffer: list[str] = []
-            block_start = 1
+            block_start: int | None = None
+            header_row: int | None = None
+            header_text: str | None = None
             for row_index, row in enumerate(sheet.iter_rows(values_only=True), start=1):
                 text = _row_text(row)
                 if not text:
                     continue
-                buffer.append(f"第 {row_index} 行：{text}")
+                rendered = f"第 {row_index} 行：{text}"
+                if header_text is None:
+                    header_row = row_index
+                    header_text = rendered
+                    continue
+                buffer.append(rendered)
+                if block_start is None:
+                    block_start = row_index
                 if len(buffer) >= 30:
-                    result.units.append(
-                        ParsedUnit(
-                            text="\n".join(buffer),
-                            location=f"工作表 {sheet.title} 第 {block_start}-{row_index} 行",
-                            unit_type="row_block",
-                            heading_path=(sheet.title,),
-                            sheet_name=sheet.title,
-                        )
-                    )
-                    buffer = []
-                    block_start = row_index + 1
-                _ensure_unit_limit(result.units)
-            if buffer:
-                result.units.append(
-                    ParsedUnit(
-                        text="\n".join(buffer),
-                        location=f"工作表 {sheet.title} 第 {block_start}-{block_start + len(buffer) - 1} 行",
-                        unit_type="row_block",
+                    _append_tabular_unit(
+                        result,
+                        rows=buffer,
+                        header=header_text,
+                        location=(
+                            f"工作表 {sheet.title} 第 "
+                            f"{header_row}、{block_start}-{row_index} 行"
+                        ),
                         heading_path=(sheet.title,),
                         sheet_name=sheet.title,
                     )
+                    buffer = []
+                    block_start = None
+                _ensure_unit_limit(result.units)
+            if buffer or header_text:
+                end_row = block_start + len(buffer) - 1 if buffer and block_start else header_row
+                row_label = (
+                    f"{header_row}、{block_start}-{end_row}"
+                    if buffer and header_row is not None
+                    else str(header_row)
+                )
+                _append_tabular_unit(
+                    result,
+                    rows=buffer,
+                    header=header_text,
+                    location=f"工作表 {sheet.title} 第 {row_label} 行",
+                    heading_path=(sheet.title,),
+                    sheet_name=sheet.title,
                 )
     finally:
         workbook.close()
@@ -312,30 +368,45 @@ def _parse_csv(path: Path) -> ParseResult:
     rows = list(csv.reader(text.splitlines()))
     result = ParseResult()
     buffer: list[str] = []
-    block_start = 1
+    block_start: int | None = None
+    header_row: int | None = None
+    header_text: str | None = None
     for row_index, row in enumerate(rows, start=1):
         rendered = " | ".join(normalize_text(cell) for cell in row if normalize_text(cell))
         if not rendered:
             continue
-        buffer.append(f"第 {row_index} 行：{rendered}")
+        line = f"第 {row_index} 行：{rendered}"
+        if header_text is None:
+            header_row = row_index
+            header_text = line
+            continue
+        buffer.append(line)
+        if block_start is None:
+            block_start = row_index
         if len(buffer) >= 30:
-            result.units.append(
-                ParsedUnit(
-                    text="\n".join(buffer),
-                    location=f"第 {block_start}-{row_index} 行",
-                    unit_type="row_block",
-                )
+            _append_tabular_unit(
+                result,
+                rows=buffer,
+                header=header_text,
+                location=f"第 {header_row}、{block_start}-{row_index} 行",
+                heading_path=(),
             )
             buffer = []
-            block_start = row_index + 1
+            block_start = None
         _ensure_unit_limit(result.units)
-    if buffer:
-        result.units.append(
-            ParsedUnit(
-                text="\n".join(buffer),
-                location=f"第 {block_start}-{block_start + len(buffer) - 1} 行",
-                unit_type="row_block",
-            )
+    if buffer or header_text:
+        end_row = block_start + len(buffer) - 1 if buffer and block_start else header_row
+        row_label = (
+            f"{header_row}、{block_start}-{end_row}"
+            if buffer and header_row is not None
+            else str(header_row)
+        )
+        _append_tabular_unit(
+            result,
+            rows=buffer,
+            header=header_text,
+            location=f"第 {row_label} 行",
+            heading_path=(),
         )
     if not result.units:
         raise ValueError("CSV 文件没有可读取内容")
