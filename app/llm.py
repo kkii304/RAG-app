@@ -58,18 +58,12 @@ def llm_configured(settings: Settings) -> bool:
     return bool(settings.llm_api_key and settings.llm_model and settings.llm_base_url)
 
 
-def generate_with_llm(
-    *,
+def _post_chat_payload(
     settings: Settings,
-    question: str,
-    evidence: list[dict[str, Any]],
-) -> LlmResult:
+    payload: dict[str, Any],
+) -> str:
     if not llm_configured(settings):
         raise LlmUnavailable("未配置大模型")
-
-    payload = build_payload(settings, question, evidence)
-    payload["temperature"] = 0.1
-    payload["max_tokens"] = 900
     request = urllib.request.Request(
         f"{settings.llm_base_url}/chat/completions",
         data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
@@ -101,7 +95,42 @@ def generate_with_llm(
         raise LlmUnavailable("模型返回格式不正确") from exc
     if not isinstance(content, str) or not content.strip():
         raise LlmUnavailable("模型没有返回有效内容")
-    return LlmResult(answer=content.strip(), model=settings.llm_model)
+    return content.strip()
+
+
+def generate_chat(
+    *,
+    settings: Settings,
+    messages: list[dict[str, str]],
+    temperature: float = 0.0,
+    max_tokens: int = 400,
+) -> LlmResult:
+    payload = {
+        "model": settings.llm_model,
+        "stream": False,
+        "messages": messages,
+        "temperature": temperature,
+        "max_tokens": max_tokens,
+    }
+    return LlmResult(
+        answer=_post_chat_payload(settings, payload),
+        model=settings.llm_model,
+    )
+
+
+def generate_with_llm(
+    *,
+    settings: Settings,
+    question: str,
+    evidence: list[dict[str, Any]],
+) -> LlmResult:
+    payload = build_payload(settings, question, evidence)
+    payload["temperature"] = 0.1
+    payload["max_tokens"] = 900
+    return LlmResult(
+        answer=_post_chat_payload(settings, payload),
+        model=settings.llm_model,
+    )
 
 
 def build_payload(

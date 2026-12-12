@@ -6,6 +6,7 @@ from typing import Any
 from .config import Settings
 from .llm import LlmUnavailable, generate_with_llm, llm_configured
 from .embeddings import embed_texts
+from .query_planning import QueryPlan, build_query_plan
 from .retrieval import hybrid_search
 
 
@@ -101,15 +102,62 @@ def prepare_answer_context(
     chunks: list[dict[str, Any]],
     question: str,
     top_k: int,
+    history: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    embedding = embed_texts([question], settings)
-    evidence = hybrid_search(
-        chunks,
-        question,
-        query_embedding=embedding.vectors[0] if embedding.vectors else None,
-        query_source=embedding.source,
-        top_k=top_k,
+    query_plan = build_query_plan(
+        settings=settings,
+        question=question,
+        history=history,
     )
+    queries = list(query_plan.queries)
+    embedding = embed_texts(queries, settings)
+    candidate_k = min(max(top_k * 3, 24), 60)
+    merged: dict[str, dict[str, Any]] = {}
+    for query_index, query in enumerate(queries):
+        query_embedding = (
+            embedding.vectors[query_index]
+            if query_index < len(embedding.vectors)
+            else None
+        )
+        query_results = hybrid_search(
+            chunks,
+            query,
+            query_embedding=query_embedding,
+            query_source=embedding.source,
+            top_k=candidate_k,
+        )
+        if query_index == 0:
+            query_weight = 2.0
+        elif query_index == 1 and query_plan.standalone_query != query_plan.original_query:
+            query_weight = 1.5
+        else:
+            query_weight = 1.0
+        for rank, item in enumerate(query_results, start=1):
+            entry = merged.setdefault(item["id"], dict(item))
+            entry["rrf_score"] = entry.get("rrf_score", 0.0) + (
+                query_weight / (60 + rank)
+            )
+            entry["best_hybrid_score"] = max(
+                float(entry.get("best_hybrid_score", 0.0)),
+                float(item.get("score", 0.0)),
+            )
+            matches = entry.setdefault("query_matches", [])
+            if query not in matches:
+                matches.append(query)
+    evidence = sorted(
+        merged.values(),
+        key=lambda item: (
+            float(item.get("rrf_score", 0.0)),
+            float(item.get("best_hybrid_score", 0.0)),
+        ),
+        reverse=True,
+    )[:top_k]
+    for item in evidence:
+        item["score"] = round(float(item.pop("rrf_score", 0.0)), 8)
+        item["hybrid_score"] = round(
+            float(item.get("best_hybrid_score", 0.0)),
+            8,
+        )
     citations = [
         {
             "id": f"S{index}",
@@ -128,7 +176,12 @@ def prepare_answer_context(
         "evidence": evidence,
         "citations": citations,
         "retrieval_results": _retrieval_results(evidence, citations),
-        "warning": embedding.warning,
+        "query_plan": query_plan,
+        "warning": "；".join(
+            value
+            for value in (embedding.warning, query_plan.warning)
+            if value
+        ),
     }
 
 
@@ -162,16 +215,19 @@ def answer_question(
     chunks: list[dict[str, Any]],
     question: str,
     top_k: int,
+    history: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     context = prepare_answer_context(
         settings=settings,
         chunks=chunks,
         question=question,
         top_k=top_k,
+        history=history,
     )
     evidence = context["evidence"]
     citations = context["citations"]
     retrieval_results = context["retrieval_results"]
+    query_plan: QueryPlan = context["query_plan"]
     embedding_warning = context["warning"]
 
     if not evidence:
@@ -184,6 +240,7 @@ def answer_question(
             "generated_by": "none",
             "model": None,
             "citations": [],
+            "query_plan": query_plan.to_dict(),
             "warning": embedding_warning,
         }
 
@@ -197,11 +254,16 @@ def answer_question(
             "generated_by": "local_extractive",
             "model": None,
             "citations": citations,
+            "query_plan": query_plan.to_dict(),
             "warning": embedding_warning,
         }
 
     try:
-        result = generate_with_llm(settings=settings, question=question, evidence=evidence)
+        result = generate_with_llm(
+            settings=settings,
+            question=query_plan.standalone_query,
+            evidence=evidence,
+        )
         result.answer, valid_citations = select_used_citations(
             normalize_answer_text(result.answer),
             citations,
@@ -215,6 +277,7 @@ def answer_question(
             "generated_by": "llm",
             "model": result.model,
             "citations": valid_citations,
+            "query_plan": query_plan.to_dict(),
             "warning": embedding_warning,
         }
     except LlmUnavailable as exc:
@@ -227,6 +290,7 @@ def answer_question(
             "generated_by": "local_extractive_fallback",
             "model": None,
             "citations": citations,
+            "query_plan": query_plan.to_dict(),
             "warning": "；".join(
                 value
                 for value in (

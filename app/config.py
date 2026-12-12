@@ -97,6 +97,9 @@ class Settings:
     chunk_strategy: str = "recursive_v3"
     chunk_size: int = 700
     chunk_overlap: int = 100
+    query_rewrite_enabled: bool = True
+    query_expansion_count: int = 2
+    query_history_messages: int = 6
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -181,6 +184,9 @@ class Settings:
             chunk_strategy=os.getenv("CHUNK_STRATEGY", "recursive_v3").strip(),
             chunk_size=int(os.getenv("CHUNK_SIZE", "700")),
             chunk_overlap=int(os.getenv("CHUNK_OVERLAP", "100")),
+            query_rewrite_enabled=_env_bool("QUERY_REWRITE_ENABLED", True),
+            query_expansion_count=int(os.getenv("QUERY_EXPANSION_COUNT", "2")),
+            query_history_messages=int(os.getenv("QUERY_HISTORY_MESSAGES", "6")),
         )
 
     def ensure_directories(self) -> None:

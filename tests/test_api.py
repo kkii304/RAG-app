@@ -286,6 +286,7 @@ def test_persistent_conversation_and_streaming_answer(
     assert "event: completed" in body
     assert "2027 年 5 月 20 日" in body
     assert "retrieval_results" in body
+    assert "query_plan" in body
 
     stored = registered_client.get(f"/api/conversations/{conversation_id}")
     assert stored.status_code == 200

@@ -1744,6 +1744,32 @@ class Database:
             messages.append(message)
         return messages
 
+    def list_recent_messages(
+        self,
+        conversation_id: str,
+        *,
+        limit: int,
+    ) -> list[dict[str, Any]]:
+        with self.connect() as conn:
+            rows = conn.execute(
+                "SELECT * FROM ("
+                "SELECT * FROM messages WHERE conversation_id = ? "
+                "ORDER BY created_at DESC LIMIT ?"
+                ") recent ORDER BY created_at ASC",
+                (conversation_id, max(0, min(limit, 20))),
+            ).fetchall()
+        messages = []
+        for row in rows:
+            message = dict(row)
+            try:
+                message["citations"] = json.loads(
+                    message.pop("citations_json", "[]")
+                )
+            except json.JSONDecodeError:
+                message["citations"] = []
+            messages.append(message)
+        return messages
+
     def delete_conversation(self, conversation_id: str, user_id: str) -> bool:
         with self.connect() as conn:
             cursor = conn.execute(
