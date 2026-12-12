@@ -51,9 +51,25 @@ def main() -> None:
     with database.connect() as conn:
         documents = [dict(row) for row in conn.execute(query, params).fetchall()]
         source_rows = conn.execute(
-            "SELECT embedding_source, COUNT(*) AS count FROM chunks "
-            "GROUP BY embedding_source ORDER BY count DESC"
+            "SELECT c.embedding_source, COUNT(*) AS count FROM chunks c "
+            "JOIN documents d ON d.id = c.document_id "
+            "WHERE d.status = 'ready' AND d.is_current = 1 "
+            "GROUP BY c.embedding_source ORDER BY count DESC"
         ).fetchall()
+        document_sources: dict[str, dict[str, int]] = {}
+        if documents:
+            document_ids = [document["id"] for document in documents]
+            placeholders = ",".join("?" for _ in document_ids)
+            for row in conn.execute(
+                "SELECT document_id, embedding_source, COUNT(*) AS count "
+                "FROM chunks "
+                f"WHERE document_id IN ({placeholders}) "
+                "GROUP BY document_id, embedding_source",
+                document_ids,
+            ).fetchall():
+                document_sources.setdefault(row["document_id"], {})[
+                    row["embedding_source"]
+                ] = int(row["count"])
 
     print(
         "Current embedding sources:",
@@ -63,7 +79,8 @@ def main() -> None:
     if not args.apply:
         print("Dry run only. Add --apply to rebuild chunks and embeddings.")
         for document in documents:
-            print(f"- {document['name']} ({document['id']})")
+            sources = document_sources.get(document["id"], {})
+            print(f"- {document['name']} ({document['id']}) sources={sources}")
         return
 
     failures = 0
