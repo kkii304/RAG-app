@@ -7,6 +7,7 @@ from .config import Settings
 from .llm import LlmUnavailable, generate_with_llm, llm_configured
 from .embeddings import embed_texts
 from .query_planning import QueryPlan, build_query_plan
+from .reranking import rerank_results
 from .retrieval import hybrid_search
 
 
@@ -153,20 +154,30 @@ def prepare_answer_context(
             matches = entry.setdefault("query_matches", [])
             if query not in matches:
                 matches.append(query)
-    evidence = sorted(
+    ranked_candidates = sorted(
         merged.values(),
         key=lambda item: (
             float(item.get("rrf_score", 0.0)),
             float(item.get("best_hybrid_score", 0.0)),
         ),
         reverse=True,
-    )[:top_k]
-    for item in evidence:
+    )
+    for item in ranked_candidates:
         item["score"] = round(float(item.pop("rrf_score", 0.0)), 8)
         item["hybrid_score"] = round(
             float(item.get("best_hybrid_score", 0.0)),
             8,
         )
+    rerank_limit = min(
+        max(top_k, settings.retrieval_rerank_candidates),
+        100,
+    )
+    evidence, rerank_warning = rerank_results(
+        settings=settings,
+        question=query_plan.standalone_query,
+        items=ranked_candidates[:rerank_limit],
+        top_k=top_k,
+    )
     citations = [
         {
             "id": f"S{index}",
@@ -191,6 +202,7 @@ def prepare_answer_context(
             for value in (
                 embedding.warning,
                 query_plan.warning,
+                rerank_warning,
                 (
                     f"{stale_embedding_count} 个 chunk 使用了旧 Embedding，"
                     "请重建索引后才能启用新的语义检索"

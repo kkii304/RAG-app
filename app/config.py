@@ -107,6 +107,9 @@ class Settings:
     retrieval_lexical_weight: float = 1.0
     retrieval_vector_weight: float = 1.5
     retrieval_rrf_k: int = 60
+    retrieval_rerank_backend: str = "none"
+    retrieval_rerank_model: str = "Horizon-Labs/multilingual-reranker-small"
+    retrieval_rerank_candidates: int = 20
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -179,6 +182,17 @@ class Settings:
                 os.getenv("RETRIEVAL_VECTOR_WEIGHT", "1.5")
             ),
             retrieval_rrf_k=int(os.getenv("RETRIEVAL_RRF_K", "60")),
+            retrieval_rerank_backend=os.getenv(
+                "RETRIEVAL_RERANK_BACKEND",
+                "none",
+            ).strip().lower(),
+            retrieval_rerank_model=os.getenv(
+                "RETRIEVAL_RERANK_MODEL",
+                "Horizon-Labs/multilingual-reranker-small",
+            ).strip(),
+            retrieval_rerank_candidates=int(
+                os.getenv("RETRIEVAL_RERANK_CANDIDATES", "20")
+            ),
             collab_enabled=_env_bool("COLLAB_ENABLED", True),
             collab_port=int(os.getenv("COLLAB_PORT", "8090")),
             collab_ws_url=os.getenv("COLLAB_WS_URL", "").strip(),

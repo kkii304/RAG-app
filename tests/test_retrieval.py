@@ -3,7 +3,14 @@ from __future__ import annotations
 import json
 
 from app.embeddings import cosine_similarity, local_embedding
-from app.retrieval import bm25_search, hybrid_search, tokenize
+from app.retrieval import (
+    bm25_search,
+    build_retrieval_index,
+    clear_retrieval_index_cache,
+    get_retrieval_index,
+    hybrid_search,
+    tokenize,
+)
 
 
 def test_chinese_bigram_tokenization():
@@ -115,6 +122,50 @@ def test_hybrid_rrf_keeps_dense_only_semantic_result():
     assert semantic["vector_rank"] == 1
     assert semantic["term_coverage"] == 0
     assert semantic["score"] > 0
+
+
+def test_retrieval_index_is_cached_for_multiple_queries():
+    chunks = [
+        {
+            "id": "one",
+            "document_id": "d1",
+            "document_name": "资料.md",
+            "text": "项目发布计划。",
+            "location": "全文",
+            "search_tokens": json.dumps(["项目", "发布"]),
+            "embedding": json.dumps([1.0, 0.0]),
+            "embedding_source": "local_hash_v1",
+        }
+    ]
+    clear_retrieval_index_cache()
+
+    first = get_retrieval_index(chunks)
+    second = get_retrieval_index(chunks)
+
+    assert first is second
+
+
+def test_large_retrieval_index_uses_usearch_ann(monkeypatch):
+    chunks = [
+        {
+            "id": str(index),
+            "document_id": f"d{index}",
+            "document_name": f"资料{index}.md",
+            "text": f"第 {index} 条资料。",
+            "location": "全文",
+            "search_tokens": "[]",
+            "embedding": json.dumps(
+                [1.0, float(index)] if index == 0 else [0.0, 1.0]
+            ),
+            "embedding_source": "local_hash_v1",
+        }
+        for index in range(3)
+    ]
+    monkeypatch.setattr("app.retrieval.ANN_MIN_CHUNKS", 1)
+
+    index = build_retrieval_index(chunks)
+
+    assert index.dense_backends["local_hash_v1"] == "usearch_hnsw"
 
 
 def test_rag_acronym_survives_generic_question_wording():

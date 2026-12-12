@@ -226,6 +226,29 @@ def evaluate_model(
                 **score_metrics(queries, hybrid_ranked, k=top_k),
             }
 
+    mmr_sweep: dict[str, Any] = {}
+    for mmr_lambda in [None, 0.9, 0.8, 0.7]:
+        started = time.perf_counter()
+        mmr_ranked: list[list[dict[str, Any]]] = []
+        for query, vector in zip(queries, query_vectors):
+            mmr_ranked.append(
+                hybrid_search(
+                    model_chunks,
+                    query["question"],
+                    query_embedding=vector.tolist(),
+                    query_source=source,
+                    top_k=top_k,
+                    rrf_k=60,
+                    vector_weight=1.5,
+                    mmr_lambda=mmr_lambda,
+                )
+            )
+        label = "off" if mmr_lambda is None else f"{mmr_lambda:.1f}"
+        mmr_sweep[f"mmr_{label}"] = {
+            "seconds": round(time.perf_counter() - started, 3),
+            **score_metrics(queries, mmr_ranked, k=top_k),
+        }
+
     return {
         "model": model_name,
         "dimension": int(document_vectors.shape[1]),
@@ -238,6 +261,7 @@ def evaluate_model(
         "hybrid_retrieval_seconds": round(hybrid_seconds, 3),
         "dense": score_metrics(queries, dense_ranked, k=top_k),
         "hybrid_vector_weight_sweep": hybrid_sweep,
+        "mmr_sweep": mmr_sweep,
     }
 
 
