@@ -9,7 +9,7 @@ from .llm import LlmUnavailable, generate_with_llm, llm_configured
 from .embeddings import embed_texts
 from .query_planning import QueryPlan, build_query_plan
 from .reranking import rerank_results
-from .retrieval import hybrid_search
+from .retrieval import build_prf_query, hybrid_search
 
 
 def normalize_answer_text(text: str) -> str:
@@ -92,10 +92,71 @@ def _extractive_answer(evidence: list[dict[str, Any]]) -> str:
     if not evidence:
         return "当前知识库中没有找到足够依据回答这个问题。"
     lines = ["以下是从你的知识库中检索到的相关内容："]
-    for index, item in enumerate(evidence[:3], start=1):
-        lines.append(f"{index}. {_snippet(item['text'])} [S{index}]")
+    selected: list[tuple[int, dict[str, Any]]] = []
+    seen: set[tuple[str, str]] = set()
+    for index, item in enumerate(evidence, start=1):
+        key = (
+            str(item.get("document_id") or item.get("document_name")),
+            str(item.get("parent_text") or item.get("text")),
+        )
+        if key in seen:
+            continue
+        seen.add(key)
+        selected.append((index, item))
+        if len(selected) >= 5:
+            break
+    for answer_index, (citation_index, item) in enumerate(selected, start=1):
+        lines.append(
+            f"{answer_index}. {_snippet(item['text'])} [S{citation_index}]"
+        )
     lines.append("\n当前未配置大模型，以上为本地检索结果，没有进行额外的语言生成。")
     return "\n".join(lines)
+
+
+def _merge_query_results(
+    merged: dict[str, dict[str, Any]],
+    results: list[dict[str, Any]],
+    *,
+    query: str,
+    weight: float,
+) -> None:
+    for rank, item in enumerate(results, start=1):
+        entry = merged.setdefault(item["id"], dict(item))
+        entry["rrf_score"] = entry.get("rrf_score", 0.0) + (
+            weight / (60 + rank)
+        )
+        entry["best_hybrid_score"] = max(
+            float(entry.get("best_hybrid_score", 0.0)),
+            float(item.get("score", 0.0)),
+        )
+        matches = entry.setdefault("query_matches", [])
+        if query not in matches:
+            matches.append(query)
+
+
+def _apply_query_coverage(
+    candidates: list[dict[str, Any]],
+    coverage_ids: list[str],
+    *,
+    top_k: int,
+) -> list[dict[str, Any]]:
+    by_id = {item["id"]: item for item in candidates}
+    selected_ids = [
+        value
+        for value in dict.fromkeys(coverage_ids)
+        if value in by_id
+    ][:top_k]
+    for item in candidates:
+        if len(selected_ids) >= top_k:
+            break
+        if item["id"] not in selected_ids:
+            selected_ids.append(item["id"])
+    selected = set(selected_ids)
+    return [
+        item
+        for item in candidates
+        if item["id"] in selected
+    ][:top_k]
 
 
 def prepare_answer_context(
@@ -113,6 +174,7 @@ def prepare_answer_context(
     )
     queries = list(query_plan.queries)
     embedding = embed_texts(queries, settings, purpose="query")
+    embedding_warnings = [embedding.warning]
     stale_embedding_count = sum(
         1
         for chunk in chunks
@@ -124,6 +186,7 @@ def prepare_answer_context(
         100,
     )
     merged: dict[str, dict[str, Any]] = {}
+    results_by_query: list[list[dict[str, Any]]] = []
     for query_index, query in enumerate(queries):
         query_embedding = (
             embedding.vectors[query_index]
@@ -140,24 +203,64 @@ def prepare_answer_context(
             vector_weight=settings.retrieval_vector_weight,
             rrf_k=settings.retrieval_rrf_k,
         )
+        results_by_query.append(query_results)
         if query_index == 0:
             query_weight = settings.query_original_weight
         elif query_index == 1 and query_plan.standalone_query != query_plan.original_query:
             query_weight = settings.query_rewrite_weight
         else:
             query_weight = settings.query_expansion_weight
-        for rank, item in enumerate(query_results, start=1):
-            entry = merged.setdefault(item["id"], dict(item))
-            entry["rrf_score"] = entry.get("rrf_score", 0.0) + (
-                query_weight / (60 + rank)
+        _merge_query_results(
+            merged,
+            query_results,
+            query=query,
+            weight=query_weight,
+        )
+
+    initial_query_count = len(queries)
+    prf_query = None
+    if settings.query_prf_enabled and results_by_query[0]:
+        prf_query = build_prf_query(
+            chunks,
+            results_by_query[0][: max(1, settings.query_prf_seed_count)],
+            query_plan.standalone_query,
+            max_terms=max(1, settings.query_prf_max_terms),
+        )
+        if prf_query and prf_query not in queries:
+            prf_embedding = embed_texts(
+                [prf_query],
+                settings,
+                purpose="query",
             )
-            entry["best_hybrid_score"] = max(
-                float(entry.get("best_hybrid_score", 0.0)),
-                float(item.get("score", 0.0)),
+            embedding_warnings.append(prf_embedding.warning)
+            prf_results = hybrid_search(
+                chunks,
+                prf_query,
+                query_embedding=(
+                    prf_embedding.vectors[0]
+                    if prf_embedding.vectors
+                    else None
+                ),
+                query_source=prf_embedding.source,
+                top_k=candidate_k,
+                lexical_weight=settings.retrieval_lexical_weight,
+                vector_weight=settings.retrieval_vector_weight,
+                rrf_k=settings.retrieval_rrf_k,
             )
-            matches = entry.setdefault("query_matches", [])
-            if query not in matches:
-                matches.append(query)
+            results_by_query.append(prf_results)
+            _merge_query_results(
+                merged,
+                prf_results,
+                query=prf_query,
+                weight=settings.query_prf_weight,
+            )
+            query_plan = QueryPlan(
+                original_query=query_plan.original_query,
+                standalone_query=query_plan.standalone_query,
+                expansions=(*query_plan.expansions, prf_query),
+                warning=query_plan.warning,
+                method=query_plan.method,
+            )
     ranked_candidates = sorted(
         merged.values(),
         key=lambda item: (
@@ -176,12 +279,41 @@ def prepare_answer_context(
         max(top_k, settings.retrieval_rerank_candidates),
         100,
     )
-    evidence, rerank_warning = rerank_results(
+    coverage_ids = [
+        results[0]["id"]
+        for results in results_by_query[1:initial_query_count]
+        if results
+    ]
+    rerank_pool = list(ranked_candidates[:rerank_limit])
+    existing_ids = {item["id"] for item in rerank_pool}
+    for coverage_id in coverage_ids:
+        if coverage_id in existing_ids:
+            continue
+        coverage_item = next(
+            (
+                item
+                for item in ranked_candidates
+                if item["id"] == coverage_id
+            ),
+            None,
+        )
+        if coverage_item is not None:
+            rerank_pool.append(coverage_item)
+            existing_ids.add(coverage_id)
+    reranked_candidates, rerank_warning = rerank_results(
         settings=settings,
         question=query_plan.standalone_query,
-        items=ranked_candidates[:rerank_limit],
-        top_k=top_k,
+        items=rerank_pool,
+        top_k=min(len(rerank_pool), rerank_limit + len(coverage_ids)),
     )
+    if settings.query_coverage_fusion_enabled:
+        evidence = _apply_query_coverage(
+            reranked_candidates,
+            coverage_ids,
+            top_k=top_k,
+        )
+    else:
+        evidence = reranked_candidates[:top_k]
     model_evidence, context_info = build_llm_context(evidence, settings)
     generation_history = select_generation_history(history, settings)
     citations = [
@@ -209,7 +341,7 @@ def prepare_answer_context(
         "warning": "；".join(
             value
             for value in (
-                embedding.warning,
+                *embedding_warnings,
                 query_plan.warning,
                 rerank_warning,
                 (

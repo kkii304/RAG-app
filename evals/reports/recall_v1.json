@@ -1,12 +1,12 @@
 {
   "query_count": 10,
   "chunk_count": 12,
-  "top_k": 5,
+  "top_k": 3,
   "results": {
     "original_only": {
-      "recall_at_5": 1.0,
+      "recall_at_3": 1.0,
       "mrr": 0.7833,
-      "keyword_hit_at_5": 1.0,
+      "keyword_hit_at_3": 0.9,
       "methods": {
         "none": 10
       },
@@ -17,9 +17,7 @@
           "returned_docs": [
             "06_exam_notice.md",
             "03_project_plan.md",
-            "04_project_review.md",
-            "12_student_study.md",
-            "08_budget.md"
+            "04_project_review.md"
           ],
           "first_rank": 1,
           "keyword_hit": true,
@@ -33,12 +31,10 @@
           "returned_docs": [
             "02_travel_policy_2025.md",
             "01_travel_policy_2026.md",
-            "05_course_rag.md",
-            "09_customer_faq.md",
-            "07_security_policy.md"
+            "05_course_rag.md"
           ],
           "first_rank": 2,
-          "keyword_hit": true,
+          "keyword_hit": false,
           "queries": [
             "差旅住宿标准和系统支持的压缩格式分别是什么？"
           ]
@@ -49,9 +45,7 @@
           "returned_docs": [
             "07_security_policy.md",
             "10_meeting_minutes.md",
-            "03_project_plan.md",
-            "09_customer_faq.md",
-            "12_student_study.md"
+            "03_project_plan.md"
           ],
           "first_rank": 1,
           "keyword_hit": true,
@@ -65,9 +59,7 @@
           "returned_docs": [
             "02_travel_policy_2025.md",
             "01_travel_policy_2026.md",
-            "10_meeting_minutes.md",
-            "12_student_study.md",
-            "08_budget.md"
+            "10_meeting_minutes.md"
           ],
           "first_rank": 2,
           "keyword_hit": true,
@@ -81,9 +73,7 @@
           "returned_docs": [
             "03_project_plan.md",
             "01_travel_policy_2026.md",
-            "10_meeting_minutes.md",
-            "07_security_policy.md",
-            "04_project_review.md"
+            "10_meeting_minutes.md"
           ],
           "first_rank": 1,
           "keyword_hit": true,
@@ -97,9 +87,7 @@
           "returned_docs": [
             "05_course_rag.md",
             "09_customer_faq.md",
-            "11_llm_policy.md",
-            "10_meeting_minutes.md",
-            "12_student_study.md"
+            "11_llm_policy.md"
           ],
           "first_rank": 1,
           "keyword_hit": true,
@@ -113,9 +101,7 @@
           "returned_docs": [
             "08_budget.md",
             "03_project_plan.md",
-            "10_meeting_minutes.md",
-            "02_travel_policy_2025.md",
-            "04_project_review.md"
+            "10_meeting_minutes.md"
           ],
           "first_rank": 1,
           "keyword_hit": true,
@@ -129,9 +115,7 @@
           "returned_docs": [
             "04_project_review.md",
             "03_project_plan.md",
-            "10_meeting_minutes.md",
-            "08_budget.md",
-            "12_student_study.md"
+            "10_meeting_minutes.md"
           ],
           "first_rank": 1,
           "keyword_hit": true,
@@ -145,9 +129,7 @@
           "returned_docs": [
             "03_project_plan.md",
             "04_project_review.md",
-            "08_budget.md",
-            "05_course_rag.md",
-            "12_student_study.md"
+            "08_budget.md"
           ],
           "first_rank": 3,
           "keyword_hit": true,
@@ -161,9 +143,7 @@
           "returned_docs": [
             "10_meeting_minutes.md",
             "07_security_policy.md",
-            "03_project_plan.md",
-            "12_student_study.md",
-            "06_exam_notice.md"
+            "03_project_plan.md"
           ],
           "first_rank": 2,
           "keyword_hit": true,
@@ -173,10 +153,10 @@
         }
       ]
     },
-    "local_balanced": {
-      "recall_at_5": 1.0,
+    "local_query_planning": {
+      "recall_at_3": 1.0,
       "mrr": 0.8,
-      "keyword_hit_at_5": 1.0,
+      "keyword_hit_at_3": 0.9,
       "methods": {
         "local": 10
       },
@@ -186,35 +166,34 @@
           "method": "local",
           "returned_docs": [
             "06_exam_notice.md",
-            "04_project_review.md",
             "03_project_plan.md",
-            "12_student_study.md",
-            "08_budget.md"
+            "04_project_review.md"
           ],
           "first_rank": 1,
           "keyword_hit": true,
           "queries": [
             "星河项目负责人和人工智能期末考试地点分别是什么？",
             "星河项目负责人",
-            "人工智能期末考试地点"
+            "人工智能期末考试地点",
+            "星河项目项目经理和人工智能期末考试地点分别是什么？"
           ]
         },
         {
           "id": "r002",
           "method": "local",
           "returned_docs": [
-            "05_course_rag.md",
-            "01_travel_policy_2026.md",
             "02_travel_policy_2025.md",
-            "09_customer_faq.md",
-            "07_security_policy.md"
+            "01_travel_policy_2026.md",
+            "05_course_rag.md"
           ],
           "first_rank": 2,
-          "keyword_hit": true,
+          "keyword_hit": false,
           "queries": [
             "差旅住宿标准和系统支持的压缩格式分别是什么？",
             "差旅住宿标准",
-            "系统支持的压缩格式"
+            "系统支持的压缩格式",
+            "差旅住宿费上限和系统支持的压缩格式分别是什么？",
+            "差旅住宿限额和系统支持的压缩格式分别是什么？"
           ]
         },
         {
@@ -223,16 +202,16 @@
           "returned_docs": [
             "07_security_policy.md",
             "10_meeting_minutes.md",
-            "03_project_plan.md",
-            "09_customer_faq.md",
-            "04_project_review.md"
+            "03_project_plan.md"
           ],
           "first_rank": 1,
           "keyword_hit": true,
           "queries": [
             "私有库访问限制和跨租户复盘时限分别怎么规定？",
             "私有库访问限制",
-            "跨租户复盘时限"
+            "跨租户复盘时限",
+            "私有库访问限制和跨租户事故复盘时限分别怎么规定？",
+            "私有库访问限制和跨租户回顾分析时限分别怎么规定？"
           ]
         },
         {
@@ -241,9 +220,7 @@
           "returned_docs": [
             "02_travel_policy_2025.md",
             "01_travel_policy_2026.md",
-            "10_meeting_minutes.md",
-            "12_student_study.md",
-            "04_project_review.md"
+            "10_meeting_minutes.md"
           ],
           "first_rank": 2,
           "keyword_hit": true,
@@ -257,16 +234,15 @@
           "method": "local",
           "returned_docs": [
             "03_project_plan.md",
-            "01_travel_policy_2026.md",
-            "10_meeting_minutes.md",
             "04_project_review.md",
-            "07_security_policy.md"
+            "10_meeting_minutes.md"
           ],
           "first_rank": 1,
           "keyword_hit": true,
           "queries": [
             "负责人还是同一个人吗？",
-            "星河项目负责人是谁？；负责人还是同一个人吗？"
+            "星河项目负责人是谁？；负责人还是同一个人吗？",
+            "项目经理还是同一个人吗？"
           ]
         },
         {
@@ -275,16 +251,16 @@
           "returned_docs": [
             "05_course_rag.md",
             "09_customer_faq.md",
-            "11_llm_policy.md",
-            "10_meeting_minutes.md",
-            "04_project_review.md"
+            "11_llm_policy.md"
           ],
           "first_rank": 1,
           "keyword_hit": true,
           "queries": [
             "RAG 靠什么找资料，回答依据不足时怎么处理？",
             "RAG 靠什么找资料",
-            "回答依据不足时怎么处理"
+            "回答依据不足时怎么处理",
+            "RAG 靠什么找资料，回答没有找到足够依据时怎么处理？",
+            "RAG 靠什么找资料，回答证据不足时怎么处理？"
           ]
         },
         {
@@ -293,34 +269,34 @@
           "returned_docs": [
             "08_budget.md",
             "03_project_plan.md",
-            "10_meeting_minutes.md",
-            "02_travel_policy_2025.md",
-            "06_exam_notice.md"
+            "02_travel_policy_2025.md"
           ],
           "first_rank": 1,
           "keyword_hit": true,
           "queries": [
             "2027 年产品总预算和 OCR、模型调用预算分别是多少？",
             "2027 年产品总预算",
-            "模型调用预算"
+            "模型调用预算",
+            "2027 年产品总预算和 OCR、LLM 调用预算分别是多少？",
+            "2027 年产品总预算和 OCR、大模型调用预算分别是多少？"
           ]
         },
         {
           "id": "r008",
           "method": "local",
           "returned_docs": [
-            "04_project_review.md",
             "03_project_plan.md",
-            "10_meeting_minutes.md",
-            "08_budget.md",
-            "12_student_study.md"
+            "04_project_review.md",
+            "10_meeting_minutes.md"
           ],
           "first_rank": 1,
           "keyword_hit": true,
           "queries": [
             "灰度阶段和当前项目阻塞项有哪些？",
             "灰度阶段",
-            "当前项目阻塞项"
+            "当前项目阻塞项",
+            "灰度阶段和当前项目风险项有哪些？",
+            "灰度阶段和当前项目待解决问题有哪些？"
           ]
         },
         {
@@ -329,9 +305,7 @@
           "returned_docs": [
             "03_project_plan.md",
             "08_budget.md",
-            "04_project_review.md",
-            "10_meeting_minutes.md",
-            "05_course_rag.md"
+            "04_project_review.md"
           ],
           "first_rank": 2,
           "keyword_hit": true,
@@ -346,9 +320,7 @@
           "returned_docs": [
             "10_meeting_minutes.md",
             "07_security_policy.md",
-            "03_project_plan.md",
-            "12_student_study.md",
-            "04_project_review.md"
+            "03_project_plan.md"
           ],
           "first_rank": 2,
           "keyword_hit": true,
@@ -359,10 +331,10 @@
         }
       ]
     },
-    "local_low_expansion": {
-      "recall_at_5": 1.0,
-      "mrr": 0.8,
-      "keyword_hit_at_5": 1.0,
+    "local_with_prf": {
+      "recall_at_3": 1.0,
+      "mrr": 0.9,
+      "keyword_hit_at_3": 0.9,
       "methods": {
         "local": 10
       },
@@ -372,17 +344,17 @@
           "method": "local",
           "returned_docs": [
             "06_exam_notice.md",
-            "03_project_plan.md",
             "04_project_review.md",
-            "12_student_study.md",
-            "08_budget.md"
+            "03_project_plan.md"
           ],
           "first_rank": 1,
           "keyword_hit": true,
           "queries": [
             "星河项目负责人和人工智能期末考试地点分别是什么？",
             "星河项目负责人",
-            "人工智能期末考试地点"
+            "人工智能期末考试地点",
+            "星河项目项目经理和人工智能期末考试地点分别是什么？",
+            "星河项目负责人和人工智能期末考试地点分别是什么？ 首个 类合 目标 合并 可运 包括"
           ]
         },
         {
@@ -391,16 +363,17 @@
           "returned_docs": [
             "02_travel_policy_2025.md",
             "01_travel_policy_2026.md",
-            "05_course_rag.md",
-            "09_customer_faq.md",
-            "07_security_policy.md"
+            "05_course_rag.md"
           ],
           "first_rank": 2,
-          "keyword_hit": true,
+          "keyword_hit": false,
           "queries": [
             "差旅住宿标准和系统支持的压缩格式分别是什么？",
             "差旅住宿标准",
-            "系统支持的压缩格式"
+            "系统支持的压缩格式",
+            "差旅住宿费上限和系统支持的压缩格式分别是什么？",
+            "差旅住宿限额和系统支持的压缩格式分别是什么？",
+            "差旅住宿标准和系统支持的压缩格式分别是什么？ 餐费 飞机 需在 销需 费补 补贴"
           ]
         },
         {
@@ -409,33 +382,33 @@
           "returned_docs": [
             "07_security_policy.md",
             "10_meeting_minutes.md",
-            "03_project_plan.md",
-            "09_customer_faq.md",
-            "12_student_study.md"
+            "03_project_plan.md"
           ],
           "first_rank": 1,
           "keyword_hit": true,
           "queries": [
             "私有库访问限制和跨租户复盘时限分别怎么规定？",
             "私有库访问限制",
-            "跨租户复盘时限"
+            "跨租户复盘时限",
+            "私有库访问限制和跨租户事故复盘时限分别怎么规定？",
+            "私有库访问限制和跨租户回顾分析时限分别怎么规定？",
+            "私有库访问限制和跨租户复盘时限分别怎么规定？ 完成 上传 默认 阶段 理员 现跨"
           ]
         },
         {
           "id": "r004",
           "method": "local",
           "returned_docs": [
-            "02_travel_policy_2025.md",
             "01_travel_policy_2026.md",
-            "10_meeting_minutes.md",
-            "12_student_study.md",
-            "04_project_review.md"
+            "02_travel_policy_2025.md",
+            "10_meeting_minutes.md"
           ],
-          "first_rank": 2,
+          "first_rank": 1,
           "keyword_hit": true,
           "queries": [
             "它的住宿上限是多少？",
-            "2026 年一线城市的差旅住宿标准是什么？；它的住宿上限是多少？"
+            "2026 年一线城市的差旅住宿标准是什么？；它的住宿上限是多少？",
+            "2026 年一线城市的差旅住宿标准是什么？；它的住宿上限是多少？ 管理 负责 餐费 飞机 需在 销需"
           ]
         },
         {
@@ -443,16 +416,16 @@
           "method": "local",
           "returned_docs": [
             "03_project_plan.md",
-            "01_travel_policy_2026.md",
-            "10_meeting_minutes.md",
             "04_project_review.md",
-            "07_security_policy.md"
+            "10_meeting_minutes.md"
           ],
           "first_rank": 1,
           "keyword_hit": true,
           "queries": [
             "负责人还是同一个人吗？",
-            "星河项目负责人是谁？；负责人还是同一个人吗？"
+            "星河项目负责人是谁？；负责人还是同一个人吗？",
+            "项目经理还是同一个人吗？",
+            "星河项目负责人是谁？；负责人还是同一个人吗？ 阶段 员工 公开 一阶 必须 跨租"
           ]
         },
         {
@@ -461,16 +434,17 @@
           "returned_docs": [
             "05_course_rag.md",
             "09_customer_faq.md",
-            "11_llm_policy.md",
-            "10_meeting_minutes.md",
-            "04_project_review.md"
+            "11_llm_policy.md"
           ],
           "first_rank": 1,
           "keyword_hit": true,
           "queries": [
             "RAG 靠什么找资料，回答依据不足时怎么处理？",
             "RAG 靠什么找资料",
-            "回答依据不足时怎么处理"
+            "回答依据不足时怎么处理",
+            "RAG 靠什么找资料，回答没有找到足够依据时怎么处理？",
+            "RAG 靠什么找资料，回答证据不足时怎么处理？",
+            "RAG 靠什么找资料，回答依据不足时怎么处理？ 支持 重排 证据 没有 模式 明确"
           ]
         },
         {
@@ -479,34 +453,36 @@
           "returned_docs": [
             "08_budget.md",
             "03_project_plan.md",
-            "10_meeting_minutes.md",
-            "02_travel_policy_2025.md",
-            "06_exam_notice.md"
+            "10_meeting_minutes.md"
           ],
           "first_rank": 1,
           "keyword_hit": true,
           "queries": [
             "2027 年产品总预算和 OCR、模型调用预算分别是多少？",
             "2027 年产品总预算",
-            "模型调用预算"
+            "模型调用预算",
+            "2027 年产品总预算和 OCR、LLM 调用预算分别是多少？",
+            "2027 年产品总预算和 OCR、大模型调用预算分别是多少？",
+            "2027 年产品总预算和 OCR、模型调用预算分别是多少？ 发布 面端 阶段 公开 一阶 项目"
           ]
         },
         {
           "id": "r008",
           "method": "local",
           "returned_docs": [
-            "04_project_review.md",
             "03_project_plan.md",
-            "10_meeting_minutes.md",
-            "08_budget.md",
-            "12_student_study.md"
+            "04_project_review.md",
+            "10_meeting_minutes.md"
           ],
           "first_rank": 1,
           "keyword_hit": true,
           "queries": [
             "灰度阶段和当前项目阻塞项有哪些？",
             "灰度阶段",
-            "当前项目阻塞项"
+            "当前项目阻塞项",
+            "灰度阶段和当前项目风险项有哪些？",
+            "灰度阶段和当前项目待解决问题有哪些？",
+            "灰度阶段和当前项目阻塞项有哪些？ 林晓 负责 完成 上传 首个 类合"
           ]
         },
         {
@@ -515,40 +491,38 @@
           "returned_docs": [
             "03_project_plan.md",
             "08_budget.md",
-            "04_project_review.md",
-            "10_meeting_minutes.md",
-            "05_course_rag.md"
+            "04_project_review.md"
           ],
           "first_rank": 2,
           "keyword_hit": true,
           "queries": [
             "它包含哪些项目？",
-            "2027 年产品总预算是多少？；它包含哪些项目？"
+            "2027 年产品总预算是多少？；它包含哪些项目？",
+            "2027 年产品总预算是多少？；它包含哪些项目？ ocr 首个 类合 目负 目标 河项"
           ]
         },
         {
           "id": "r010",
           "method": "local",
           "returned_docs": [
-            "10_meeting_minutes.md",
             "07_security_policy.md",
-            "03_project_plan.md",
-            "12_student_study.md",
-            "04_project_review.md"
+            "10_meeting_minutes.md",
+            "03_project_plan.md"
           ],
-          "first_rank": 2,
+          "first_rank": 1,
           "keyword_hit": true,
           "queries": [
             "这必须在多久内完成？",
-            "发生跨租户访问事故后多久完成复盘？；这必须在多久内完成？"
+            "发生跨租户访问事故后多久完成复盘？；这必须在多久内完成？",
+            "发生跨租户访问事故后多久完成复盘？；这必须在多久内完成？ 私有 上传 默认 阶段 理员 现跨"
           ]
         }
       ]
     },
-    "local_original_focus": {
-      "recall_at_5": 1.0,
-      "mrr": 0.8,
-      "keyword_hit_at_5": 1.0,
+    "local_with_prf_and_coverage": {
+      "recall_at_3": 1.0,
+      "mrr": 0.9,
+      "keyword_hit_at_3": 1.0,
       "methods": {
         "local": 10
       },
@@ -558,17 +532,17 @@
           "method": "local",
           "returned_docs": [
             "06_exam_notice.md",
-            "03_project_plan.md",
             "04_project_review.md",
-            "12_student_study.md",
-            "08_budget.md"
+            "03_project_plan.md"
           ],
           "first_rank": 1,
           "keyword_hit": true,
           "queries": [
             "星河项目负责人和人工智能期末考试地点分别是什么？",
             "星河项目负责人",
-            "人工智能期末考试地点"
+            "人工智能期末考试地点",
+            "星河项目项目经理和人工智能期末考试地点分别是什么？",
+            "星河项目负责人和人工智能期末考试地点分别是什么？ 首个 类合 目标 合并 可运 包括"
           ]
         },
         {
@@ -577,16 +551,17 @@
           "returned_docs": [
             "02_travel_policy_2025.md",
             "01_travel_policy_2026.md",
-            "05_course_rag.md",
-            "09_customer_faq.md",
-            "07_security_policy.md"
+            "09_customer_faq.md"
           ],
           "first_rank": 2,
           "keyword_hit": true,
           "queries": [
             "差旅住宿标准和系统支持的压缩格式分别是什么？",
             "差旅住宿标准",
-            "系统支持的压缩格式"
+            "系统支持的压缩格式",
+            "差旅住宿费上限和系统支持的压缩格式分别是什么？",
+            "差旅住宿限额和系统支持的压缩格式分别是什么？",
+            "差旅住宿标准和系统支持的压缩格式分别是什么？ 餐费 飞机 需在 销需 费补 补贴"
           ]
         },
         {
@@ -595,33 +570,33 @@
           "returned_docs": [
             "07_security_policy.md",
             "10_meeting_minutes.md",
-            "03_project_plan.md",
-            "09_customer_faq.md",
-            "12_student_study.md"
+            "03_project_plan.md"
           ],
           "first_rank": 1,
           "keyword_hit": true,
           "queries": [
             "私有库访问限制和跨租户复盘时限分别怎么规定？",
             "私有库访问限制",
-            "跨租户复盘时限"
+            "跨租户复盘时限",
+            "私有库访问限制和跨租户事故复盘时限分别怎么规定？",
+            "私有库访问限制和跨租户回顾分析时限分别怎么规定？",
+            "私有库访问限制和跨租户复盘时限分别怎么规定？ 完成 上传 默认 阶段 理员 现跨"
           ]
         },
         {
           "id": "r004",
           "method": "local",
           "returned_docs": [
-            "02_travel_policy_2025.md",
             "01_travel_policy_2026.md",
-            "10_meeting_minutes.md",
-            "12_student_study.md",
-            "04_project_review.md"
+            "02_travel_policy_2025.md",
+            "10_meeting_minutes.md"
           ],
-          "first_rank": 2,
+          "first_rank": 1,
           "keyword_hit": true,
           "queries": [
             "它的住宿上限是多少？",
-            "2026 年一线城市的差旅住宿标准是什么？；它的住宿上限是多少？"
+            "2026 年一线城市的差旅住宿标准是什么？；它的住宿上限是多少？",
+            "2026 年一线城市的差旅住宿标准是什么？；它的住宿上限是多少？ 管理 负责 餐费 飞机 需在 销需"
           ]
         },
         {
@@ -629,16 +604,16 @@
           "method": "local",
           "returned_docs": [
             "03_project_plan.md",
-            "01_travel_policy_2026.md",
-            "10_meeting_minutes.md",
             "04_project_review.md",
-            "07_security_policy.md"
+            "10_meeting_minutes.md"
           ],
           "first_rank": 1,
           "keyword_hit": true,
           "queries": [
             "负责人还是同一个人吗？",
-            "星河项目负责人是谁？；负责人还是同一个人吗？"
+            "星河项目负责人是谁？；负责人还是同一个人吗？",
+            "项目经理还是同一个人吗？",
+            "星河项目负责人是谁？；负责人还是同一个人吗？ 阶段 员工 公开 一阶 必须 跨租"
           ]
         },
         {
@@ -647,16 +622,17 @@
           "returned_docs": [
             "05_course_rag.md",
             "09_customer_faq.md",
-            "11_llm_policy.md",
-            "10_meeting_minutes.md",
-            "12_student_study.md"
+            "11_llm_policy.md"
           ],
           "first_rank": 1,
           "keyword_hit": true,
           "queries": [
             "RAG 靠什么找资料，回答依据不足时怎么处理？",
             "RAG 靠什么找资料",
-            "回答依据不足时怎么处理"
+            "回答依据不足时怎么处理",
+            "RAG 靠什么找资料，回答没有找到足够依据时怎么处理？",
+            "RAG 靠什么找资料，回答证据不足时怎么处理？",
+            "RAG 靠什么找资料，回答依据不足时怎么处理？ 支持 重排 证据 没有 模式 明确"
           ]
         },
         {
@@ -665,34 +641,36 @@
           "returned_docs": [
             "08_budget.md",
             "03_project_plan.md",
-            "10_meeting_minutes.md",
-            "02_travel_policy_2025.md",
-            "06_exam_notice.md"
+            "10_meeting_minutes.md"
           ],
           "first_rank": 1,
           "keyword_hit": true,
           "queries": [
             "2027 年产品总预算和 OCR、模型调用预算分别是多少？",
             "2027 年产品总预算",
-            "模型调用预算"
+            "模型调用预算",
+            "2027 年产品总预算和 OCR、LLM 调用预算分别是多少？",
+            "2027 年产品总预算和 OCR、大模型调用预算分别是多少？",
+            "2027 年产品总预算和 OCR、模型调用预算分别是多少？ 发布 面端 阶段 公开 一阶 项目"
           ]
         },
         {
           "id": "r008",
           "method": "local",
           "returned_docs": [
-            "04_project_review.md",
             "03_project_plan.md",
-            "10_meeting_minutes.md",
-            "08_budget.md",
-            "12_student_study.md"
+            "04_project_review.md",
+            "10_meeting_minutes.md"
           ],
           "first_rank": 1,
           "keyword_hit": true,
           "queries": [
             "灰度阶段和当前项目阻塞项有哪些？",
             "灰度阶段",
-            "当前项目阻塞项"
+            "当前项目阻塞项",
+            "灰度阶段和当前项目风险项有哪些？",
+            "灰度阶段和当前项目待解决问题有哪些？",
+            "灰度阶段和当前项目阻塞项有哪些？ 林晓 负责 完成 上传 首个 类合"
           ]
         },
         {
@@ -701,32 +679,30 @@
           "returned_docs": [
             "03_project_plan.md",
             "08_budget.md",
-            "04_project_review.md",
-            "10_meeting_minutes.md",
-            "05_course_rag.md"
+            "04_project_review.md"
           ],
           "first_rank": 2,
           "keyword_hit": true,
           "queries": [
             "它包含哪些项目？",
-            "2027 年产品总预算是多少？；它包含哪些项目？"
+            "2027 年产品总预算是多少？；它包含哪些项目？",
+            "2027 年产品总预算是多少？；它包含哪些项目？ ocr 首个 类合 目负 目标 河项"
           ]
         },
         {
           "id": "r010",
           "method": "local",
           "returned_docs": [
-            "10_meeting_minutes.md",
             "07_security_policy.md",
-            "03_project_plan.md",
-            "12_student_study.md",
-            "04_project_review.md"
+            "10_meeting_minutes.md",
+            "03_project_plan.md"
           ],
-          "first_rank": 2,
+          "first_rank": 1,
           "keyword_hit": true,
           "queries": [
             "这必须在多久内完成？",
-            "发生跨租户访问事故后多久完成复盘？；这必须在多久内完成？"
+            "发生跨租户访问事故后多久完成复盘？；这必须在多久内完成？",
+            "发生跨租户访问事故后多久完成复盘？；这必须在多久内完成？ 私有 上传 默认 阶段 理员 现跨"
           ]
         }
       ]

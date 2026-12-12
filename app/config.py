@@ -103,6 +103,12 @@ class Settings:
     query_original_weight: float = 2.0
     query_rewrite_weight: float = 1.5
     query_expansion_weight: float = 1.0
+    query_domain_expansion_enabled: bool = True
+    query_prf_enabled: bool = True
+    query_prf_seed_count: int = 3
+    query_prf_max_terms: int = 6
+    query_prf_weight: float = 0.75
+    query_coverage_fusion_enabled: bool = True
     embedding_backend: str = "local"
     embedding_local_model: str = "BAAI/bge-small-zh-v1.5"
     embedding_local_device: str = "cpu"
@@ -259,6 +265,18 @@ class Settings:
             ),
             query_expansion_weight=float(
                 os.getenv("QUERY_EXPANSION_WEIGHT", "1.0")
+            ),
+            query_domain_expansion_enabled=_env_bool(
+                "QUERY_DOMAIN_EXPANSION_ENABLED",
+                True,
+            ),
+            query_prf_enabled=_env_bool("QUERY_PRF_ENABLED", True),
+            query_prf_seed_count=int(os.getenv("QUERY_PRF_SEED_COUNT", "3")),
+            query_prf_max_terms=int(os.getenv("QUERY_PRF_MAX_TERMS", "6")),
+            query_prf_weight=float(os.getenv("QUERY_PRF_WEIGHT", "0.75")),
+            query_coverage_fusion_enabled=_env_bool(
+                "QUERY_COVERAGE_FUSION_ENABLED",
+                True,
             ),
         )
 

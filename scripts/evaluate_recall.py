@@ -71,18 +71,17 @@ def evaluate(
     top_k: int,
 ) -> dict[str, object]:
     results = {}
-    for name, rewrite_enabled, original_weight, rewrite_weight, expansion_weight in [
-        ("original_only", False, 2.0, 1.5, 1.0),
-        ("local_balanced", True, 2.0, 1.5, 1.0),
-        ("local_low_expansion", True, 2.0, 1.5, 0.5),
-        ("local_original_focus", True, 3.0, 2.0, 0.5),
+    for name, rewrite_enabled, prf_enabled, coverage_enabled in [
+        ("original_only", False, False, False),
+        ("local_query_planning", True, False, False),
+        ("local_with_prf", True, True, False),
+        ("local_with_prf_and_coverage", True, True, True),
     ]:
         settings = replace(
             DEFAULT_SETTINGS,
             query_rewrite_enabled=rewrite_enabled,
-            query_original_weight=original_weight,
-            query_rewrite_weight=rewrite_weight,
-            query_expansion_weight=expansion_weight,
+            query_prf_enabled=prf_enabled,
+            query_coverage_fusion_enabled=coverage_enabled,
             retrieval_rerank_backend="none",
         )
         recalls = []

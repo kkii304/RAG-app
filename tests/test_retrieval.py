@@ -5,6 +5,7 @@ import json
 from app.embeddings import cosine_similarity, local_embedding
 from app.retrieval import (
     bm25_search,
+    build_prf_query,
     build_retrieval_index,
     clear_retrieval_index_cache,
     get_retrieval_index,
@@ -166,6 +167,41 @@ def test_large_retrieval_index_uses_usearch_ann(monkeypatch):
     index = build_retrieval_index(chunks)
 
     assert index.dense_backends["local_hash_v1"] == "usearch_hnsw"
+
+
+def test_prf_uses_terms_from_top_seed_chunks():
+    chunks = [
+        {
+            "id": "budget",
+            "document_id": "d1",
+            "document_name": "预算.md",
+            "text": "OCR 和模型调用预算。",
+            "location": "全文",
+            "search_tokens": json.dumps(["OCR", "模型", "调用", "预算"]),
+            "embedding": json.dumps([1.0, 0.0]),
+            "embedding_source": "local_hash_v1",
+        },
+        {
+            "id": "other",
+            "document_id": "d2",
+            "document_name": "资料.md",
+            "text": "其他内容。",
+            "location": "全文",
+            "search_tokens": json.dumps(["其他", "内容"]),
+            "embedding": json.dumps([0.0, 1.0]),
+            "embedding_source": "local_hash_v1",
+        },
+    ]
+
+    query = build_prf_query(
+        chunks,
+        [chunks[0]],
+        "2027 年产品总预算是多少？",
+        max_terms=4,
+    )
+
+    assert query is not None
+    assert "OCR" in query
 
 
 def test_rag_acronym_survives_generic_question_wording():

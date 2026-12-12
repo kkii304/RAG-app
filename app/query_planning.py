@@ -21,6 +21,20 @@ QUERY_PLANNER_SYSTEM_PROMPT = """你是知识库检索查询规划器，只负�
 输出格式：
 {"standalone_query":"完整问题","expansions":["扩展查询1","扩展查询2"]}"""
 
+DOMAIN_EXPANSIONS = {
+    "负责人": ("项目经理",),
+    "住宿标准": ("住宿费上限", "住宿限额"),
+    "报销": ("费用报销", "报销单"),
+    "权限": ("访问控制", "授权范围"),
+    "阻塞项": ("风险项", "待解决问题"),
+    "压缩格式": ("压缩包格式", "支持的文件类型"),
+    "发布时间": ("发布日期", "上线时间"),
+    "复盘": ("事故复盘", "回顾分析"),
+    "依据不足": ("没有找到足够依据", "证据不足"),
+    "模型调用": ("LLM 调用", "大模型调用"),
+    "OCR": ("文字识别", "光学字符识别"),
+}
+
 
 @dataclass(frozen=True)
 class QueryPlan:
@@ -131,7 +145,7 @@ def _clean_subquery(value: str) -> str:
     return query.strip(" ，,；;、")
 
 
-def _local_expansions(question: str) -> list[str]:
+def _compound_expansions(question: str) -> list[str]:
     has_parallel_signal = bool(
         re.search(r"分别|各自|以及|还有|、|；|;|，|,", question)
     )
@@ -149,12 +163,39 @@ def _local_expansions(question: str) -> list[str]:
     )[:4]
 
 
+def _domain_expansions(question: str) -> list[str]:
+    queries: list[str] = []
+    for term, alternatives in DOMAIN_EXPANSIONS.items():
+        if term.lower() not in question.lower():
+            continue
+        pattern = re.compile(re.escape(term), flags=re.IGNORECASE)
+        queries.extend(pattern.sub(alternative, question, count=1) for alternative in alternatives)
+    return _unique_queries(query for query in queries if query != question)[:4]
+
+
+def _local_expansions(
+    question: str,
+    *,
+    domain_enabled: bool,
+) -> list[str]:
+    return _unique_queries(
+        [
+            *_compound_expansions(question),
+            *(_domain_expansions(question) if domain_enabled else []),
+        ]
+    )[:4]
+
+
 def _local_plan(
     original: str,
     history: list[dict[str, Any]] | None,
+    settings: Settings,
 ) -> QueryPlan:
     standalone = _local_standalone_query(original, history)
-    expansions = _local_expansions(original)
+    expansions = _local_expansions(
+        original,
+        domain_enabled=settings.query_domain_expansion_enabled,
+    )
     changed = standalone != original or bool(expansions)
     return QueryPlan(
         original_query=original,
@@ -194,7 +235,7 @@ def build_query_plan(
             standalone_query=original,
         )
     if not llm_configured(settings):
-        return _local_plan(original, history)
+        return _local_plan(original, history, settings)
 
     expansion_limit = max(0, min(settings.query_expansion_count, 4))
     history_text = _history_text(history, settings.query_history_messages)
@@ -215,7 +256,7 @@ def build_query_plan(
         )
         payload = _parse_plan_response(result.answer)
     except (LlmUnavailable, ValueError, json.JSONDecodeError) as exc:
-        fallback = _local_plan(original, history)
+        fallback = _local_plan(original, history, settings)
         return QueryPlan(
             original_query=fallback.original_query,
             standalone_query=fallback.standalone_query,
@@ -232,7 +273,10 @@ def build_query_plan(
         raw_expansions = []
     base_queries = {original.casefold(), standalone.casefold()}
     candidate_expansions = [
-        *_local_expansions(original),
+        *_local_expansions(
+            original,
+            domain_enabled=settings.query_domain_expansion_enabled,
+        ),
         *(
             normalized
             for value in raw_expansions

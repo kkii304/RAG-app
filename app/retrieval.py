@@ -223,6 +223,64 @@ def clear_retrieval_index_cache() -> None:
         _INDEX_CACHE.clear()
 
 
+def build_prf_query(
+    chunks: list[dict[str, Any]],
+    seeds: list[dict[str, Any]],
+    original_query: str,
+    *,
+    max_terms: int = 6,
+) -> str | None:
+    if not seeds or max_terms <= 0:
+        return None
+    index = get_retrieval_index(chunks)
+    positions = {
+        str(chunk["id"]): position
+        for position, chunk in enumerate(index.chunks)
+    }
+    query_tokens = set(significant_query_tokens(original_query))
+    term_frequency: Counter[str] = Counter()
+    term_documents = Counter()
+    for seed in seeds:
+        position = positions.get(str(seed["id"]))
+        if position is None:
+            continue
+        tokens = {
+            token
+            for token in index.token_counts[position]
+            if token not in GENERIC_QUERY_TOKENS
+            and token not in query_tokens
+            and len(token) >= 2
+            and not token.isdigit()
+        }
+        term_frequency.update(tokens)
+        term_documents.update(tokens)
+
+    scored_terms = []
+    for token, frequency in term_frequency.items():
+        document_frequency = index.document_frequency[token]
+        idf = math.log(
+            (index.size + 1) / (document_frequency + 1)
+        ) + 1.0
+        scored_terms.append(
+            (
+                frequency * idf,
+                term_documents[token],
+                token,
+            )
+        )
+    scored_terms.sort(reverse=True)
+    selected: list[str] = []
+    for _, _, token in scored_terms:
+        if token in selected:
+            continue
+        selected.append(token)
+        if len(selected) >= max_terms:
+            break
+    if not selected:
+        return None
+    return f"{original_query} {' '.join(selected)}"
+
+
 def _indexed_bm25_search(
     index: RetrievalIndex,
     question: str,

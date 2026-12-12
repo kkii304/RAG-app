@@ -48,6 +48,16 @@ def test_local_plan_decomposes_compound_question(settings):
     assert any("人工智能期末考试地点" in query for query in plan.expansions)
 
 
+def test_local_plan_adds_domain_aliases(settings):
+    plan = build_query_plan(
+        settings=settings,
+        question="星河项目负责人是谁？",
+    )
+
+    assert plan.method == "local"
+    assert any("项目经理" in query for query in plan.expansions)
+
+
 def test_query_plan_rewrites_and_expands_with_history(settings, monkeypatch):
     configured = replace(
         settings,
@@ -110,7 +120,8 @@ def test_query_plan_falls_back_on_invalid_json(settings, monkeypatch):
 
     plan = build_query_plan(settings=configured, question="项目负责人是谁？")
 
-    assert plan.queries == ("项目负责人是谁？",)
+    assert plan.queries[0] == "项目负责人是谁？"
+    assert "本地查询规划" in plan.warning
     assert "查询改写失败" in plan.warning
 
 
