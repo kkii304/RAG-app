@@ -38,8 +38,9 @@ pinned: false
 - ZIP/7Z/RAR（安全解压并逐文件入库）
 - 按标题、段落、页、幻灯片和工作表生成结构感知切片，并使用中文/英文标点递归切分。
 - 短段落在同一章节内自动合并，长文本保留可配置 overlap，并为 Embedding 补充文件名、章节和位置上下文。
-- 本地中文/英文关键词 + 哈希向量混合检索，不依赖外部模型即可工作。
-- 可配置 OpenAI-compatible Embedding；服务失败时自动降级到本地向量。
+- 默认使用本地 `BAAI/bge-small-zh-v1.5` 生成 512 维中文语义向量，查询与文档采用 BGE 非对称输入。
+- 保留中文/英文关键词混合检索；本地模型不可用时降级到哈希向量，也可由工作区配置 OpenAI-compatible Embedding 覆盖。
+- Embedding 模型切换后，可先运行 `python scripts/reindex_embeddings.py` 检查旧索引，再添加 `--apply` 重建文档 chunks 和向量。
 - 自动分类、主题知识卡和跨版本冲突提示。
 - 持久流式会话，问答历史跨刷新保留。
 - Yjs 多人实时知识卡协作，支持在线人数与快照恢复。

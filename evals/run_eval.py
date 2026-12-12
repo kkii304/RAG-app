@@ -40,6 +40,7 @@ def run(dataset: Path = DATASET, top_k: int = 8) -> dict:
             llm_model="",
             embedding_api_key="",
             embedding_model="",
+            embedding_backend="hash",
         )
         settings.ensure_directories()
         database = Database(settings.db_path)

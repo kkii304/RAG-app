@@ -1,0 +1,92 @@
+{
+  "document_count": 12,
+  "chunk_count": 12,
+  "query_count": 33,
+  "top_k": 5,
+  "results": [
+    {
+      "model": "hash",
+      "dimension": 384,
+      "query_prefix": "",
+      "passage_prefix": "",
+      "load_seconds": 0.0,
+      "document_encode_seconds": 0.008,
+      "query_encode_seconds": 0.006,
+      "dense_retrieval_seconds": 0.001,
+      "hybrid_retrieval_seconds": 1.488,
+      "dense": {
+        "doc_recall_at_5": 0.9091,
+        "mrr": 0.798,
+        "keyword_hit_at_5": 0.9091
+      },
+      "hybrid_vector_weight_sweep": {
+        "vector_weight_0.16": {
+          "seconds": 0.388,
+          "doc_recall_at_5": 0.9697,
+          "mrr": 0.8763,
+          "keyword_hit_at_5": 0.9697
+        },
+        "vector_weight_0.24": {
+          "seconds": 0.372,
+          "doc_recall_at_5": 0.9697,
+          "mrr": 0.8586,
+          "keyword_hit_at_5": 0.9697
+        },
+        "vector_weight_0.32": {
+          "seconds": 0.371,
+          "doc_recall_at_5": 0.9697,
+          "mrr": 0.8586,
+          "keyword_hit_at_5": 0.9697
+        },
+        "vector_weight_0.40": {
+          "seconds": 0.357,
+          "doc_recall_at_5": 0.9697,
+          "mrr": 0.8586,
+          "keyword_hit_at_5": 0.9697
+        }
+      }
+    },
+    {
+      "model": "BAAI/bge-small-zh-v1.5",
+      "dimension": 512,
+      "query_prefix": "为这个句子生成表示以用于检索相关文章：",
+      "passage_prefix": "",
+      "load_seconds": 4.434,
+      "document_encode_seconds": 0.973,
+      "query_encode_seconds": 0.377,
+      "dense_retrieval_seconds": 0.001,
+      "hybrid_retrieval_seconds": 1.328,
+      "dense": {
+        "doc_recall_at_5": 0.9697,
+        "mrr": 0.8217,
+        "keyword_hit_at_5": 0.9697
+      },
+      "hybrid_vector_weight_sweep": {
+        "vector_weight_0.16": {
+          "seconds": 0.334,
+          "doc_recall_at_5": 0.9697,
+          "mrr": 0.8662,
+          "keyword_hit_at_5": 0.9697
+        },
+        "vector_weight_0.24": {
+          "seconds": 0.337,
+          "doc_recall_at_5": 0.9697,
+          "mrr": 0.8662,
+          "keyword_hit_at_5": 0.9697
+        },
+        "vector_weight_0.32": {
+          "seconds": 0.333,
+          "doc_recall_at_5": 0.9697,
+          "mrr": 0.8662,
+          "keyword_hit_at_5": 0.9697
+        },
+        "vector_weight_0.40": {
+          "seconds": 0.324,
+          "doc_recall_at_5": 0.9697,
+          "mrr": 0.8662,
+          "keyword_hit_at_5": 0.9697
+        }
+      }
+    }
+  ]
+}

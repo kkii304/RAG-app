@@ -1,0 +1,12 @@
+{"id":"s001","category":"paraphrase","question":"出差去北京住一晚最多能报多少钱？","expected_docs":["01_travel_policy_2026.md"],"expected_keywords":["650"]}
+{"id":"s002","category":"paraphrase","question":"回来以后多久之内必须把报销单交上去？","expected_docs":["01_travel_policy_2026.md"],"expected_keywords":["15"]}
+{"id":"s003","category":"comparison","question":"今年和去年的住宿费上限差了多少？","expected_docs":["01_travel_policy_2026.md","02_travel_policy_2025.md"],"expected_keywords":["500","650"]}
+{"id":"s004","category":"paraphrase","question":"谁在带星河这个项目？","expected_docs":["03_project_plan.md","04_project_review.md"],"expected_keywords":["林晓"]}
+{"id":"s005","category":"paraphrase","question":"目前挡着项目继续推进的坑有哪些？","expected_docs":["04_project_review.md"],"expected_keywords":["知识库级权限","实时协同编辑"]}
+{"id":"s006","category":"paraphrase","question":"混合搜索一般会同时利用哪两类信号？","expected_docs":["05_course_rag.md"],"expected_keywords":["关键词","向量"]}
+{"id":"s007","category":"paraphrase","question":"经理能不能偷看员工自己库里的正文？","expected_docs":["07_security_policy.md","10_meeting_minutes.md"],"expected_keywords":["不能","不得"]}
+{"id":"s008","category":"paraphrase","question":"租户之间串数据后多长时间内要复盘？","expected_docs":["07_security_policy.md"],"expected_keywords":["24 小时"]}
+{"id":"s009","category":"paraphrase","question":"系统认哪些打包文件？","expected_docs":["09_customer_faq.md"],"expected_keywords":["ZIP","7Z","RAR"]}
+{"id":"s010","category":"paraphrase","question":"模型找不到资料时产品要求它怎么处理？","expected_docs":["09_customer_faq.md"],"expected_keywords":["没有找到足够依据"]}
+{"id":"s011","category":"paraphrase","question":"为什么要把上传流程改成后台慢慢处理？","expected_docs":["10_meeting_minutes.md"],"expected_keywords":["后台任务","排队"]}
+{"id":"s012","category":"paraphrase","question":"复习最后几天还应该继续啃新章节吗？","expected_docs":["12_student_study.md"],"expected_keywords":["停止学习新章节"]}

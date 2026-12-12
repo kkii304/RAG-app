@@ -165,6 +165,7 @@ def hybrid_search(
     query_embedding: list[float] | None = None,
     query_source: str = LOCAL_SOURCE,
     top_k: int = 8,
+    vector_weight: float = 0.16,
 ) -> list[dict[str, Any]]:
     query_tokens = significant_query_tokens(question)
     lexical = bm25_search(
@@ -243,7 +244,7 @@ def hybrid_search(
             lexical_normalized * 0.62
             + coverage * 0.24
             + title_coverage * 0.18
-            + vector_normalized * 0.16
+            + vector_normalized * vector_weight
         )
         if coverage == 0 and query_tokens:
             score -= 0.12

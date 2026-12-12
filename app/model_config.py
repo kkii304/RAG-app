@@ -84,4 +84,9 @@ def effective_settings(
             if workspace_embedding_override
             else settings.embedding_api_key
         ),
+        embedding_backend=(
+            "api"
+            if workspace_embedding_override
+            else settings.embedding_backend
+        ),
     )

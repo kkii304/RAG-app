@@ -260,6 +260,7 @@ def ingest_path(
         embeddings = embed_texts(
             [row["embedding_text"] for row in chunk_rows],
             settings,
+            purpose="document",
         )
         if embeddings.warning:
             parsed.warnings.append(embeddings.warning)
@@ -403,6 +404,7 @@ def reprocess_document(
         embeddings = embed_texts(
             [row["embedding_text"] for row in chunk_rows],
             settings,
+            purpose="document",
         )
         if embeddings.warning:
             parsed.warnings.append(embeddings.warning)

@@ -9,6 +9,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
     DATA_DIR=/data \
+    HF_HOME=/data/.huggingface \
     COLLAB_ENABLED=true
 
 RUN if [ "$APT_MIRROR" != "deb.debian.org" ]; then \

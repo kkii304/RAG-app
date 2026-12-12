@@ -38,7 +38,7 @@ from .answering import (
 )
 from .config import BASE_DIR, DEFAULT_SETTINGS, Settings
 from .db import AccountDeletionBlocked, Database, new_id
-from .embeddings import embedding_configured
+from .embeddings import embedding_configured, embedding_model_label
 from .file_types import ALL_UPLOAD_LIMITS, ARCHIVE_LIMITS
 from .ingestion import prepare_queued_document
 from .llm import LlmUnavailable, generate_with_llm, llm_configured, stream_with_llm
@@ -525,6 +525,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "llm_configured": llm_configured(active_settings),
             "ocr_enabled": ocr_available(active_settings),
             "embedding_configured": embedding_configured(active_settings),
+            "embedding_backend": active_settings.embedding_backend,
+            "embedding_model": embedding_model_label(active_settings),
             "supported_extensions": list(ALL_UPLOAD_LIMITS),
             "archive_extensions": list(ARCHIVE_LIMITS),
             "email_verification_required": active_settings.require_email_verification,
@@ -1088,8 +1090,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "llm_model": model_settings.llm_model or None,
             "has_llm_api_key": bool(model_settings.llm_api_key),
             "embedding_configured": embedding_configured(model_settings),
+            "embedding_backend": model_settings.embedding_backend,
             "embedding_base_url": model_settings.embedding_base_url,
-            "embedding_model": model_settings.embedding_model or "本地哈希向量",
+            "embedding_model": embedding_model_label(model_settings),
             "has_embedding_api_key": bool(model_settings.embedding_api_key),
             "ocr_enabled": ocr_available(active_settings),
         }

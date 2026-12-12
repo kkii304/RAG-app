@@ -110,7 +110,13 @@ def prepare_answer_context(
         history=history,
     )
     queries = list(query_plan.queries)
-    embedding = embed_texts(queries, settings)
+    embedding = embed_texts(queries, settings, purpose="query")
+    stale_embedding_count = sum(
+        1
+        for chunk in chunks
+        if chunk.get("embedding")
+        and chunk.get("embedding_source") != embedding.source
+    )
     candidate_k = min(max(top_k * 3, 24), 60)
     merged: dict[str, dict[str, Any]] = {}
     for query_index, query in enumerate(queries):
@@ -179,7 +185,16 @@ def prepare_answer_context(
         "query_plan": query_plan,
         "warning": "；".join(
             value
-            for value in (embedding.warning, query_plan.warning)
+            for value in (
+                embedding.warning,
+                query_plan.warning,
+                (
+                    f"{stale_embedding_count} 个 chunk 使用了旧 Embedding，"
+                    "请重建索引后才能启用新的语义检索"
+                    if stale_embedding_count
+                    else None
+                ),
+            )
             if value
         ),
     }

@@ -62,6 +62,7 @@ def settings(tmp_path: Path) -> Settings:
         trusted_proxy_headers=False,
         max_upload_bytes=100 * 1024 * 1024,
         model_encryption_key="test-model-encryption-key",
+        embedding_backend="hash",
     )
 
 

@@ -100,6 +100,10 @@ class Settings:
     query_rewrite_enabled: bool = True
     query_expansion_count: int = 2
     query_history_messages: int = 6
+    embedding_backend: str = "local"
+    embedding_local_model: str = "BAAI/bge-small-zh-v1.5"
+    embedding_local_device: str = "cpu"
+    embedding_query_prefix: str = "为这个句子生成表示以用于检索相关文章："
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -152,6 +156,19 @@ class Settings:
             embedding_api_key=os.getenv("EMBEDDING_API_KEY", "").strip(),
             embedding_model=os.getenv("EMBEDDING_MODEL", "").strip(),
             embedding_timeout_seconds=int(os.getenv("EMBEDDING_TIMEOUT_SECONDS", "60")),
+            embedding_backend=os.getenv("EMBEDDING_BACKEND", "local").strip().lower(),
+            embedding_local_model=os.getenv(
+                "EMBEDDING_LOCAL_MODEL",
+                "BAAI/bge-small-zh-v1.5",
+            ).strip(),
+            embedding_local_device=os.getenv(
+                "EMBEDDING_LOCAL_DEVICE",
+                "cpu",
+            ).strip(),
+            embedding_query_prefix=os.getenv(
+                "EMBEDDING_QUERY_PREFIX",
+                "为这个句子生成表示以用于检索相关文章：",
+            ).strip(),
             collab_enabled=_env_bool("COLLAB_ENABLED", True),
             collab_port=int(os.getenv("COLLAB_PORT", "8090")),
             collab_ws_url=os.getenv("COLLAB_WS_URL", "").strip(),
