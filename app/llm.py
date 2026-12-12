@@ -133,6 +133,15 @@ def generate_with_llm(
     )
 
 
+def _render_source(item: dict[str, Any], index: int) -> str:
+    source_id = item.get("source_id") or f"S{index}"
+    text = item.get("context_text") or item["text"]
+    return (
+        f'<source id="{source_id}" file="{item["document_name"]}" '
+        f'location="{item["location"]}">\n{text}\n</source>'
+    )
+
+
 def build_payload(
     settings: Settings,
     question: str,
@@ -141,10 +150,7 @@ def build_payload(
     stream: bool = False,
 ) -> dict[str, Any]:
     evidence_text = "\n\n".join(
-        (
-            f'<source id="S{index}" file="{item["document_name"]}" '
-            f'location="{item["location"]}">\n{item["text"]}\n</source>'
-        )
+        _render_source(item, index)
         for index, item in enumerate(evidence, start=1)
     )
     return {

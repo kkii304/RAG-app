@@ -110,6 +110,9 @@ class Settings:
     retrieval_rerank_backend: str = "none"
     retrieval_rerank_model: str = "Horizon-Labs/multilingual-reranker-small"
     retrieval_rerank_candidates: int = 20
+    context_expand_parent: bool = True
+    context_max_chars: int = 12_000
+    context_item_max_chars: int = 3_000
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -192,6 +195,11 @@ class Settings:
             ).strip(),
             retrieval_rerank_candidates=int(
                 os.getenv("RETRIEVAL_RERANK_CANDIDATES", "20")
+            ),
+            context_expand_parent=_env_bool("CONTEXT_EXPAND_PARENT", True),
+            context_max_chars=int(os.getenv("CONTEXT_MAX_CHARS", "12000")),
+            context_item_max_chars=int(
+                os.getenv("CONTEXT_ITEM_MAX_CHARS", "3000")
             ),
             collab_enabled=_env_bool("COLLAB_ENABLED", True),
             collab_port=int(os.getenv("COLLAB_PORT", "8090")),

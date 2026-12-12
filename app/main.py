@@ -1974,6 +1974,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             evidence = context["evidence"]
             citations = context["citations"]
             retrieval_results = context["retrieval_results"]
+            model_evidence = context["model_evidence"]
+            context_info = context["context_info"]
             query_plan = context["query_plan"]
             warning = context["warning"]
             parts: list[str] = []
@@ -1988,6 +1990,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                         "citation_count": len(citations),
                         "retrieval_results": retrieval_results,
                         "citations": citations,
+                        "context_info": context_info,
                         "query_plan": query_plan.to_dict(),
                         "warning": warning,
                     },
@@ -2003,7 +2006,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                         async for delta in stream_with_llm(
                             settings=answer_settings,
                             question=query_plan.standalone_query,
-                            evidence=evidence,
+                            evidence=model_evidence,
                         ):
                             parts.append(delta)
                             yield event("delta", {"text": delta})
@@ -2060,6 +2063,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                         "answer": final_answer,
                         "expanded_answer": final_answer,
                         "retrieval_results": retrieval_results,
+                        "context_info": context_info,
                         "query_plan": query_plan.to_dict(),
                         "generated_by": generated_by,
                         "model": model_name,

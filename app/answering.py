@@ -4,6 +4,7 @@ import re
 from typing import Any
 
 from .config import Settings
+from .context_builder import build_llm_context
 from .llm import LlmUnavailable, generate_with_llm, llm_configured
 from .embeddings import embed_texts
 from .query_planning import QueryPlan, build_query_plan
@@ -178,6 +179,7 @@ def prepare_answer_context(
         items=ranked_candidates[:rerank_limit],
         top_k=top_k,
     )
+    model_evidence, context_info = build_llm_context(evidence, settings)
     citations = [
         {
             "id": f"S{index}",
@@ -196,6 +198,8 @@ def prepare_answer_context(
         "evidence": evidence,
         "citations": citations,
         "retrieval_results": _retrieval_results(evidence, citations),
+        "model_evidence": model_evidence,
+        "context_info": context_info,
         "query_plan": query_plan,
         "warning": "；".join(
             value
@@ -257,6 +261,8 @@ def answer_question(
     evidence = context["evidence"]
     citations = context["citations"]
     retrieval_results = context["retrieval_results"]
+    model_evidence = context["model_evidence"]
+    context_info = context["context_info"]
     query_plan: QueryPlan = context["query_plan"]
     embedding_warning = context["warning"]
 
@@ -270,6 +276,7 @@ def answer_question(
             "generated_by": "none",
             "model": None,
             "citations": [],
+            "context_info": context_info,
             "query_plan": query_plan.to_dict(),
             "warning": embedding_warning,
         }
@@ -284,6 +291,7 @@ def answer_question(
             "generated_by": "local_extractive",
             "model": None,
             "citations": citations,
+            "context_info": context_info,
             "query_plan": query_plan.to_dict(),
             "warning": embedding_warning,
         }
@@ -292,7 +300,7 @@ def answer_question(
         result = generate_with_llm(
             settings=settings,
             question=query_plan.standalone_query,
-            evidence=evidence,
+            evidence=model_evidence,
         )
         result.answer, valid_citations = select_used_citations(
             normalize_answer_text(result.answer),
@@ -307,6 +315,7 @@ def answer_question(
             "generated_by": "llm",
             "model": result.model,
             "citations": valid_citations,
+            "context_info": context_info,
             "query_plan": query_plan.to_dict(),
             "warning": embedding_warning,
         }
@@ -320,6 +329,7 @@ def answer_question(
             "generated_by": "local_extractive_fallback",
             "model": None,
             "citations": citations,
+            "context_info": context_info,
             "query_plan": query_plan.to_dict(),
             "warning": "；".join(
                 value

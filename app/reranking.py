@@ -20,6 +20,19 @@ def _load_cross_encoder(model_name: str):
         return CrossEncoder(model_name, device="cpu")
 
 
+def _rerank_passage(item: dict[str, Any]) -> str:
+    heading = str(item.get("heading_path") or "").strip()
+    return "\n".join(
+        part
+        for part in (
+            str(item.get("document_name") or "").strip(),
+            heading,
+            str(item.get("text") or "").strip(),
+        )
+        if part
+    )
+
+
 def rerank_results(
     *,
     settings: Settings,
@@ -36,7 +49,7 @@ def rerank_results(
         with _RERANK_MODEL_LOCK:
             model = _load_cross_encoder(settings.retrieval_rerank_model)
             scores = model.predict(
-                [(question, str(item["text"])) for item in items],
+                [(question, _rerank_passage(item)) for item in items],
                 batch_size=8,
                 show_progress_bar=False,
             )
