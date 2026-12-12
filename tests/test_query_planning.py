@@ -21,6 +21,33 @@ def test_query_plan_uses_original_without_llm(settings):
     assert plan.warning is None
 
 
+def test_local_plan_resolves_pronoun_from_history(settings):
+    plan = build_query_plan(
+        settings=settings,
+        question="它的住宿上限是多少？",
+        history=[
+            {"role": "user", "content": "2026 年一线城市差旅住宿标准是什么？"},
+            {"role": "assistant", "content": "一线城市住宿标准为 650 元。"},
+        ],
+    )
+
+    assert plan.method == "local"
+    assert "2026 年一线城市差旅住宿标准" in plan.standalone_query
+    assert "它的住宿上限是多少" in plan.standalone_query
+    assert plan.original_query == "它的住宿上限是多少？"
+
+
+def test_local_plan_decomposes_compound_question(settings):
+    plan = build_query_plan(
+        settings=settings,
+        question="星河项目负责人和人工智能期末考试地点分别是什么？",
+    )
+
+    assert plan.method == "local"
+    assert "星河项目负责人" in plan.expansions
+    assert any("人工智能期末考试地点" in query for query in plan.expansions)
+
+
 def test_query_plan_rewrites_and_expands_with_history(settings, monkeypatch):
     configured = replace(
         settings,

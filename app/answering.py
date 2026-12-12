@@ -119,7 +119,10 @@ def prepare_answer_context(
         if chunk.get("embedding")
         and chunk.get("embedding_source") != embedding.source
     )
-    candidate_k = min(max(top_k * 3, 24), 60)
+    candidate_k = min(
+        max(top_k * 3, settings.retrieval_multi_query_candidates),
+        100,
+    )
     merged: dict[str, dict[str, Any]] = {}
     for query_index, query in enumerate(queries):
         query_embedding = (
@@ -138,11 +141,11 @@ def prepare_answer_context(
             rrf_k=settings.retrieval_rrf_k,
         )
         if query_index == 0:
-            query_weight = 2.0
+            query_weight = settings.query_original_weight
         elif query_index == 1 and query_plan.standalone_query != query_plan.original_query:
-            query_weight = 1.5
+            query_weight = settings.query_rewrite_weight
         else:
-            query_weight = 1.0
+            query_weight = settings.query_expansion_weight
         for rank, item in enumerate(query_results, start=1):
             entry = merged.setdefault(item["id"], dict(item))
             entry["rrf_score"] = entry.get("rrf_score", 0.0) + (

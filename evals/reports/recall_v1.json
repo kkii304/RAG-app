@@ -1,0 +1,735 @@
+{
+  "query_count": 10,
+  "chunk_count": 12,
+  "top_k": 5,
+  "results": {
+    "original_only": {
+      "recall_at_5": 1.0,
+      "mrr": 0.7833,
+      "keyword_hit_at_5": 1.0,
+      "methods": {
+        "none": 10
+      },
+      "details": [
+        {
+          "id": "r001",
+          "method": "none",
+          "returned_docs": [
+            "06_exam_notice.md",
+            "03_project_plan.md",
+            "04_project_review.md",
+            "12_student_study.md",
+            "08_budget.md"
+          ],
+          "first_rank": 1,
+          "keyword_hit": true,
+          "queries": [
+            "星河项目负责人和人工智能期末考试地点分别是什么？"
+          ]
+        },
+        {
+          "id": "r002",
+          "method": "none",
+          "returned_docs": [
+            "02_travel_policy_2025.md",
+            "01_travel_policy_2026.md",
+            "05_course_rag.md",
+            "09_customer_faq.md",
+            "07_security_policy.md"
+          ],
+          "first_rank": 2,
+          "keyword_hit": true,
+          "queries": [
+            "差旅住宿标准和系统支持的压缩格式分别是什么？"
+          ]
+        },
+        {
+          "id": "r003",
+          "method": "none",
+          "returned_docs": [
+            "07_security_policy.md",
+            "10_meeting_minutes.md",
+            "03_project_plan.md",
+            "09_customer_faq.md",
+            "12_student_study.md"
+          ],
+          "first_rank": 1,
+          "keyword_hit": true,
+          "queries": [
+            "私有库访问限制和跨租户复盘时限分别怎么规定？"
+          ]
+        },
+        {
+          "id": "r004",
+          "method": "none",
+          "returned_docs": [
+            "02_travel_policy_2025.md",
+            "01_travel_policy_2026.md",
+            "10_meeting_minutes.md",
+            "12_student_study.md",
+            "08_budget.md"
+          ],
+          "first_rank": 2,
+          "keyword_hit": true,
+          "queries": [
+            "它的住宿上限是多少？"
+          ]
+        },
+        {
+          "id": "r005",
+          "method": "none",
+          "returned_docs": [
+            "03_project_plan.md",
+            "01_travel_policy_2026.md",
+            "10_meeting_minutes.md",
+            "07_security_policy.md",
+            "04_project_review.md"
+          ],
+          "first_rank": 1,
+          "keyword_hit": true,
+          "queries": [
+            "负责人还是同一个人吗？"
+          ]
+        },
+        {
+          "id": "r006",
+          "method": "none",
+          "returned_docs": [
+            "05_course_rag.md",
+            "09_customer_faq.md",
+            "11_llm_policy.md",
+            "10_meeting_minutes.md",
+            "12_student_study.md"
+          ],
+          "first_rank": 1,
+          "keyword_hit": true,
+          "queries": [
+            "RAG 靠什么找资料，回答依据不足时怎么处理？"
+          ]
+        },
+        {
+          "id": "r007",
+          "method": "none",
+          "returned_docs": [
+            "08_budget.md",
+            "03_project_plan.md",
+            "10_meeting_minutes.md",
+            "02_travel_policy_2025.md",
+            "04_project_review.md"
+          ],
+          "first_rank": 1,
+          "keyword_hit": true,
+          "queries": [
+            "2027 年产品总预算和 OCR、模型调用预算分别是多少？"
+          ]
+        },
+        {
+          "id": "r008",
+          "method": "none",
+          "returned_docs": [
+            "04_project_review.md",
+            "03_project_plan.md",
+            "10_meeting_minutes.md",
+            "08_budget.md",
+            "12_student_study.md"
+          ],
+          "first_rank": 1,
+          "keyword_hit": true,
+          "queries": [
+            "灰度阶段和当前项目阻塞项有哪些？"
+          ]
+        },
+        {
+          "id": "r009",
+          "method": "none",
+          "returned_docs": [
+            "03_project_plan.md",
+            "04_project_review.md",
+            "08_budget.md",
+            "05_course_rag.md",
+            "12_student_study.md"
+          ],
+          "first_rank": 3,
+          "keyword_hit": true,
+          "queries": [
+            "它包含哪些项目？"
+          ]
+        },
+        {
+          "id": "r010",
+          "method": "none",
+          "returned_docs": [
+            "10_meeting_minutes.md",
+            "07_security_policy.md",
+            "03_project_plan.md",
+            "12_student_study.md",
+            "06_exam_notice.md"
+          ],
+          "first_rank": 2,
+          "keyword_hit": true,
+          "queries": [
+            "这必须在多久内完成？"
+          ]
+        }
+      ]
+    },
+    "local_balanced": {
+      "recall_at_5": 1.0,
+      "mrr": 0.8,
+      "keyword_hit_at_5": 1.0,
+      "methods": {
+        "local": 10
+      },
+      "details": [
+        {
+          "id": "r001",
+          "method": "local",
+          "returned_docs": [
+            "06_exam_notice.md",
+            "04_project_review.md",
+            "03_project_plan.md",
+            "12_student_study.md",
+            "08_budget.md"
+          ],
+          "first_rank": 1,
+          "keyword_hit": true,
+          "queries": [
+            "星河项目负责人和人工智能期末考试地点分别是什么？",
+            "星河项目负责人",
+            "人工智能期末考试地点"
+          ]
+        },
+        {
+          "id": "r002",
+          "method": "local",
+          "returned_docs": [
+            "05_course_rag.md",
+            "01_travel_policy_2026.md",
+            "02_travel_policy_2025.md",
+            "09_customer_faq.md",
+            "07_security_policy.md"
+          ],
+          "first_rank": 2,
+          "keyword_hit": true,
+          "queries": [
+            "差旅住宿标准和系统支持的压缩格式分别是什么？",
+            "差旅住宿标准",
+            "系统支持的压缩格式"
+          ]
+        },
+        {
+          "id": "r003",
+          "method": "local",
+          "returned_docs": [
+            "07_security_policy.md",
+            "10_meeting_minutes.md",
+            "03_project_plan.md",
+            "09_customer_faq.md",
+            "04_project_review.md"
+          ],
+          "first_rank": 1,
+          "keyword_hit": true,
+          "queries": [
+            "私有库访问限制和跨租户复盘时限分别怎么规定？",
+            "私有库访问限制",
+            "跨租户复盘时限"
+          ]
+        },
+        {
+          "id": "r004",
+          "method": "local",
+          "returned_docs": [
+            "02_travel_policy_2025.md",
+            "01_travel_policy_2026.md",
+            "10_meeting_minutes.md",
+            "12_student_study.md",
+            "04_project_review.md"
+          ],
+          "first_rank": 2,
+          "keyword_hit": true,
+          "queries": [
+            "它的住宿上限是多少？",
+            "2026 年一线城市的差旅住宿标准是什么？；它的住宿上限是多少？"
+          ]
+        },
+        {
+          "id": "r005",
+          "method": "local",
+          "returned_docs": [
+            "03_project_plan.md",
+            "01_travel_policy_2026.md",
+            "10_meeting_minutes.md",
+            "04_project_review.md",
+            "07_security_policy.md"
+          ],
+          "first_rank": 1,
+          "keyword_hit": true,
+          "queries": [
+            "负责人还是同一个人吗？",
+            "星河项目负责人是谁？；负责人还是同一个人吗？"
+          ]
+        },
+        {
+          "id": "r006",
+          "method": "local",
+          "returned_docs": [
+            "05_course_rag.md",
+            "09_customer_faq.md",
+            "11_llm_policy.md",
+            "10_meeting_minutes.md",
+            "04_project_review.md"
+          ],
+          "first_rank": 1,
+          "keyword_hit": true,
+          "queries": [
+            "RAG 靠什么找资料，回答依据不足时怎么处理？",
+            "RAG 靠什么找资料",
+            "回答依据不足时怎么处理"
+          ]
+        },
+        {
+          "id": "r007",
+          "method": "local",
+          "returned_docs": [
+            "08_budget.md",
+            "03_project_plan.md",
+            "10_meeting_minutes.md",
+            "02_travel_policy_2025.md",
+            "06_exam_notice.md"
+          ],
+          "first_rank": 1,
+          "keyword_hit": true,
+          "queries": [
+            "2027 年产品总预算和 OCR、模型调用预算分别是多少？",
+            "2027 年产品总预算",
+            "模型调用预算"
+          ]
+        },
+        {
+          "id": "r008",
+          "method": "local",
+          "returned_docs": [
+            "04_project_review.md",
+            "03_project_plan.md",
+            "10_meeting_minutes.md",
+            "08_budget.md",
+            "12_student_study.md"
+          ],
+          "first_rank": 1,
+          "keyword_hit": true,
+          "queries": [
+            "灰度阶段和当前项目阻塞项有哪些？",
+            "灰度阶段",
+            "当前项目阻塞项"
+          ]
+        },
+        {
+          "id": "r009",
+          "method": "local",
+          "returned_docs": [
+            "03_project_plan.md",
+            "08_budget.md",
+            "04_project_review.md",
+            "10_meeting_minutes.md",
+            "05_course_rag.md"
+          ],
+          "first_rank": 2,
+          "keyword_hit": true,
+          "queries": [
+            "它包含哪些项目？",
+            "2027 年产品总预算是多少？；它包含哪些项目？"
+          ]
+        },
+        {
+          "id": "r010",
+          "method": "local",
+          "returned_docs": [
+            "10_meeting_minutes.md",
+            "07_security_policy.md",
+            "03_project_plan.md",
+            "12_student_study.md",
+            "04_project_review.md"
+          ],
+          "first_rank": 2,
+          "keyword_hit": true,
+          "queries": [
+            "这必须在多久内完成？",
+            "发生跨租户访问事故后多久完成复盘？；这必须在多久内完成？"
+          ]
+        }
+      ]
+    },
+    "local_low_expansion": {
+      "recall_at_5": 1.0,
+      "mrr": 0.8,
+      "keyword_hit_at_5": 1.0,
+      "methods": {
+        "local": 10
+      },
+      "details": [
+        {
+          "id": "r001",
+          "method": "local",
+          "returned_docs": [
+            "06_exam_notice.md",
+            "03_project_plan.md",
+            "04_project_review.md",
+            "12_student_study.md",
+            "08_budget.md"
+          ],
+          "first_rank": 1,
+          "keyword_hit": true,
+          "queries": [
+            "星河项目负责人和人工智能期末考试地点分别是什么？",
+            "星河项目负责人",
+            "人工智能期末考试地点"
+          ]
+        },
+        {
+          "id": "r002",
+          "method": "local",
+          "returned_docs": [
+            "02_travel_policy_2025.md",
+            "01_travel_policy_2026.md",
+            "05_course_rag.md",
+            "09_customer_faq.md",
+            "07_security_policy.md"
+          ],
+          "first_rank": 2,
+          "keyword_hit": true,
+          "queries": [
+            "差旅住宿标准和系统支持的压缩格式分别是什么？",
+            "差旅住宿标准",
+            "系统支持的压缩格式"
+          ]
+        },
+        {
+          "id": "r003",
+          "method": "local",
+          "returned_docs": [
+            "07_security_policy.md",
+            "10_meeting_minutes.md",
+            "03_project_plan.md",
+            "09_customer_faq.md",
+            "12_student_study.md"
+          ],
+          "first_rank": 1,
+          "keyword_hit": true,
+          "queries": [
+            "私有库访问限制和跨租户复盘时限分别怎么规定？",
+            "私有库访问限制",
+            "跨租户复盘时限"
+          ]
+        },
+        {
+          "id": "r004",
+          "method": "local",
+          "returned_docs": [
+            "02_travel_policy_2025.md",
+            "01_travel_policy_2026.md",
+            "10_meeting_minutes.md",
+            "12_student_study.md",
+            "04_project_review.md"
+          ],
+          "first_rank": 2,
+          "keyword_hit": true,
+          "queries": [
+            "它的住宿上限是多少？",
+            "2026 年一线城市的差旅住宿标准是什么？；它的住宿上限是多少？"
+          ]
+        },
+        {
+          "id": "r005",
+          "method": "local",
+          "returned_docs": [
+            "03_project_plan.md",
+            "01_travel_policy_2026.md",
+            "10_meeting_minutes.md",
+            "04_project_review.md",
+            "07_security_policy.md"
+          ],
+          "first_rank": 1,
+          "keyword_hit": true,
+          "queries": [
+            "负责人还是同一个人吗？",
+            "星河项目负责人是谁？；负责人还是同一个人吗？"
+          ]
+        },
+        {
+          "id": "r006",
+          "method": "local",
+          "returned_docs": [
+            "05_course_rag.md",
+            "09_customer_faq.md",
+            "11_llm_policy.md",
+            "10_meeting_minutes.md",
+            "04_project_review.md"
+          ],
+          "first_rank": 1,
+          "keyword_hit": true,
+          "queries": [
+            "RAG 靠什么找资料，回答依据不足时怎么处理？",
+            "RAG 靠什么找资料",
+            "回答依据不足时怎么处理"
+          ]
+        },
+        {
+          "id": "r007",
+          "method": "local",
+          "returned_docs": [
+            "08_budget.md",
+            "03_project_plan.md",
+            "10_meeting_minutes.md",
+            "02_travel_policy_2025.md",
+            "06_exam_notice.md"
+          ],
+          "first_rank": 1,
+          "keyword_hit": true,
+          "queries": [
+            "2027 年产品总预算和 OCR、模型调用预算分别是多少？",
+            "2027 年产品总预算",
+            "模型调用预算"
+          ]
+        },
+        {
+          "id": "r008",
+          "method": "local",
+          "returned_docs": [
+            "04_project_review.md",
+            "03_project_plan.md",
+            "10_meeting_minutes.md",
+            "08_budget.md",
+            "12_student_study.md"
+          ],
+          "first_rank": 1,
+          "keyword_hit": true,
+          "queries": [
+            "灰度阶段和当前项目阻塞项有哪些？",
+            "灰度阶段",
+            "当前项目阻塞项"
+          ]
+        },
+        {
+          "id": "r009",
+          "method": "local",
+          "returned_docs": [
+            "03_project_plan.md",
+            "08_budget.md",
+            "04_project_review.md",
+            "10_meeting_minutes.md",
+            "05_course_rag.md"
+          ],
+          "first_rank": 2,
+          "keyword_hit": true,
+          "queries": [
+            "它包含哪些项目？",
+            "2027 年产品总预算是多少？；它包含哪些项目？"
+          ]
+        },
+        {
+          "id": "r010",
+          "method": "local",
+          "returned_docs": [
+            "10_meeting_minutes.md",
+            "07_security_policy.md",
+            "03_project_plan.md",
+            "12_student_study.md",
+            "04_project_review.md"
+          ],
+          "first_rank": 2,
+          "keyword_hit": true,
+          "queries": [
+            "这必须在多久内完成？",
+            "发生跨租户访问事故后多久完成复盘？；这必须在多久内完成？"
+          ]
+        }
+      ]
+    },
+    "local_original_focus": {
+      "recall_at_5": 1.0,
+      "mrr": 0.8,
+      "keyword_hit_at_5": 1.0,
+      "methods": {
+        "local": 10
+      },
+      "details": [
+        {
+          "id": "r001",
+          "method": "local",
+          "returned_docs": [
+            "06_exam_notice.md",
+            "03_project_plan.md",
+            "04_project_review.md",
+            "12_student_study.md",
+            "08_budget.md"
+          ],
+          "first_rank": 1,
+          "keyword_hit": true,
+          "queries": [
+            "星河项目负责人和人工智能期末考试地点分别是什么？",
+            "星河项目负责人",
+            "人工智能期末考试地点"
+          ]
+        },
+        {
+          "id": "r002",
+          "method": "local",
+          "returned_docs": [
+            "02_travel_policy_2025.md",
+            "01_travel_policy_2026.md",
+            "05_course_rag.md",
+            "09_customer_faq.md",
+            "07_security_policy.md"
+          ],
+          "first_rank": 2,
+          "keyword_hit": true,
+          "queries": [
+            "差旅住宿标准和系统支持的压缩格式分别是什么？",
+            "差旅住宿标准",
+            "系统支持的压缩格式"
+          ]
+        },
+        {
+          "id": "r003",
+          "method": "local",
+          "returned_docs": [
+            "07_security_policy.md",
+            "10_meeting_minutes.md",
+            "03_project_plan.md",
+            "09_customer_faq.md",
+            "12_student_study.md"
+          ],
+          "first_rank": 1,
+          "keyword_hit": true,
+          "queries": [
+            "私有库访问限制和跨租户复盘时限分别怎么规定？",
+            "私有库访问限制",
+            "跨租户复盘时限"
+          ]
+        },
+        {
+          "id": "r004",
+          "method": "local",
+          "returned_docs": [
+            "02_travel_policy_2025.md",
+            "01_travel_policy_2026.md",
+            "10_meeting_minutes.md",
+            "12_student_study.md",
+            "04_project_review.md"
+          ],
+          "first_rank": 2,
+          "keyword_hit": true,
+          "queries": [
+            "它的住宿上限是多少？",
+            "2026 年一线城市的差旅住宿标准是什么？；它的住宿上限是多少？"
+          ]
+        },
+        {
+          "id": "r005",
+          "method": "local",
+          "returned_docs": [
+            "03_project_plan.md",
+            "01_travel_policy_2026.md",
+            "10_meeting_minutes.md",
+            "04_project_review.md",
+            "07_security_policy.md"
+          ],
+          "first_rank": 1,
+          "keyword_hit": true,
+          "queries": [
+            "负责人还是同一个人吗？",
+            "星河项目负责人是谁？；负责人还是同一个人吗？"
+          ]
+        },
+        {
+          "id": "r006",
+          "method": "local",
+          "returned_docs": [
+            "05_course_rag.md",
+            "09_customer_faq.md",
+            "11_llm_policy.md",
+            "10_meeting_minutes.md",
+            "12_student_study.md"
+          ],
+          "first_rank": 1,
+          "keyword_hit": true,
+          "queries": [
+            "RAG 靠什么找资料，回答依据不足时怎么处理？",
+            "RAG 靠什么找资料",
+            "回答依据不足时怎么处理"
+          ]
+        },
+        {
+          "id": "r007",
+          "method": "local",
+          "returned_docs": [
+            "08_budget.md",
+            "03_project_plan.md",
+            "10_meeting_minutes.md",
+            "02_travel_policy_2025.md",
+            "06_exam_notice.md"
+          ],
+          "first_rank": 1,
+          "keyword_hit": true,
+          "queries": [
+            "2027 年产品总预算和 OCR、模型调用预算分别是多少？",
+            "2027 年产品总预算",
+            "模型调用预算"
+          ]
+        },
+        {
+          "id": "r008",
+          "method": "local",
+          "returned_docs": [
+            "04_project_review.md",
+            "03_project_plan.md",
+            "10_meeting_minutes.md",
+            "08_budget.md",
+            "12_student_study.md"
+          ],
+          "first_rank": 1,
+          "keyword_hit": true,
+          "queries": [
+            "灰度阶段和当前项目阻塞项有哪些？",
+            "灰度阶段",
+            "当前项目阻塞项"
+          ]
+        },
+        {
+          "id": "r009",
+          "method": "local",
+          "returned_docs": [
+            "03_project_plan.md",
+            "08_budget.md",
+            "04_project_review.md",
+            "10_meeting_minutes.md",
+            "05_course_rag.md"
+          ],
+          "first_rank": 2,
+          "keyword_hit": true,
+          "queries": [
+            "它包含哪些项目？",
+            "2027 年产品总预算是多少？；它包含哪些项目？"
+          ]
+        },
+        {
+          "id": "r010",
+          "method": "local",
+          "returned_docs": [
+            "10_meeting_minutes.md",
+            "07_security_policy.md",
+            "03_project_plan.md",
+            "12_student_study.md",
+            "04_project_review.md"
+          ],
+          "first_rank": 2,
+          "keyword_hit": true,
+          "queries": [
+            "这必须在多久内完成？",
+            "发生跨租户访问事故后多久完成复盘？；这必须在多久内完成？"
+          ]
+        }
+      ]
+    }
+  }
+}

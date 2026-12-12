@@ -28,6 +28,7 @@ class QueryPlan:
     standalone_query: str
     expansions: tuple[str, ...] = ()
     warning: str | None = None
+    method: str = "none"
 
     @property
     def queries(self) -> tuple[str, ...]:
@@ -41,6 +42,7 @@ class QueryPlan:
             "expansions": list(self.expansions),
             "queries": list(self.queries),
             "rewrite_applied": self.standalone_query != self.original_query,
+            "method": self.method,
             "warning": self.warning,
         }
 
@@ -88,6 +90,80 @@ def _history_text(
     return "\n".join(lines)
 
 
+def _last_user_query(history: list[dict[str, Any]] | None) -> str | None:
+    for message in reversed(history or []):
+        if message.get("role") != "user":
+            continue
+        content = message.get("content")
+        if isinstance(content, str):
+            normalized = _normalize_query(content)
+            if normalized:
+                return normalized
+    return None
+
+
+def _local_standalone_query(
+    question: str,
+    history: list[dict[str, Any]] | None,
+) -> str:
+    if not re.search(
+        r"它|这|那|该[项条个]|上述|其|同一|原来|刚才|前面",
+        question,
+    ):
+        return question
+    previous = _last_user_query(history)
+    if not previous or previous == question:
+        return question
+    return f"{previous}；{question}"
+
+
+def _clean_subquery(value: str) -> str:
+    query = re.sub(
+        r"^(?:请问|那么|那|以及|还有|和|与)\s*",
+        "",
+        value.strip(),
+    )
+    query = re.sub(
+        r"(?:分别)?(?:是什么|是多少|怎么规定|如何|有哪些|为多少|呢|吗|？|\?)+$",
+        "",
+        query,
+    )
+    return query.strip(" ，,；;、")
+
+
+def _local_expansions(question: str) -> list[str]:
+    has_parallel_signal = bool(
+        re.search(r"分别|各自|以及|还有|、|；|;|，|,", question)
+    )
+    has_multi_item_signal = bool(re.search(r"有哪些|哪几个|分别是", question))
+    if not has_parallel_signal and not (
+        has_multi_item_signal and re.search(r"和|与", question)
+    ):
+        return []
+    parts = re.split(r"分别|各自|以及|还有|、|；|;|，|,|和|与", question)
+    cleaned = [_clean_subquery(part) for part in parts]
+    return _unique_queries(
+        part
+        for part in cleaned
+        if len(part) >= 4 and part != question
+    )[:4]
+
+
+def _local_plan(
+    original: str,
+    history: list[dict[str, Any]] | None,
+) -> QueryPlan:
+    standalone = _local_standalone_query(original, history)
+    expansions = _local_expansions(original)
+    changed = standalone != original or bool(expansions)
+    return QueryPlan(
+        original_query=original,
+        standalone_query=standalone,
+        expansions=tuple(expansions),
+        method="local" if changed else "none",
+    )
+
+
 def _parse_plan_response(content: str) -> dict[str, Any]:
     text = content.strip()
     if text.startswith("```"):
@@ -112,8 +188,13 @@ def build_query_plan(
     original = _normalize_query(question)
     if not original:
         original = question.strip()
-    if not settings.query_rewrite_enabled or not llm_configured(settings):
-        return QueryPlan(original_query=original, standalone_query=original)
+    if not settings.query_rewrite_enabled:
+        return QueryPlan(
+            original_query=original,
+            standalone_query=original,
+        )
+    if not llm_configured(settings):
+        return _local_plan(original, history)
 
     expansion_limit = max(0, min(settings.query_expansion_count, 4))
     history_text = _history_text(history, settings.query_history_messages)
@@ -134,10 +215,13 @@ def build_query_plan(
         )
         payload = _parse_plan_response(result.answer)
     except (LlmUnavailable, ValueError, json.JSONDecodeError) as exc:
+        fallback = _local_plan(original, history)
         return QueryPlan(
-            original_query=original,
-            standalone_query=original,
-            warning=f"查询改写失败，已使用原问题：{exc}",
+            original_query=fallback.original_query,
+            standalone_query=fallback.standalone_query,
+            expansions=fallback.expansions,
+            warning=f"查询改写失败，已使用本地查询规划：{exc}",
+            method=fallback.method,
         )
 
     standalone = _normalize_query(payload.get("standalone_query")) or original
@@ -148,10 +232,13 @@ def build_query_plan(
         raw_expansions = []
     base_queries = {original.casefold(), standalone.casefold()}
     candidate_expansions = [
-        normalized
-        for value in raw_expansions
-        if (normalized := _normalize_query(value))
-        and normalized.casefold() not in base_queries
+        *_local_expansions(original),
+        *(
+            normalized
+            for value in raw_expansions
+            if (normalized := _normalize_query(value))
+            and normalized.casefold() not in base_queries
+        ),
     ]
     expansions = _unique_queries(
         candidate_expansions
@@ -160,4 +247,5 @@ def build_query_plan(
         original_query=original,
         standalone_query=standalone,
         expansions=tuple(expansions),
+        method="llm",
     )

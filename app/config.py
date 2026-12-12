@@ -100,6 +100,9 @@ class Settings:
     query_rewrite_enabled: bool = True
     query_expansion_count: int = 2
     query_history_messages: int = 6
+    query_original_weight: float = 2.0
+    query_rewrite_weight: float = 1.5
+    query_expansion_weight: float = 1.0
     embedding_backend: str = "local"
     embedding_local_model: str = "BAAI/bge-small-zh-v1.5"
     embedding_local_device: str = "cpu"
@@ -107,6 +110,7 @@ class Settings:
     retrieval_lexical_weight: float = 1.0
     retrieval_vector_weight: float = 1.5
     retrieval_rrf_k: int = 60
+    retrieval_multi_query_candidates: int = 40
     retrieval_rerank_backend: str = "none"
     retrieval_rerank_model: str = "Horizon-Labs/multilingual-reranker-small"
     retrieval_rerank_candidates: int = 20
@@ -187,6 +191,9 @@ class Settings:
                 os.getenv("RETRIEVAL_VECTOR_WEIGHT", "1.5")
             ),
             retrieval_rrf_k=int(os.getenv("RETRIEVAL_RRF_K", "60")),
+            retrieval_multi_query_candidates=int(
+                os.getenv("RETRIEVAL_MULTI_QUERY_CANDIDATES", "40")
+            ),
             retrieval_rerank_backend=os.getenv(
                 "RETRIEVAL_RERANK_BACKEND",
                 "none",
@@ -244,6 +251,15 @@ class Settings:
             query_rewrite_enabled=_env_bool("QUERY_REWRITE_ENABLED", True),
             query_expansion_count=int(os.getenv("QUERY_EXPANSION_COUNT", "2")),
             query_history_messages=int(os.getenv("QUERY_HISTORY_MESSAGES", "6")),
+            query_original_weight=float(
+                os.getenv("QUERY_ORIGINAL_WEIGHT", "2.0")
+            ),
+            query_rewrite_weight=float(
+                os.getenv("QUERY_REWRITE_WEIGHT", "1.5")
+            ),
+            query_expansion_weight=float(
+                os.getenv("QUERY_EXPANSION_WEIGHT", "1.0")
+            ),
         )
 
     def ensure_directories(self) -> None:

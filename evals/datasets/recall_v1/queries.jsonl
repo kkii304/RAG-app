@@ -1,0 +1,10 @@
+{"id":"r001","category":"compound","question":"星河项目负责人和人工智能期末考试地点分别是什么？","expected_docs":["03_project_plan.md","04_project_review.md","06_exam_notice.md"],"expected_keywords":["林晓","A302"]}
+{"id":"r002","category":"compound","question":"差旅住宿标准和系统支持的压缩格式分别是什么？","expected_docs":["01_travel_policy_2026.md","09_customer_faq.md"],"expected_keywords":["650","ZIP","7Z"]}
+{"id":"r003","category":"compound","question":"私有库访问限制和跨租户复盘时限分别怎么规定？","expected_docs":["07_security_policy.md","10_meeting_minutes.md"],"expected_keywords":["不能","24 小时"]}
+{"id":"r004","category":"follow_up","question":"它的住宿上限是多少？","history":[{"role":"user","content":"2026 年一线城市的差旅住宿标准是什么？"},{"role":"assistant","content":"2026 年一线城市住宿标准为每天 650 元。"}],"expected_docs":["01_travel_policy_2026.md"],"expected_keywords":["650"]}
+{"id":"r005","category":"follow_up","question":"负责人还是同一个人吗？","history":[{"role":"user","content":"星河项目负责人是谁？"},{"role":"assistant","content":"星河项目负责人是林晓。"}],"expected_docs":["03_project_plan.md","04_project_review.md"],"expected_keywords":["林晓"]}
+{"id":"r006","category":"compound","question":"RAG 靠什么找资料，回答依据不足时怎么处理？","expected_docs":["05_course_rag.md","09_customer_faq.md"],"expected_keywords":["向量","没有找到足够依据"]}
+{"id":"r007","category":"compound","question":"2027 年产品总预算和 OCR、模型调用预算分别是多少？","expected_docs":["08_budget.md"],"expected_keywords":["470,000","180,000"]}
+{"id":"r008","category":"compound","question":"灰度阶段和当前项目阻塞项有哪些？","expected_docs":["03_project_plan.md","04_project_review.md"],"expected_keywords":["5%","知识库级权限"]}
+{"id":"r009","category":"follow_up","question":"它包含哪些项目？","history":[{"role":"user","content":"2027 年产品总预算是多少？"},{"role":"assistant","content":"2027 年产品总预算为 470,000 元。"}],"expected_docs":["08_budget.md"],"expected_keywords":["OCR","模型调用"]}
+{"id":"r010","category":"follow_up","question":"这必须在多久内完成？","history":[{"role":"user","content":"发生跨租户访问事故后多久完成复盘？"},{"role":"assistant","content":"跨租户访问事故需要在 24 小时内完成复盘。"}],"expected_docs":["07_security_policy.md"],"expected_keywords":["24 小时"]}
