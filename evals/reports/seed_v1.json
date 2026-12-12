@@ -4,8 +4,13 @@
     "document_count": 12,
     "query_count": 21,
     "recall_at_5": 1.0,
-    "mrr": 0.9524,
+    "mrr": 0.9762,
     "keyword_hit_rate": 1.0,
+    "context_chars_avg": 1531.86,
+    "context_sources_avg": 7.1,
+    "parent_expanded_avg": 7.1,
+    "citation_count_avg": 3.0,
+    "citation_validity": 1.0,
     "by_category": {
       "faq": 1.0,
       "meeting": 1.0,
@@ -32,12 +37,15 @@
       "returned_docs": [
         "01_travel_policy_2026.md",
         "02_travel_policy_2025.md",
-        "10_meeting_minutes.md",
-        "04_project_review.md"
+        "10_meeting_minutes.md"
       ],
       "recall_at_5": true,
       "reciprocal_rank": 1.0,
       "keyword_hit": true,
+      "context_chars": 1568,
+      "context_sources": 7,
+      "parent_expanded_count": 7,
+      "citation_count": 3,
       "generated_by": "local_extractive"
     },
     {
@@ -52,11 +60,16 @@
       ],
       "returned_docs": [
         "02_travel_policy_2025.md",
-        "01_travel_policy_2026.md"
+        "01_travel_policy_2026.md",
+        "06_exam_notice.md"
       ],
       "recall_at_5": true,
       "reciprocal_rank": 0.5,
       "keyword_hit": true,
+      "context_chars": 1075,
+      "context_sources": 5,
+      "parent_expanded_count": 5,
+      "citation_count": 3,
       "generated_by": "local_extractive"
     },
     {
@@ -74,12 +87,15 @@
       "returned_docs": [
         "02_travel_policy_2025.md",
         "01_travel_policy_2026.md",
-        "10_meeting_minutes.md",
-        "04_project_review.md"
+        "10_meeting_minutes.md"
       ],
       "recall_at_5": true,
       "reciprocal_rank": 1.0,
       "keyword_hit": true,
+      "context_chars": 1604,
+      "context_sources": 7,
+      "parent_expanded_count": 7,
+      "citation_count": 3,
       "generated_by": "local_extractive"
     },
     {
@@ -96,13 +112,15 @@
       "returned_docs": [
         "03_project_plan.md",
         "04_project_review.md",
-        "08_budget.md",
-        "10_meeting_minutes.md",
-        "11_llm_policy.md"
+        "08_budget.md"
       ],
       "recall_at_5": true,
       "reciprocal_rank": 1.0,
       "keyword_hit": true,
+      "context_chars": 1651,
+      "context_sources": 8,
+      "parent_expanded_count": 8,
+      "citation_count": 3,
       "generated_by": "local_extractive"
     },
     {
@@ -119,14 +137,15 @@
       "returned_docs": [
         "03_project_plan.md",
         "04_project_review.md",
-        "01_travel_policy_2026.md",
-        "02_travel_policy_2025.md",
-        "08_budget.md",
-        "10_meeting_minutes.md"
+        "01_travel_policy_2026.md"
       ],
       "recall_at_5": true,
       "reciprocal_rank": 1.0,
       "keyword_hit": true,
+      "context_chars": 1672,
+      "context_sources": 8,
+      "parent_expanded_count": 8,
+      "citation_count": 3,
       "generated_by": "local_extractive"
     },
     {
@@ -144,13 +163,15 @@
       "returned_docs": [
         "03_project_plan.md",
         "10_meeting_minutes.md",
-        "12_student_study.md",
-        "08_budget.md",
-        "11_llm_policy.md"
+        "12_student_study.md"
       ],
       "recall_at_5": true,
       "reciprocal_rank": 1.0,
       "keyword_hit": true,
+      "context_chars": 1573,
+      "context_sources": 7,
+      "parent_expanded_count": 7,
+      "citation_count": 3,
       "generated_by": "local_extractive"
     },
     {
@@ -172,6 +193,10 @@
       "recall_at_5": true,
       "reciprocal_rank": 1.0,
       "keyword_hit": true,
+      "context_chars": 1498,
+      "context_sources": 7,
+      "parent_expanded_count": 7,
+      "citation_count": 3,
       "generated_by": "local_extractive"
     },
     {
@@ -188,15 +213,15 @@
       "returned_docs": [
         "05_course_rag.md",
         "07_security_policy.md",
-        "03_project_plan.md",
-        "10_meeting_minutes.md",
-        "01_travel_policy_2026.md",
-        "06_exam_notice.md",
-        "11_llm_policy.md"
+        "03_project_plan.md"
       ],
       "recall_at_5": true,
       "reciprocal_rank": 1.0,
       "keyword_hit": true,
+      "context_chars": 1824,
+      "context_sources": 8,
+      "parent_expanded_count": 8,
+      "citation_count": 3,
       "generated_by": "local_extractive"
     },
     {
@@ -211,11 +236,16 @@
       ],
       "returned_docs": [
         "06_exam_notice.md",
-        "12_student_study.md"
+        "12_student_study.md",
+        "03_project_plan.md"
       ],
       "recall_at_5": true,
       "reciprocal_rank": 1.0,
       "keyword_hit": true,
+      "context_chars": 1136,
+      "context_sources": 6,
+      "parent_expanded_count": 6,
+      "citation_count": 3,
       "generated_by": "local_extractive"
     },
     {
@@ -231,11 +261,15 @@
       "returned_docs": [
         "06_exam_notice.md",
         "12_student_study.md",
-        "07_security_policy.md"
+        "11_llm_policy.md"
       ],
       "recall_at_5": true,
       "reciprocal_rank": 1.0,
       "keyword_hit": true,
+      "context_chars": 1429,
+      "context_sources": 7,
+      "parent_expanded_count": 7,
+      "citation_count": 3,
       "generated_by": "local_extractive"
     },
     {
@@ -253,16 +287,15 @@
       "returned_docs": [
         "10_meeting_minutes.md",
         "07_security_policy.md",
-        "01_travel_policy_2026.md",
-        "04_project_review.md",
-        "11_llm_policy.md",
-        "03_project_plan.md",
-        "02_travel_policy_2025.md",
-        "09_customer_faq.md"
+        "01_travel_policy_2026.md"
       ],
       "recall_at_5": true,
       "reciprocal_rank": 1.0,
       "keyword_hit": true,
+      "context_chars": 1739,
+      "context_sources": 8,
+      "parent_expanded_count": 8,
+      "citation_count": 3,
       "generated_by": "local_extractive"
     },
     {
@@ -277,14 +310,16 @@
       ],
       "returned_docs": [
         "07_security_policy.md",
-        "03_project_plan.md",
         "10_meeting_minutes.md",
-        "12_student_study.md",
-        "04_project_review.md"
+        "03_project_plan.md"
       ],
       "recall_at_5": true,
       "reciprocal_rank": 1.0,
       "keyword_hit": true,
+      "context_chars": 1569,
+      "context_sources": 8,
+      "parent_expanded_count": 8,
+      "citation_count": 3,
       "generated_by": "local_extractive"
     },
     {
@@ -300,14 +335,15 @@
       "returned_docs": [
         "08_budget.md",
         "03_project_plan.md",
-        "06_exam_notice.md",
-        "01_travel_policy_2026.md",
-        "02_travel_policy_2025.md",
-        "10_meeting_minutes.md"
+        "06_exam_notice.md"
       ],
       "recall_at_5": true,
       "reciprocal_rank": 1.0,
       "keyword_hit": true,
+      "context_chars": 1777,
+      "context_sources": 8,
+      "parent_expanded_count": 8,
+      "citation_count": 3,
       "generated_by": "local_extractive"
     },
     {
@@ -323,16 +359,15 @@
       "returned_docs": [
         "08_budget.md",
         "04_project_review.md",
-        "03_project_plan.md",
-        "07_security_policy.md",
-        "11_llm_policy.md",
-        "05_course_rag.md",
-        "02_travel_policy_2025.md",
-        "01_travel_policy_2026.md"
+        "11_llm_policy.md"
       ],
       "recall_at_5": true,
       "reciprocal_rank": 1.0,
       "keyword_hit": true,
+      "context_chars": 1838,
+      "context_sources": 8,
+      "parent_expanded_count": 8,
+      "citation_count": 3,
       "generated_by": "local_extractive"
     },
     {
@@ -349,15 +384,16 @@
       ],
       "returned_docs": [
         "09_customer_faq.md",
-        "07_security_policy.md",
         "03_project_plan.md",
-        "05_course_rag.md",
-        "11_llm_policy.md",
-        "04_project_review.md"
+        "07_security_policy.md"
       ],
       "recall_at_5": true,
       "reciprocal_rank": 1.0,
       "keyword_hit": true,
+      "context_chars": 1736,
+      "context_sources": 8,
+      "parent_expanded_count": 8,
+      "citation_count": 3,
       "generated_by": "local_extractive"
     },
     {
@@ -373,13 +409,15 @@
       "returned_docs": [
         "09_customer_faq.md",
         "05_course_rag.md",
-        "07_security_policy.md",
-        "11_llm_policy.md",
-        "01_travel_policy_2026.md"
+        "07_security_policy.md"
       ],
       "recall_at_5": true,
       "reciprocal_rank": 1.0,
       "keyword_hit": true,
+      "context_chars": 1906,
+      "context_sources": 8,
+      "parent_expanded_count": 8,
+      "citation_count": 3,
       "generated_by": "local_extractive"
     },
     {
@@ -394,16 +432,17 @@
         "排队"
       ],
       "returned_docs": [
-        "03_project_plan.md",
         "10_meeting_minutes.md",
-        "09_customer_faq.md",
-        "12_student_study.md",
-        "04_project_review.md",
-        "07_security_policy.md"
+        "03_project_plan.md",
+        "09_customer_faq.md"
       ],
       "recall_at_5": true,
-      "reciprocal_rank": 0.5,
+      "reciprocal_rank": 1.0,
       "keyword_hit": true,
+      "context_chars": 1772,
+      "context_sources": 8,
+      "parent_expanded_count": 8,
+      "citation_count": 3,
       "generated_by": "local_extractive"
     },
     {
@@ -419,16 +458,15 @@
       "returned_docs": [
         "10_meeting_minutes.md",
         "06_exam_notice.md",
-        "03_project_plan.md",
-        "11_llm_policy.md",
-        "05_course_rag.md",
-        "04_project_review.md",
-        "02_travel_policy_2025.md",
-        "01_travel_policy_2026.md"
+        "03_project_plan.md"
       ],
       "recall_at_5": true,
       "reciprocal_rank": 1.0,
       "keyword_hit": true,
+      "context_chars": 1771,
+      "context_sources": 8,
+      "parent_expanded_count": 8,
+      "citation_count": 3,
       "generated_by": "local_extractive"
     },
     {
@@ -445,11 +483,16 @@
       ],
       "returned_docs": [
         "11_llm_policy.md",
-        "09_customer_faq.md"
+        "09_customer_faq.md",
+        "08_budget.md"
       ],
       "recall_at_5": true,
       "reciprocal_rank": 1.0,
       "keyword_hit": true,
+      "context_chars": 1648,
+      "context_sources": 8,
+      "parent_expanded_count": 8,
+      "citation_count": 3,
       "generated_by": "local_extractive"
     },
     {
@@ -464,11 +507,16 @@
       ],
       "returned_docs": [
         "12_student_study.md",
-        "06_exam_notice.md"
+        "06_exam_notice.md",
+        "03_project_plan.md"
       ],
       "recall_at_5": true,
       "reciprocal_rank": 1.0,
       "keyword_hit": true,
+      "context_chars": 785,
+      "context_sources": 4,
+      "parent_expanded_count": 4,
+      "citation_count": 3,
       "generated_by": "local_extractive"
     },
     {
@@ -482,11 +530,17 @@
         "RAG"
       ],
       "returned_docs": [
-        "05_course_rag.md"
+        "05_course_rag.md",
+        "10_meeting_minutes.md",
+        "12_student_study.md"
       ],
       "recall_at_5": true,
       "reciprocal_rank": 1.0,
       "keyword_hit": true,
+      "context_chars": 598,
+      "context_sources": 3,
+      "parent_expanded_count": 3,
+      "citation_count": 3,
       "generated_by": "local_extractive"
     }
   ]

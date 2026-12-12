@@ -1975,6 +1975,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             citations = context["citations"]
             retrieval_results = context["retrieval_results"]
             model_evidence = context["model_evidence"]
+            generation_history = context["generation_history"]
             context_info = context["context_info"]
             query_plan = context["query_plan"]
             warning = context["warning"]
@@ -2007,6 +2008,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                             settings=answer_settings,
                             question=query_plan.standalone_query,
                             evidence=model_evidence,
+                            history=generation_history,
                         ):
                             parts.append(delta)
                             yield event("delta", {"text": delta})
@@ -2037,10 +2039,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                         await asyncio.sleep(0.01)
 
                 streamed_text = "".join(parts)
-                final_answer, used_citations = select_used_citations(
+                allowed_source_ids = (
+                    {
+                        str(item.get("source_id"))
+                        for item in model_evidence
+                        if item.get("source_id")
+                    }
+                    if generated_by == "llm"
+                    else None
+                )
+                final_answer, used_citations, citation_info = select_used_citations(
                     streamed_text,
                     citations,
                     evidence,
+                    allowed_source_ids=allowed_source_ids,
                 )
                 if final_answer.startswith(streamed_text) and len(final_answer) > len(streamed_text):
                     suffix = final_answer[len(streamed_text) :]
@@ -2069,6 +2081,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                         "model": model_name,
                         "warning": warning,
                         "citations": used_citations,
+                        "citation_info": citation_info,
                     },
                 )
             except Exception as exc:

@@ -6,6 +6,31 @@ from typing import Any
 from .config import Settings
 
 
+def select_generation_history(
+    history: list[dict[str, Any]] | None,
+    settings: Settings,
+) -> list[dict[str, str]]:
+    if not history:
+        return []
+    message_limit = max(0, min(settings.generation_history_messages, 12))
+    budget = max(0, settings.generation_history_max_chars)
+    selected: list[dict[str, str]] = []
+    remaining = budget
+    for message in reversed(history[-message_limit:]):
+        role = message.get("role")
+        content = message.get("content")
+        if role not in {"user", "assistant"} or not isinstance(content, str):
+            continue
+        text = re.sub(r"\s+", " ", content).strip()
+        if not text or remaining <= 0:
+            continue
+        text = text[-remaining:]
+        selected.append({"role": role, "content": text})
+        remaining -= len(text)
+    selected.reverse()
+    return selected
+
+
 def _context_key(item: dict[str, Any], text: str) -> tuple[str, str]:
     document_id = str(item.get("document_id") or "")
     normalized = re.sub(r"\s+", " ", text).strip()

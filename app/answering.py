@@ -4,7 +4,7 @@ import re
 from typing import Any
 
 from .config import Settings
-from .context_builder import build_llm_context
+from .context_builder import build_llm_context, select_generation_history
 from .llm import LlmUnavailable, generate_with_llm, llm_configured
 from .embeddings import embed_texts
 from .query_planning import QueryPlan, build_query_plan
@@ -180,6 +180,7 @@ def prepare_answer_context(
         top_k=top_k,
     )
     model_evidence, context_info = build_llm_context(evidence, settings)
+    generation_history = select_generation_history(history, settings)
     citations = [
         {
             "id": f"S{index}",
@@ -199,6 +200,7 @@ def prepare_answer_context(
         "citations": citations,
         "retrieval_results": _retrieval_results(evidence, citations),
         "model_evidence": model_evidence,
+        "generation_history": generation_history,
         "context_info": context_info,
         "query_plan": query_plan,
         "warning": "；".join(
@@ -227,20 +229,56 @@ def select_used_citations(
     answer: str,
     citations: list[dict[str, Any]],
     evidence: list[dict[str, Any]],
-) -> tuple[str, list[dict[str, Any]]]:
-    used_citations = {int(value) for value in re.findall(r"\[S(\d+)\]", answer)}
+    allowed_source_ids: set[str] | None = None,
+) -> tuple[str, list[dict[str, Any]], dict[str, Any]]:
+    citation_ids = {citation["id"] for citation in citations}
+    allowed = allowed_source_ids or citation_ids
+    used_citations = {
+        int(value)
+        for value in re.findall(r"\[S(\d+)\]", answer)
+    }
+    invalid_ids = [
+        f"S{index}"
+        for index in sorted(used_citations)
+        if f"S{index}" not in citation_ids or f"S{index}" not in allowed
+    ]
+
+    def replace_citation(match: re.Match[str]) -> str:
+        source_id = f"S{match.group(1)}"
+        return match.group(0) if source_id in allowed and source_id in citation_ids else ""
+
+    answer = re.sub(r"\[S(\d+)\]", replace_citation, answer)
+    valid_ids = {
+        f"S{index}"
+        for index in used_citations
+        if f"S{index}" in citation_ids and f"S{index}" in allowed
+    }
     valid_citations = [
         citation
-        for index, citation in enumerate(citations, start=1)
-        if index in used_citations
+        for citation in citations
+        if citation["id"] in valid_ids
     ]
-    if not valid_citations and evidence:
+    fallback_applied = False
+    fallback_citation = next(
+        (citation for citation in citations if citation["id"] in allowed),
+        None,
+    )
+    if not valid_citations and evidence and fallback_citation is not None:
+        fallback_index = citations.index(fallback_citation)
         answer = (
             answer.rstrip()
-            + "\n\n资料依据：" + _snippet(evidence[0]["text"], max_length=420) + " [S1]"
+            + "\n\n资料依据："
+            + _snippet(evidence[fallback_index]["text"], max_length=420)
+            + f" [{fallback_citation['id']}]"
         )
-        valid_citations = citations[:1]
-    return answer, valid_citations
+        valid_citations = [fallback_citation]
+        fallback_applied = True
+    return answer, valid_citations, {
+        "used_ids": sorted(f"S{index}" for index in used_citations),
+        "valid_ids": sorted(citation["id"] for citation in valid_citations),
+        "invalid_ids": invalid_ids,
+        "fallback_applied": fallback_applied,
+    }
 
 
 def answer_question(
@@ -262,6 +300,7 @@ def answer_question(
     citations = context["citations"]
     retrieval_results = context["retrieval_results"]
     model_evidence = context["model_evidence"]
+    generation_history = context["generation_history"]
     context_info = context["context_info"]
     query_plan: QueryPlan = context["query_plan"]
     embedding_warning = context["warning"]
@@ -276,6 +315,12 @@ def answer_question(
             "generated_by": "none",
             "model": None,
             "citations": [],
+            "citation_info": {
+                "used_ids": [],
+                "valid_ids": [],
+                "invalid_ids": [],
+                "fallback_applied": False,
+            },
             "context_info": context_info,
             "query_plan": query_plan.to_dict(),
             "warning": embedding_warning,
@@ -283,6 +328,11 @@ def answer_question(
 
     if not llm_configured(settings):
         expanded_answer = normalize_answer_text(_extractive_answer(evidence))
+        expanded_answer, valid_citations, citation_info = select_used_citations(
+            expanded_answer,
+            citations,
+            evidence,
+        )
         return {
             "answer": _combined_answer(retrieval_results, expanded_answer),
             "expanded_answer": expanded_answer,
@@ -290,7 +340,8 @@ def answer_question(
             "mode": "strict",
             "generated_by": "local_extractive",
             "model": None,
-            "citations": citations,
+            "citations": valid_citations,
+            "citation_info": citation_info,
             "context_info": context_info,
             "query_plan": query_plan.to_dict(),
             "warning": embedding_warning,
@@ -301,11 +352,17 @@ def answer_question(
             settings=settings,
             question=query_plan.standalone_query,
             evidence=model_evidence,
+            history=generation_history,
         )
-        result.answer, valid_citations = select_used_citations(
+        result.answer, valid_citations, citation_info = select_used_citations(
             normalize_answer_text(result.answer),
             citations,
             evidence,
+            allowed_source_ids={
+                str(item.get("source_id"))
+                for item in model_evidence
+                if item.get("source_id")
+            },
         )
         return {
             "answer": _combined_answer(retrieval_results, result.answer),
@@ -315,12 +372,18 @@ def answer_question(
             "generated_by": "llm",
             "model": result.model,
             "citations": valid_citations,
+            "citation_info": citation_info,
             "context_info": context_info,
             "query_plan": query_plan.to_dict(),
             "warning": embedding_warning,
         }
     except LlmUnavailable as exc:
         expanded_answer = normalize_answer_text(_extractive_answer(evidence))
+        expanded_answer, valid_citations, citation_info = select_used_citations(
+            expanded_answer,
+            citations,
+            evidence,
+        )
         return {
             "answer": _combined_answer(retrieval_results, expanded_answer),
             "expanded_answer": expanded_answer,
@@ -328,7 +391,8 @@ def answer_question(
             "mode": "strict",
             "generated_by": "local_extractive_fallback",
             "model": None,
-            "citations": citations,
+            "citations": valid_citations,
+            "citation_info": citation_info,
             "context_info": context_info,
             "query_plan": query_plan.to_dict(),
             "warning": "；".join(

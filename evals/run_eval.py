@@ -66,6 +66,11 @@ def run(dataset: Path = DATASET, top_k: int = 8) -> dict:
         chunks = database.list_chunks_for_kb(user["kb_id"])
         results = []
         category_stats: dict[str, list[float]] = defaultdict(list)
+        context_chars: list[float] = []
+        context_sources: list[float] = []
+        parent_expansions: list[float] = []
+        citation_counts: list[float] = []
+        citation_validity: list[float] = []
         for query in queries:
             response = answer_question(
                 settings=settings,
@@ -92,6 +97,20 @@ def run(dataset: Path = DATASET, top_k: int = 8) -> dict:
                 keyword.lower() in combined_text.lower()
                 for keyword in query.get("expected_keywords", [])
             )
+            context_info = response.get("context_info", {})
+            citation_info = response.get("citation_info", {})
+            context_chars.append(float(context_info.get("total_chars", 0)))
+            context_sources.append(float(context_info.get("source_count", 0)))
+            parent_expansions.append(
+                float(context_info.get("parent_expanded_count", 0))
+            )
+            citation_counts.append(float(len(response["citations"])))
+            citation_validity.append(
+                float(
+                    not citation_info.get("invalid_ids")
+                    and bool(response["citations"])
+                )
+            )
             category_stats[query["category"]].append(float(recall))
             results.append(
                 {
@@ -100,6 +119,13 @@ def run(dataset: Path = DATASET, top_k: int = 8) -> dict:
                     "recall_at_5": recall,
                     "reciprocal_rank": round(reciprocal_rank, 4),
                     "keyword_hit": keyword_hit,
+                    "context_chars": context_info.get("total_chars", 0),
+                    "context_sources": context_info.get("source_count", 0),
+                    "parent_expanded_count": context_info.get(
+                        "parent_expanded_count",
+                        0,
+                    ),
+                    "citation_count": len(response["citations"]),
                     "generated_by": response["generated_by"],
                 }
             )
@@ -112,6 +138,23 @@ def run(dataset: Path = DATASET, top_k: int = 8) -> dict:
         "mrr": round(sum(item["reciprocal_rank"] for item in results) / len(results), 4),
         "keyword_hit_rate": round(
             sum(item["keyword_hit"] for item in results) / len(results),
+            4,
+        ),
+        "context_chars_avg": round(sum(context_chars) / len(context_chars), 2),
+        "context_sources_avg": round(
+            sum(context_sources) / len(context_sources),
+            2,
+        ),
+        "parent_expanded_avg": round(
+            sum(parent_expansions) / len(parent_expansions),
+            2,
+        ),
+        "citation_count_avg": round(
+            sum(citation_counts) / len(citation_counts),
+            2,
+        ),
+        "citation_validity": round(
+            sum(citation_validity) / len(citation_validity),
             4,
         ),
         "by_category": {

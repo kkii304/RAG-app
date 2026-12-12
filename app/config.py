@@ -113,6 +113,8 @@ class Settings:
     context_expand_parent: bool = True
     context_max_chars: int = 12_000
     context_item_max_chars: int = 3_000
+    generation_history_messages: int = 4
+    generation_history_max_chars: int = 4_000
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -200,6 +202,12 @@ class Settings:
             context_max_chars=int(os.getenv("CONTEXT_MAX_CHARS", "12000")),
             context_item_max_chars=int(
                 os.getenv("CONTEXT_ITEM_MAX_CHARS", "3000")
+            ),
+            generation_history_messages=int(
+                os.getenv("GENERATION_HISTORY_MESSAGES", "4")
+            ),
+            generation_history_max_chars=int(
+                os.getenv("GENERATION_HISTORY_MAX_CHARS", "4000")
             ),
             collab_enabled=_env_bool("COLLAB_ENABLED", True),
             collab_port=int(os.getenv("COLLAB_PORT", "8090")),
