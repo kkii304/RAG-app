@@ -1,0 +1,364 @@
+{
+  "gold-m097": {
+    "verdict": "correct",
+    "faithfulness": 5,
+    "relevance": 5,
+    "completeness": 5,
+    "correctness": 5,
+    "citation_support": 5,
+    "concision": 4,
+    "critical_errors": [],
+    "missing_points": [],
+    "unsupported_additions": [
+      "补充国体政体关系的复杂情形，有S7支持。"
+    ],
+    "reason": "国体与政体区分及政权问题与无产阶级专政关系逐字正确，引用支持。"
+  },
+  "gold-m098": {
+    "verdict": "correct",
+    "faithfulness": 5,
+    "relevance": 5,
+    "completeness": 5,
+    "correctness": 5,
+    "citation_support": 5,
+    "concision": 4,
+    "critical_errors": [],
+    "missing_points": [],
+    "unsupported_additions": [
+      "补充社会基本矛盾整体观察与全面深化改革，均有引用支持。"
+    ],
+    "reason": "社会存在与社会意识原理的指导意义及基本矛盾分析方法的作用逐字覆盖，引用支持。"
+  },
+  "gold-m099": {
+    "verdict": "correct",
+    "faithfulness": 5,
+    "relevance": 5,
+    "completeness": 5,
+    "correctness": 5,
+    "citation_support": 5,
+    "concision": 4,
+    "critical_errors": [],
+    "missing_points": [],
+    "unsupported_additions": [
+      "补充历史选择三层含义，有S1支持。"
+    ],
+    "reason": "国体政体要点与历史必然性、历史选择性关系逐字正确，S1直接支持。"
+  },
+  "gold-m100": {
+    "verdict": "correct",
+    "faithfulness": 5,
+    "relevance": 5,
+    "completeness": 4,
+    "correctness": 5,
+    "citation_support": 5,
+    "concision": 4,
+    "critical_errors": [],
+    "missing_points": [
+      "未明确点出'阶级和阶级斗争观点是唯物史观的基本观点'。"
+    ],
+    "unsupported_additions": [
+      "补充阶级斗争根源与两种推动作用，均有引用支持。"
+    ],
+    "reason": "阶级斗争作为基本矛盾表现及列宁一国胜利论回答正确，仅遗漏一句理论定位。"
+  },
+  "gold-m101": {
+    "verdict": "correct",
+    "faithfulness": 5,
+    "relevance": 5,
+    "completeness": 5,
+    "correctness": 5,
+    "citation_support": 5,
+    "concision": 4,
+    "critical_errors": [],
+    "missing_points": [],
+    "unsupported_additions": [],
+    "reason": "以往阶级斗争局限、无产阶级阶级特性与历史使命逐字覆盖，S1/S4支持。"
+  },
+  "gold-m102": {
+    "verdict": "correct",
+    "faithfulness": 5,
+    "relevance": 5,
+    "completeness": 5,
+    "correctness": 5,
+    "citation_support": 5,
+    "concision": 3,
+    "critical_errors": [],
+    "missing_points": [],
+    "unsupported_additions": [
+      "补充群众阶级政党领袖关系，有S1支持。"
+    ],
+    "reason": "依靠人民群众与坚持党的领导两方面要点完整正确，引用支持，但展开冗长。"
+  },
+  "gold-m103": {
+    "verdict": "correct",
+    "faithfulness": 5,
+    "relevance": 5,
+    "completeness": 5,
+    "correctness": 5,
+    "citation_support": 5,
+    "concision": 5,
+    "critical_errors": [],
+    "missing_points": [],
+    "unsupported_additions": [],
+    "reason": "人民群众五类范畴与知识分子阶级属性逐字正确，S5/S7直接支持。"
+  },
+  "gold-m104": {
+    "verdict": "correct",
+    "faithfulness": 5,
+    "relevance": 5,
+    "completeness": 5,
+    "correctness": 5,
+    "citation_support": 5,
+    "concision": 3,
+    "critical_errors": [],
+    "missing_points": [],
+    "unsupported_additions": [
+      "补充文明新形态来源与世界社会主义长周期分析，均有引用支持。"
+    ],
+    "reason": "文明多样性依据与21世纪世界社会主义论证依据完整正确，引用支持，但篇幅较长。"
+  },
+  "gold-m105": {
+    "verdict": "correct",
+    "faithfulness": 4,
+    "relevance": 4,
+    "completeness": 5,
+    "correctness": 5,
+    "citation_support": 5,
+    "concision": 3,
+    "critical_errors": [
+      "结尾错误声称无法回答该问题的一部分，与前文已给出的两阶段内容自相矛盾。"
+    ],
+    "missing_points": [],
+    "unsupported_additions": [
+      "加入'知识源说明有限、无法按阶段分别概括'等元评论。"
+    ],
+    "reason": "第四章血汗工资制度特点与第五章实质隶属、剥削隐蔽残酷两点均覆盖且引用支持，但错误元评论降低忠实度和相关性。"
+  },
+  "gold-m106": {
+    "verdict": "correct",
+    "faithfulness": 5,
+    "relevance": 5,
+    "completeness": 5,
+    "correctness": 5,
+    "citation_support": 5,
+    "concision": 4,
+    "critical_errors": [],
+    "missing_points": [],
+    "unsupported_additions": [
+      "补充经济危机与政治制度本质，均有引用支持。"
+    ],
+    "reason": "经济运行两方面表现与政治统治表现逐字覆盖，S2/S15支持。"
+  },
+  "gold-m107": {
+    "verdict": "correct",
+    "faithfulness": 5,
+    "relevance": 5,
+    "completeness": 4,
+    "correctness": 4,
+    "citation_support": 5,
+    "concision": 5,
+    "critical_errors": [],
+    "missing_points": [
+      "未写出'有支付能力的需求相对缩小'中的'相对缩小'限定。"
+    ],
+    "unsupported_additions": [],
+    "reason": "根本原因与生产消费矛盾基本正确，仅缺少关键限定词。"
+  },
+  "gold-m108": {
+    "verdict": "partially_correct",
+    "faithfulness": 5,
+    "relevance": 5,
+    "completeness": 4,
+    "correctness": 5,
+    "citation_support": 5,
+    "concision": 5,
+    "critical_errors": [],
+    "missing_points": [
+      "资本主义发展初期私人资本所有制占主导地位、经济所有权与法律所有权一致、所有权与控制权统一于资本家自身；生产资料所有制不断演进变化的表述。"
+    ],
+    "unsupported_additions": [],
+    "reason": "资本积累本质正确，战后国家资本与法人资本所有制变化也正确，但遗漏标准答案所要求的初期私人资本所有制及两权统一要点。"
+  },
+  "gold-m109": {
+    "verdict": "correct",
+    "faithfulness": 5,
+    "relevance": 5,
+    "completeness": 5,
+    "correctness": 5,
+    "citation_support": 5,
+    "concision": 3,
+    "critical_errors": [],
+    "missing_points": [],
+    "unsupported_additions": [],
+    "reason": "资本积累导致两极分化的原因与福利制度未改变制度基础两点均与标准答案逐字吻合，引用支持，仅展开略冗长。"
+  },
+  "gold-m110": {
+    "verdict": "correct",
+    "faithfulness": 5,
+    "relevance": 5,
+    "completeness": 5,
+    "correctness": 5,
+    "citation_support": 5,
+    "concision": 3,
+    "critical_errors": [],
+    "missing_points": [],
+    "unsupported_additions": [
+      "补充变化实质与未改变制度性质，有S5/S15支持。"
+    ],
+    "reason": "生产自动化反驳与阶层结构变化逐字正确，引用支持，但篇幅较长。"
+  },
+  "gold-m111": {
+    "verdict": "correct",
+    "faithfulness": 5,
+    "relevance": 5,
+    "completeness": 5,
+    "correctness": 5,
+    "citation_support": 5,
+    "concision": 3,
+    "critical_errors": [],
+    "missing_points": [],
+    "unsupported_additions": [
+      "补充法律实质、政党制度与金钱政治五点，均有引用支持。"
+    ],
+    "reason": "历史进步性与阶级历史局限性、金钱操纵下民主的实质逐字覆盖，引用支持，但展开冗长。"
+  },
+  "gold-m112": {
+    "verdict": "correct",
+    "faithfulness": 5,
+    "relevance": 5,
+    "completeness": 5,
+    "correctness": 5,
+    "citation_support": 5,
+    "concision": 4,
+    "critical_errors": [],
+    "missing_points": [],
+    "unsupported_additions": [
+      "补充圈地运动与马克思引文，均有引用支持。"
+    ],
+    "reason": "殖民掠夺数据、国内剥削三种制度及罪恶掠夺史结论逐字正确，引用支持。"
+  },
+  "gold-m113": {
+    "verdict": "correct",
+    "faithfulness": 5,
+    "relevance": 5,
+    "completeness": 5,
+    "correctness": 5,
+    "citation_support": 5,
+    "concision": 4,
+    "critical_errors": [],
+    "missing_points": [],
+    "unsupported_additions": [
+      "补充历史必然性论证，有S1支持。"
+    ],
+    "reason": "唯物史观与剩余价值学说揭示的内容逐字覆盖，S1直接支持。"
+  },
+  "gold-m114": {
+    "verdict": "correct",
+    "faithfulness": 5,
+    "relevance": 5,
+    "completeness": 5,
+    "correctness": 5,
+    "citation_support": 5,
+    "concision": 3,
+    "critical_errors": [],
+    "missing_points": [],
+    "unsupported_additions": [
+      "补充列宁新构想七项内容，有S3支持。"
+    ],
+    "reason": "新经济政策期间四点论述及执政党、思想文化、国家政权民主建设要点逐字正确，引用支持，但展开冗长。"
+  },
+  "gold-m115": {
+    "verdict": "correct",
+    "faithfulness": 5,
+    "relevance": 5,
+    "completeness": 5,
+    "correctness": 5,
+    "citation_support": 5,
+    "concision": 5,
+    "critical_errors": [],
+    "missing_points": [],
+    "unsupported_additions": [],
+    "reason": "流亡英国总结革命经验与第一国际成立、作用逐字正确，S1/S2支持。"
+  },
+  "gold-m116": {
+    "verdict": "correct",
+    "faithfulness": 5,
+    "relevance": 5,
+    "completeness": 5,
+    "correctness": 5,
+    "citation_support": 5,
+    "concision": 4,
+    "critical_errors": [],
+    "missing_points": [],
+    "unsupported_additions": [
+      "补充社会主义长期性，有S8支持。"
+    ],
+    "reason": "和平演变转变、两种手段及与旧社会痕迹的理论联系逐字覆盖，引用支持。"
+  },
+  "gold-m117": {
+    "verdict": "partially_correct",
+    "faithfulness": 5,
+    "relevance": 5,
+    "completeness": 4,
+    "correctness": 5,
+    "citation_support": 5,
+    "concision": 4,
+    "critical_errors": [],
+    "missing_points": [
+      "未明确过渡时期是不以人的意志为转移、不能省略、不可随意缩短的过渡时期。"
+    ],
+    "unsupported_additions": [
+      "补充长期艰难过程与社会主义发展阶段，均有引用支持。"
+    ],
+    "reason": "过渡时期理论的提出正确，但第七章对该时期性质的核心限定遗漏，判部分正确。"
+  },
+  "gold-m118": {
+    "verdict": "correct",
+    "faithfulness": 5,
+    "relevance": 5,
+    "completeness": 5,
+    "correctness": 5,
+    "citation_support": 5,
+    "concision": 4,
+    "critical_errors": [],
+    "missing_points": [],
+    "unsupported_additions": [
+      "补充历史使命与全人类解放，均有引用支持。"
+    ],
+    "reason": "无产阶级先进性与历史使命、第七章使命落在无产阶级身上的说明逐字覆盖，引用支持。"
+  },
+  "gold-m119": {
+    "verdict": "incorrect",
+    "faithfulness": 3,
+    "relevance": 2,
+    "completeness": 1,
+    "correctness": 1,
+    "citation_support": 2,
+    "concision": 3,
+    "critical_errors": [
+      "可回答题被误判为知识源无法回答，遗漏人民民主与全过程人民民主、人的自由全面发展范围两点核心答案。"
+    ],
+    "missing_points": [
+      "中国共产党强调人民民主是社会主义的生命、全面发展全过程人民民主；共产主义社会人的自由而全面发展指全体社会成员、每一个人的发展。"
+    ],
+    "unsupported_additions": [],
+    "reason": "证据中S7/S9已有相关内容，系统错误拒答，判为错误。"
+  },
+  "gold-m120": {
+    "verdict": "partially_correct",
+    "faithfulness": 5,
+    "relevance": 4,
+    "completeness": 3,
+    "correctness": 5,
+    "citation_support": 5,
+    "concision": 4,
+    "critical_errors": [],
+    "missing_points": [
+      "中国共产党坚定'两个必然'信念、坚持一切为了人民一切依靠人民；在坚持和发展中国特色社会主义实践中不但要坚定共同理想，而且要进一步树立远大理想。"
+    ],
+    "unsupported_additions": [
+      "补充三个维度与相互依存关系，均有引用支持。"
+    ],
+    "reason": "远大理想与共同理想辩证统一关系回答充分，但遗漏题干前半部分的'两个必然'与人民立场及树立远大理想的明确表述。"
+  }
+}

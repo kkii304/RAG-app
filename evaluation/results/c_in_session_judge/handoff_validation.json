@@ -1,0 +1,53 @@
+{
+  "phase": "C",
+  "validated_at": "2026-12-13T11:47:13.706806+00:00",
+  "hash_checks": {
+    "gold_300": {
+      "expected": "c1efd2dc3459158b1723213b1771d243e6d670af55e7d020e1a2a605490a7ffb",
+      "actual": "c1efd2dc3459158b1723213b1771d243e6d670af55e7d020e1a2a605490a7ffb",
+      "pass": true
+    },
+    "variants": {
+      "expected": "a35755ec1d21026054cf66a648af7e3815f3162b0c98d8dae0f7c82531db91bf",
+      "actual": "a35755ec1d21026054cf66a648af7e3815f3162b0c98d8dae0f7c82531db91bf",
+      "pass": true
+    },
+    "rag_outputs": {
+      "expected": "5fb9de6df8ac692a399387ae1678d7cad87cc4ce5b097a94cd1400abb4160b21",
+      "actual": "5fb9de6df8ac692a399387ae1678d7cad87cc4ce5b097a94cd1400abb4160b21",
+      "pass": true
+    }
+  },
+  "count_checks": {
+    "gold_300": {
+      "expected": 300,
+      "actual": 300,
+      "pass": true
+    },
+    "variants": {
+      "expected": 22,
+      "actual": 22,
+      "pass": true
+    },
+    "rag_outputs": {
+      "expected": 322,
+      "actual": 322,
+      "pass": true
+    }
+  },
+  "id_checks": {
+    "all_core_and_variant_ids_have_output": true,
+    "missing_output_ids": [],
+    "extra_output_ids": []
+  },
+  "group_counts": {
+    "answerable_core": 240,
+    "blank_core": 60,
+    "variants": 22
+  },
+  "isolation": {
+    "no_b_model_identity_in_packets": true,
+    "note": "blind packets exclude model/prompt/temperature/retrieval config/hash/version; B outputs and gold were never modified; B was not re-run."
+  },
+  "all_pass": true
+}
