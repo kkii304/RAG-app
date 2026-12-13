@@ -8,7 +8,8 @@
 ```text
 evaluation/
 ├── README.md
-├── PLAN.md                         # 流程、分工与验收方式
+├── EXECUTION_PLAN.md               # 当前正式执行流程
+├── PLAN.md                         # 初版流程，保留用于审计
 ├── configs/
 │   └── baseline.json               # 基线、实验组和发布门槛
 ├── datasets/
@@ -17,7 +18,10 @@ evaluation/
 │   ├── template/                   # 可直接校验的样例
 │   └── <dataset-name>/             # 每个正式数据集一个目录
 ├── scripts/
-│   └── validate_dataset.py         # 零依赖数据校验器
+│   ├── validate_dataset.py         # 零依赖数据校验器
+│   ├── run_smoke.py                # 真实 RAG 冒烟运行
+│   ├── judge_answers.py            # 答案盲评
+│   └── import_workbook_qa.py       # Excel 问答导入
 └── results/
     └── README.md                   # 结果命名与保密要求
 ```
@@ -51,3 +55,7 @@ evaluation/
 - 系统指标：p50/p95 延迟、单题成本、索引和入库耗时。
 
 数据、基线和配置必须固定版本。测试集只用于验收，不用于调参。
+
+正式执行前请先阅读
+[EXECUTION_PLAN.md](EXECUTION_PLAN.md)，其中包含角色隔离、稳定证据标注、
+OCR 前置评测、试点门槛、真实 RAG 运行、人工校准和统计验收规则。

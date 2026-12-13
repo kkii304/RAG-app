@@ -1,5 +1,8 @@
 # RAG 评测执行计划
 
+> 本文件是初版流程，仅保留用于版本审计。当前正式执行与验收方案见
+> [EXECUTION_PLAN.md](EXECUTION_PLAN.md)。
+
 ## 目标
 
 回答三个问题：
