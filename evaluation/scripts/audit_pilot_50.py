@@ -21,6 +21,20 @@ from app.parsing import parse_file
 
 PDF_PATH = Path("D:/评测文档/知识源_马原书.pdf")
 DATASET_DIR = ROOT / "evaluation" / "datasets" / "marxism_v1"
+COLLOQUIAL_MARKERS = (
+    "为啥",
+    "是啥",
+    "啥",
+    "是什么意思",
+    "什么东西",
+    "告诉我",
+    "到底",
+    "咋",
+    "怎么能",
+    "能不能",
+    "有啥",
+    "搞什么",
+)
 
 
 def load_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -135,6 +149,21 @@ def main() -> int:
             errors.append(f"{variant['id']}: variant/source split mismatch")
         if variant["question"] == source["question"]:
             errors.append(f"{variant['id']}: variant duplicates source question")
+        if not any(
+            marker in variant["question"] for marker in COLLOQUIAL_MARKERS
+        ):
+            errors.append(f"{variant['id']}: variant lacks colloquial marker")
+        similarity = SequenceMatcher(
+            None,
+            normalize(source["question"]),
+            normalize(variant["question"]),
+            autojunk=False,
+        ).ratio()
+        if similarity >= 0.85:
+            errors.append(
+                f"{variant['id']}: variant is too similar to source "
+                f"({similarity:.4f})"
+            )
 
     for row in all_rows:
         question_norm = normalize(row["question"])

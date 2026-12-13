@@ -1,0 +1,25 @@
+{
+  "variant_count": 10,
+  "model": "manual_colloquial_v2",
+  "prompt_sha256": "282b52fed662a149094145e557cea4d899143b6252c0f266e41f6ff5621b7dde",
+  "style": "colloquial_v2",
+  "distribution": {
+    "seed-01": 3,
+    "seed-02": 3,
+    "seed-03": 2,
+    "seed-04": 2
+  },
+  "similarity": {
+    "pilot-var-001": 0.6275,
+    "pilot-var-002": 0.2857,
+    "pilot-var-003": 0.4,
+    "pilot-var-004": 0.6977,
+    "pilot-var-005": 0.6667,
+    "pilot-var-006": 0.5238,
+    "pilot-var-007": 0.3404,
+    "pilot-var-008": 0.5306,
+    "pilot-var-009": 0.5238,
+    "pilot-var-010": 0.6667
+  },
+  "review_status": "pending_human_review"
+}

@@ -46,6 +46,6 @@
   "warnings": [],
   "valid": true,
   "pilot_sha256": "993df23d5f9612270ae0c0ba53e9a7468e78bd522014641dea27dccf69e36028",
-  "variants_sha256": "9d7f15842614c31f99ae37818b6b96c52648da214103e7472a00ed8c04e1b04c",
+  "variants_sha256": "9d5909ab3368c7e2fb527d84ad1bd7e444ed3af7aa7bab87075fecb870a4f184",
   "review_status": "pending_human_review"
 }
