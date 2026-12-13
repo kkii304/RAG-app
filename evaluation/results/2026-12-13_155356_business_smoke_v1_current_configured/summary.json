@@ -1,0 +1,69 @@
+{
+  "overall": {
+    "query_count": 9,
+    "hit_at_5": 1.0,
+    "recall_at_k": 1.0,
+    "mrr_at_10": 0.9444,
+    "ndcg_at_10": 0.959,
+    "exact_evidence_rate": 0.4444,
+    "span_coverage": 0.8645,
+    "answer_four_gram_coverage": 0.5933,
+    "citation_page_precision": 0.2,
+    "citation_page_recall": 1.0,
+    "citation_validity": 1.0,
+    "latency_ms_avg": 291.72
+  },
+  "by_split": {
+    "dev": {
+      "query_count": 5,
+      "hit_at_5": 1.0,
+      "recall_at_k": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "exact_evidence_rate": 0.4,
+      "span_coverage": 0.8127,
+      "answer_four_gram_coverage": 0.4796,
+      "citation_page_precision": 0.2,
+      "citation_page_recall": 1.0,
+      "citation_validity": 1.0,
+      "latency_ms_avg": 316.03
+    },
+    "test": {
+      "query_count": 4,
+      "hit_at_5": 1.0,
+      "recall_at_k": 1.0,
+      "mrr_at_10": 0.875,
+      "ndcg_at_10": 0.9077,
+      "exact_evidence_rate": 0.5,
+      "span_coverage": 0.9293,
+      "answer_four_gram_coverage": 0.7353,
+      "citation_page_precision": 0.2,
+      "citation_page_recall": 1.0,
+      "citation_validity": 1.0,
+      "latency_ms_avg": 261.32
+    }
+  },
+  "by_task_type": {
+    "single_doc_fact": {
+      "query_count": 9,
+      "hit_at_5": 1.0,
+      "recall_at_k": 1.0,
+      "mrr_at_10": 0.9444,
+      "ndcg_at_10": 0.959,
+      "exact_evidence_rate": 0.4444,
+      "span_coverage": 0.8645,
+      "answer_four_gram_coverage": 0.5933,
+      "citation_page_precision": 0.2,
+      "citation_page_recall": 1.0,
+      "citation_validity": 1.0,
+      "latency_ms_avg": 291.72
+    }
+  },
+  "query_methods": {
+    "local": 1,
+    "none": 8
+  },
+  "generation_modes": {
+    "local_extractive": 9
+  }
+}

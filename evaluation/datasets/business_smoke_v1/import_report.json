@@ -1,0 +1,93 @@
+{
+  "dataset": "business_smoke_v1",
+  "workbook": "D:\\评测文档\\评测集.xlsx",
+  "pdf": "D:\\评测文档\\知识源_马原书.pdf",
+  "pdf_pages": 364,
+  "query_count": 9,
+  "page_matches": [
+    {
+      "query_id": "marx-q001",
+      "question": "恩格斯对于哲学发展特别是近代哲学发展的历史事实是怎么概括的？",
+      "page": 35,
+      "source_row": 2,
+      "answer_rows": [
+        2
+      ]
+    },
+    {
+      "query_id": "marx-q002",
+      "question": "什么是标志一切事物和现象的 变化及其过程的哲学范畴？",
+      "page": 39,
+      "source_row": 4,
+      "answer_rows": [
+        4
+      ]
+    },
+    {
+      "query_id": "marx-q003",
+      "question": "物质世界的二重化是什么？",
+      "page": 40,
+      "source_row": 5,
+      "answer_rows": [
+        5,
+        6
+      ]
+    },
+    {
+      "query_id": "marx-q004",
+      "question": "社会基本矛盾在历史发展中的作用？",
+      "page": 161,
+      "source_row": 8,
+      "answer_rows": [
+        8,
+        9
+      ]
+    },
+    {
+      "query_id": "marx-q005",
+      "question": "垄断是啥意思",
+      "page": 247,
+      "source_row": 11,
+      "answer_rows": [
+        11
+      ]
+    },
+    {
+      "query_id": "marx-q006",
+      "question": "为什么垄断不能消除竞争",
+      "page": 248,
+      "source_row": 13,
+      "answer_rows": [
+        13,
+        14
+      ]
+    },
+    {
+      "query_id": "marx-q007",
+      "question": "金融自由化是什么意思",
+      "page": 255,
+      "source_row": 16,
+      "answer_rows": [
+        16
+      ]
+    },
+    {
+      "query_id": "marx-q008",
+      "question": "共产主义不是教义，而是运动。这句话是谁说的",
+      "page": 335,
+      "source_row": 17,
+      "answer_rows": [
+        17
+      ]
+    },
+    {
+      "query_id": "marx-q009",
+      "question": "马克思怎么回答革命成功后应采取什么措施？",
+      "page": 336,
+      "source_row": 20,
+      "answer_rows": [
+        20
+      ]
+    }
+  ]
+}
