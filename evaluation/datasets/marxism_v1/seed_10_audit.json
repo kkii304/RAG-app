@@ -1,0 +1,9 @@
+{
+  "dataset": "marxism_v1",
+  "seed_count": 10,
+  "index_version": "recursive_v3_700_100_8fd5e396f8cbb247",
+  "unresolved_evidence": [],
+  "evidence_chunk_count": 20,
+  "seed_sha256": "667ca426d3dc42436b9b6295c9bbd6d162ed4ab4b9966d319c8300b9e745d2fc",
+  "review_status": "pending_human_review"
+}

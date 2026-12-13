@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "dataset_name": "marxism_v1",
+  "source_pdf": "D:/评测文档/知识源_马原书.pdf",
+  "source_storage": "external_controlled_directory",
+  "language": "zh-CN",
+  "blank_question_mode": "refuse_or_state_insufficient_no_model_supplement",
+  "multi_chunk_requirement": "all_required_evidence",
+  "multi_turn_in_scope": false,
+  "same_model_roles": {
+    "accepted_for_pilot": true,
+    "formal_evaluation_requires_human_calibration": true
+  },
+  "human_calibration_minimum": 60,
+  "core_query_count": 300,
+  "variant_query_count": {
+    "minimum": 20,
+    "maximum": 30
+  },
+  "split_policy": {
+    "dev": 0.4,
+    "test": 0.4,
+    "adversarial": 0.2,
+    "group_by": "seed_or_evidence_group"
+  },
+  "test_set_is_frozen_for_tuning": false
+}

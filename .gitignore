@@ -10,6 +10,7 @@ __pycache__/
 .pytest_cache/
 evaluation/results/*_invalid_*/
 evaluation/results/*_superseded/
+evaluation/results/_audit_*
 .coverage
 htmlcov/
 data/

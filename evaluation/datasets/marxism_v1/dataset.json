@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "marxism_v1",
+  "description": "马克思主义基本原理教材的正式 RAG 评测数据集。",
+  "language": "zh-CN",
+  "corpus_manifest": "corpus_manifest.jsonl",
+  "queries": "seed_10.jsonl",
+  "corpus_root": "../../../../评测文档",
+  "splits": [
+    "dev",
+    "test",
+    "adversarial"
+  ],
+  "confidentiality": "restricted"
+}
