@@ -1,0 +1,70 @@
+{
+  "dev_query_count": 120,
+  "retrieval_config": {
+    "embedding_backend": "local:BAAI/bge-small-zh-v1.5:e21e4a97",
+    "lexical_weight": 1.0,
+    "vector_weight": 1.5,
+    "query_rewrite": false,
+    "prf": false,
+    "coverage_fusion": false,
+    "reranker": "none"
+  },
+  "k_grid": [
+    1,
+    3,
+    5,
+    8,
+    10,
+    20
+  ],
+  "metrics": {
+    "1": {
+      "hit_at_k": 0.85,
+      "full_evidence_recall_at_k": 0.4333,
+      "required_chunk_recall_at_k": 0.6417,
+      "mrr_at_k": 0.85,
+      "ndcg_at_min_k_10": 0.85
+    },
+    "3": {
+      "hit_at_k": 0.95,
+      "full_evidence_recall_at_k": 0.6917,
+      "required_chunk_recall_at_k": 0.8208,
+      "mrr_at_k": 0.8903,
+      "ndcg_at_min_k_10": 0.8137
+    },
+    "5": {
+      "hit_at_k": 0.9667,
+      "full_evidence_recall_at_k": 0.8,
+      "required_chunk_recall_at_k": 0.8833,
+      "mrr_at_k": 0.8944,
+      "ndcg_at_min_k_10": 0.8441
+    },
+    "8": {
+      "hit_at_k": 0.975,
+      "full_evidence_recall_at_k": 0.8417,
+      "required_chunk_recall_at_k": 0.9083,
+      "mrr_at_k": 0.8955,
+      "ndcg_at_min_k_10": 0.8537
+    },
+    "10": {
+      "hit_at_k": 0.975,
+      "full_evidence_recall_at_k": 0.8667,
+      "required_chunk_recall_at_k": 0.9208,
+      "mrr_at_k": 0.8955,
+      "ndcg_at_min_k_10": 0.8583
+    },
+    "20": {
+      "hit_at_k": 0.9917,
+      "full_evidence_recall_at_k": 0.925,
+      "required_chunk_recall_at_k": 0.9583,
+      "mrr_at_k": 0.8955,
+      "ndcg_at_min_k_10": 0.8583
+    }
+  },
+  "selected_k": 20,
+  "selection_rule": "smallest K with FullEvidenceRecall>=0.90 and next-K gain<=0.02; fallback K=8",
+  "chunk_count": 657,
+  "warnings": [
+    "marxism_textbook_2023: 第 5 页未提取到文本，可能是扫描页"
+  ]
+}

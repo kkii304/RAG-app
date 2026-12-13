@@ -9,25 +9,27 @@
 | 2. chunk 与稳定证据映射 | 完成 | 657 chunks，363 个内容页全覆盖 |
 | 3. 10 个种子问答 | 完成 | 业务方已确认，10/10 证据 chunk 已映射 |
 | 4. 50 题试点 | 完成 | 业务方已确认；10 道空白题辅助验证均不可回答 |
-| 5. 300 题正式候选集 | 完成 | 120 单 chunk、120 多 chunk、60 空白；22 个口语变体 |
-| 6. gold 审计与冻结 | 候审 | 自动审计通过，等待业务方确认并冻结 |
-| 7. 数据划分与盲化 | 未开始 |  |
-| 8. B 真实 RAG 运行 | 未开始 |  |
-| 9. 检索评测 | 未开始 |  |
-| 10. 生成与引用评测 | 未开始 |  |
-| 11. C 盲评 | 未开始 |  |
+| 5. 300 题正式候选集 | 完成 | 业务方已确认；22 个口语变体 |
+| 6. gold 审计与冻结 | 完成 | 300 题通过审计并冻结 |
+| 7. 数据划分与盲化 | 完成 | dev/test 各 120，adversarial 60；证据重叠 0 |
+| 8. B 真实 RAG 运行 | 部分完成 | 265/322；240 道可回答核心题全部完成 |
+| 9. 检索评测 | 核心完成 | 240 道可回答核心题已计算指标 |
+| 10. 生成与引用评测 | 阻塞 | 等待模型余额恢复 |
+| 11. C 盲评 | 阻塞 | 等待模型余额恢复 |
 | 12. 人工校准 | 未开始 |  |
 | 13. 配置对比与错误归因 | 未开始 |  |
 | 14. 统计报告与发布判断 | 未开始 |  |
 
-## 当前门禁
+## 当前阻塞
 
-300 题 gold 已完成自动证据审计和空白题验证，现在需要业务方审核：
+DeepSeek 返回 `402 Insufficient Balance`，导致剩余 57 个 B 请求失败：
 
-- `evaluation/datasets/marxism_v1/gold_300_review_single.md`
-- `evaluation/datasets/marxism_v1/gold_300_review_multi.md`
-- `evaluation/datasets/marxism_v1/gold_300_review_blank.md`
-- `evaluation/datasets/marxism_v1/gold_variants_20_30_candidate.jsonl`
-- `evaluation/datasets/marxism_v1/gold_300_audit.json`
+- 37 道空白题。
+- 20 个口语变体。
 
-业务方确认后才能冻结 test 集并进入 B 的真实 RAG 运行阶段。
+核心 240 道可回答题已经全部完成，检索指标位于：
+
+`evaluation/results/gold_v1_b/retrieval_metrics.json`
+
+模型余额恢复后，使用同一 `--run-id gold_v1_b` 重跑，会自动跳过已完成缓存，
+只补跑失败 ID。

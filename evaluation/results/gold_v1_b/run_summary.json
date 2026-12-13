@@ -1,0 +1,238 @@
+{
+  "run_id": "gold_v1_b",
+  "question_count": 322,
+  "completed_count": 265,
+  "failure_count": 57,
+  "failures": [
+    {
+      "id": "gold-n024",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 3d71fe05-4d44-4cca-ae8b-75d01f017e63)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n025",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 7bf684d2-2435-4390-9cb9-9b27d2a4fb79)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n027",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 6c51dbb8-1654-4d77-86ed-cb05b4732fae)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n028",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 33015ba0-5e6e-4645-bd39-3152fcbedc2b)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n029",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: c1309a02-e41d-4928-bd6c-6634ecb35329)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n030",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: f60694d1-c81d-4d38-aa8a-42158f579d17)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n031",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: c0dc8293-c63b-40b4-9f62-643a6952116c)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n032",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: ae5cbadd-0197-459a-b8fa-675580e31776)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n033",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 335bfb89-b04b-4f88-a596-737c91d09c3e)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n034",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 8fb8b5b5-8035-4e0b-8e4b-885b049c4ecf)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n035",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: f506bf6f-a237-4382-a119-4dc68c003f21)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n036",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 9e963360-4c78-48a4-9e0a-4e44c6de5f30)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n037",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: ccc9ce8f-194b-4a87-a3ed-09b93e895b5e)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n038",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 8e3d005e-2caf-4705-b9c8-385b4d1dc4f4)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n039",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: df29a75f-a698-4dcd-a500-db5b940192b7)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n040",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: bd4ed55f-67ac-470d-a274-4fa909d0ef64)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n041",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: f7548dcc-9811-4061-b745-27976392cef1)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n042",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 7ad713e1-2ac4-4eab-8c1c-1cb61d96125e)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n043",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: ed49170d-a7ae-4a7c-84fb-777d016299e6)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n044",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 2b562448-f37d-4dae-b100-7ff23fc60e98)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n045",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 2469a3e9-2eed-4ea6-93e8-d2a307baf880)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n046",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: ac706906-9e3a-4fad-a185-3257a0cb0162)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n047",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 62cf6e17-ea93-4f89-a95e-5c53841baf81)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n048",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: df0f24aa-35a3-4ae8-89d1-9fa29e3f2137)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n049",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 384d1a76-9109-4c90-bfc7-ff97e1f5d41a)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n050",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 35d58245-87a3-4f23-8437-d1fcc01e02c8)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n051",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 44c53057-a973-4c78-9d80-0437eea5f8c8)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n052",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: aa7eb357-d231-4791-98e3-9dc3aa4e3e99)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n053",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 8aa46213-312c-43cb-bdfd-ed1d251cd103)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n054",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 28a61d4a-f5e3-4397-896b-86c7bafca0a0)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n055",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: a46ce819-813d-4028-988b-e7d1ed32b9ea)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n056",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 506b7f0d-6ab1-45c7-aa7a-7d6adbbd764b)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n057",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 3cf3ef6d-dc82-4009-b2a9-4fe531fb5ecf)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n058",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: fd698828-f47c-4bbd-88a8-9f60a1e00325)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n059",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 7568292b-7c17-464c-a35e-8de2c802307a)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-n060",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 3d58e8dc-521d-45aa-bfab-08bc9b7bd899)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-var-001",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 2bb8651d-920c-4921-8671-4c968da233a4)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-var-002",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: c5c29bd1-2085-443c-9841-2b361d4649fa)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-var-004",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 6153bc3f-a66c-4161-80b2-5346fc0d6c06)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-var-005",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 2a7cf37d-2d50-4254-86c6-54335217e59e)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-var-006",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 28294e8b-2a30-4959-91c8-d3dbea24b686)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-var-007",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 4d9b3fad-d558-40fa-a8a8-177b159f720e)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-var-008",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: f5b800df-2b0d-4a3b-8009-9b02b14acc8e)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-var-009",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 6f9f2ada-1471-4afb-a3ba-ea424db63fa4)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-var-010",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: d5baafd4-8182-4b27-b32a-0c5a954e8baa)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-var-011",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 146e0973-c40c-4638-94a6-fb36b3dd3fdf)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-var-012",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: fcee889e-b896-4bc5-b387-05f6c6387dce)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-var-013",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: d1a23957-2442-445f-9068-e9c83fc71e24)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-var-014",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: aadd4073-b11f-4644-a61f-dedd8de96a72)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-var-015",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 1eeb9061-3155-40d6-b045-a016449a5656)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-var-016",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: bbd1fdfa-99f3-4547-944a-e189c43472a2)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-var-017",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 09c23e43-c904-4d58-afdc-33eb72d0d0eb)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-var-018",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: c2ae8057-6fe6-48cb-9d7a-fbfc0fc22360)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-var-019",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: ab8b801f-848a-4dee-89ce-983e2acbec75)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-var-020",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 962cc200-f515-4e3e-837e-10f798ac2b9d)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-var-021",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: fb9c7281-0b22-4a58-b669-5edfeebd2e61)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    },
+    {
+      "id": "gold-var-022",
+      "error": "模型服务返回错误 402: {\"error\":{\"message\":\"Insufficient Balance (request_id: 2ca42fda-b628-47e8-9605-d4163596942a)\",\"type\":\"insufficient_balance_error\",\"param\":null,\"code\":\"insufficient_balance_error\"}}"
+    }
+  ],
+  "elapsed_seconds": 622.62,
+  "avg_latency_ms": 2058.11
+}
