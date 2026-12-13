@@ -405,8 +405,8 @@ def main() -> int:
             "variant_of": None,
             "source_seed_id": seed["id"],
             "index_version": index_version,
-            "review_status": "pending_human_review",
-            "notes": "人工种子题；等待业务方确认后冻结。",
+            "review_status": "approved",
+            "notes": "人工种子题；业务方已于 2026-12-13 确认通过。",
         }
         outputs.append(row)
         review_lines.extend(
@@ -455,10 +455,25 @@ def main() -> int:
         "seed_sha256": sha256_text(
             (DATASET_DIR / "seed_10.jsonl").read_text(encoding="utf-8")
         ),
-        "review_status": "pending_human_review",
+        "review_status": "approved",
     }
     (DATASET_DIR / "seed_10_audit.json").write_text(
         json.dumps(audit, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    (DATASET_DIR / "seed_10_approval.json").write_text(
+        json.dumps(
+            {
+                "dataset": "marxism_v1",
+                "seed_count": 10,
+                "approved_at": "2026-12-13",
+                "approved_by": "business_owner_via_chat",
+                "seed_sha256": audit["seed_sha256"],
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n",
         encoding="utf-8",
     )
     print(json.dumps(audit, ensure_ascii=False, indent=2))

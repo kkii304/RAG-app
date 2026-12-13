@@ -11,6 +11,7 @@ __pycache__/
 evaluation/results/*_invalid_*/
 evaluation/results/*_superseded/
 evaluation/results/_audit_*
+evaluation/datasets/*/pilot_generation_cache/
 .coverage
 htmlcov/
 data/

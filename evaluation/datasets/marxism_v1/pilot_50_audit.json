@@ -1,0 +1,51 @@
+{
+  "pilot_count": 50,
+  "variant_count": 10,
+  "answerable_count": 40,
+  "blank_count": 10,
+  "task_types": {
+    "multihop": 20,
+    "no_answer": 10,
+    "single_doc_fact": 20
+  },
+  "difficulty": {
+    "L1": 14,
+    "L2": 9,
+    "L3": 21,
+    "L4": 6
+  },
+  "chapters": {
+    "导论": 4,
+    "第一章": 5,
+    "第一章+第三章": 1,
+    "第一章+第二章": 1,
+    "第七章": 7,
+    "第三章": 5,
+    "第三章+第五章": 1,
+    "第三章+第六章": 1,
+    "第二章": 5,
+    "第五章": 4,
+    "第五章+第六章": 1,
+    "第六章": 5,
+    "第六章+第七章": 1,
+    "第四章": 8,
+    "第四章+第五章": 1
+  },
+  "splits": {
+    "adversarial": 10,
+    "dev": 40
+  },
+  "variant_sources": {
+    "seed-01": 3,
+    "seed-02": 3,
+    "seed-03": 2,
+    "seed-04": 2
+  },
+  "similar_pairs": [],
+  "errors": [],
+  "warnings": [],
+  "valid": true,
+  "pilot_sha256": "993df23d5f9612270ae0c0ba53e9a7468e78bd522014641dea27dccf69e36028",
+  "variants_sha256": "9d7f15842614c31f99ae37818b6b96c52648da214103e7472a00ed8c04e1b04c",
+  "review_status": "pending_human_review"
+}
