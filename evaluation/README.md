@@ -10,6 +10,7 @@ evaluation/
 ├── README.md
 ├── EXECUTION_PLAN.md               # 当前正式执行流程
 ├── PLAN.md                         # 初版流程，保留用于审计
+├── handoff/                        # 新智能体交接文档
 ├── configs/
 │   └── baseline.json               # 基线、实验组和发布门槛
 ├── datasets/
@@ -59,3 +60,5 @@ evaluation/
 正式执行前请先阅读
 [EXECUTION_PLAN.md](EXECUTION_PLAN.md)，其中包含角色隔离、稳定证据标注、
 OCR 前置评测、试点门槛、真实 RAG 运行、人工校准和统计验收规则。
+
+当前 A/B 产出和 C 阶段交接说明见 [handoff/README.md](handoff/README.md)。

@@ -28,3 +28,7 @@ B 已完成并冻结。按照业务要求，C 尚未启动。下一阶段将使�
 B 交付清单和哈希：
 
 `evaluation/results/gold_v1_b/b_handoff_manifest.json`
+
+完整交接文档：
+
+`evaluation/handoff/README.md`
