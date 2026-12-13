@@ -1,0 +1,21 @@
+{
+  "phase": "B",
+  "status": "complete",
+  "completed_at": "2026-12-13",
+  "core_question_count": 300,
+  "variant_count": 22,
+  "output_count": 322,
+  "missing_ids": [],
+  "extra_ids": [],
+  "hashes": {
+    "gold_300": "c1efd2dc3459158b1723213b1771d243e6d670af55e7d020e1a2a605490a7ffb",
+    "variants": "a35755ec1d21026054cf66a648af7e3815f3162b0c98d8dae0f7c82531db91bf",
+    "rag_outputs": "5fb9de6df8ac692a399387ae1678d7cad87cc4ce5b097a94cd1400abb4160b21",
+    "config": "d9ae0a9aa5f1facc054c9164556b6e5f81d9e9e15670f2823cf12355ad55d53b",
+    "retrieval_metrics": "215abb8f46902c77e3c6879460d85e319b588981eebd428820d9be9839dabebb"
+  },
+  "c_phase": {
+    "started": false,
+    "status": "deferred_until_model_replacement"
+  }
+}
