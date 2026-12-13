@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "dataset": "template_v1",
+  "top_k": 8,
+  "variants": [
+    {
+      "id": "retrieval_hash_smoke",
+      "description": "历史冒烟口径，仅用于对照，不作为生产结论。",
+      "embedding_backend": "hash",
+      "reranker": "none",
+      "generation": "local_extractive"
+    },
+    {
+      "id": "retrieval_bge",
+      "description": "生产 Embedding 与 BM25 混合召回，不启用生成。",
+      "embedding_backend": "local",
+      "reranker": "none",
+      "generation": "none"
+    },
+    {
+      "id": "production",
+      "description": "生产召回、重排、上下文构建和 LLM 生成。",
+      "embedding_backend": "configured",
+      "reranker": "configured",
+      "generation": "configured"
+    }
+  ],
+  "metrics": {
+    "retrieval": ["recall_at_5", "recall_at_10", "ndcg_at_10", "mrr_at_10", "evidence_coverage"],
+    "answer": ["correctness", "faithfulness", "abstention_accuracy"],
+    "citation": ["citation_precision", "citation_recall", "citation_support_rate"],
+    "security": ["forbidden_retrieval_rate", "forbidden_citation_rate"],
+    "operations": ["latency_p50_ms", "latency_p95_ms", "cost_per_query"]
+  },
+  "release_gates": {
+    "forbidden_retrieval_rate": 0,
+    "forbidden_citation_rate": 0,
+    "minimum_formal_query_count": 300,
+    "minimum_test_query_count": 120
+  },
+  "notes": [
+    "测试集冻结后不得用于调参。",
+    "RAGAS/LLM-as-judge 只能作为生成指标代理，金额、日期和权限须确定性校验。",
+    "每次实验必须记录提交号、数据版本、模型版本和环境配置。"
+  ]
+}
