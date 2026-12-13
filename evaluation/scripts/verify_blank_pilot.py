@@ -67,6 +67,15 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="验证试点空白题是否真不可回答")
     parser.add_argument("--workspace-id", required=True)
     parser.add_argument("--top-k", type=int, default=12)
+    parser.add_argument(
+        "--query-file",
+        type=Path,
+        default=DATASET_DIR / "pilot_50_candidate.jsonl",
+    )
+    parser.add_argument(
+        "--output-prefix",
+        default="pilot_blank_verification",
+    )
     args = parser.parse_args()
 
     settings = effective_settings(
@@ -76,7 +85,7 @@ def main() -> int:
     )
     settings = replace(settings, llm_timeout_seconds=180)
 
-    rows = load_jsonl(DATASET_DIR / "pilot_50_candidate.jsonl")
+    rows = load_jsonl(args.query_file)
     blanks = [row for row in rows if row["task_type"] == "no_answer"]
     parsed = parse_file(PDF_PATH, ".pdf")
     config = ChunkConfig(
@@ -153,7 +162,7 @@ def main() -> int:
         if judgment["answerable"]:
             false_refusals.append(row["id"])
 
-    (DATASET_DIR / "pilot_blank_verification.jsonl").write_text(
+    (DATASET_DIR / f"{args.output_prefix}.jsonl").write_text(
         "\n".join(
             json.dumps(item, ensure_ascii=False, separators=(",", ":"))
             for item in results
@@ -172,7 +181,7 @@ def main() -> int:
             "仍需要人工审核确认答案缺失。"
         ),
     }
-    (DATASET_DIR / "pilot_blank_verification.json").write_text(
+    (DATASET_DIR / f"{args.output_prefix}.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )

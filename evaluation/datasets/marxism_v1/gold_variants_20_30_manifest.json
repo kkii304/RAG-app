@@ -1,0 +1,17 @@
+{
+  "variant_count": 22,
+  "style": "colloquial_v2",
+  "per_source": {
+    "seed-01": 3,
+    "seed-02": 3,
+    "seed-03": 2,
+    "seed-04": 2,
+    "seed-05": 2,
+    "seed-06": 2,
+    "seed-07": 2,
+    "seed-08": 2,
+    "seed-09": 2,
+    "seed-10": 2
+  },
+  "review_status": "pending_human_review"
+}

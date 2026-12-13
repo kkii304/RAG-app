@@ -4,7 +4,7 @@
   "description": "马克思主义基本原理教材的正式 RAG 评测数据集。",
   "language": "zh-CN",
   "corpus_manifest": "corpus_manifest.jsonl",
-  "queries": "pilot_50_candidate.jsonl",
+  "queries": "gold_300_candidate.jsonl",
   "corpus_root": "../../../../评测文档",
   "splits": [
     "dev",

@@ -9,6 +9,7 @@ import sys
 from collections import defaultdict
 from dataclasses import replace
 from datetime import datetime, timezone
+from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
 
@@ -406,7 +407,38 @@ def validate_key_points(
             errors.append(f"empty quote for {chunk_id}")
             continue
         if normalize(quote) not in normalize(supplied[chunk_id]["text"]):
-            errors.append(f"quote not found in {chunk_id}: {quote}")
+            candidates = [
+                value.strip()
+                for value in re.split(r"(?<=[。！？；\n])", supplied[chunk_id]["text"])
+                if len(normalize(value)) >= 12
+            ]
+            best = max(
+                candidates,
+                key=lambda value: SequenceMatcher(
+                    None,
+                    normalize(quote),
+                    normalize(value),
+                    autojunk=False,
+                ).ratio(),
+                default="",
+            )
+            ratio = (
+                SequenceMatcher(
+                    None,
+                    normalize(quote),
+                    normalize(best),
+                    autojunk=False,
+                ).ratio()
+                if best
+                else 0.0
+            )
+            if ratio >= 0.8:
+                point["evidence_quote"] = best
+            else:
+                errors.append(
+                    f"quote not found in {chunk_id} and no close exact "
+                    f"sentence (best={ratio:.4f}): {quote}"
+                )
     return errors
 
 

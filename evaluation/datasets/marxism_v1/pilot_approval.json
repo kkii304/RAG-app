@@ -1,0 +1,11 @@
+{
+  "dataset": "marxism_v1",
+  "phase": "pilot",
+  "pilot_count": 50,
+  "variant_count": 10,
+  "approved_at": "2026-12-13",
+  "approved_by": "business_owner_via_chat",
+  "pilot_sha256": "e32b34aaa80b4a8a4dffffa769c66d5631d47d3c16cb115d7df75b44295556d3",
+  "variants_sha256": "8f122f7acd7a8e461a3549f0168665aa6a58bb271af954b5226d4cab87202be6",
+  "rubric": "scoring_rubric_v1"
+}
