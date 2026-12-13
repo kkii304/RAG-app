@@ -9,6 +9,7 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 evaluation/results/*_invalid_*/
+evaluation/results/*_superseded/
 .coverage
 htmlcov/
 data/

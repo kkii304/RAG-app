@@ -1,0 +1,20 @@
+{
+  "run_dir": "D:\\知识库项目\\evaluation\\results\\2026-12-13_160647_business_smoke_v2_current_configured",
+  "judge_model": "deepseek-chat",
+  "query_count": 9,
+  "judged_count": 9,
+  "verdicts": {
+    "correct": 5,
+    "incorrect": 1,
+    "partially_correct": 3
+  },
+  "correct_rate": 0.5556,
+  "non_incorrect_rate": 0.8889,
+  "correctness_avg": 3.8889,
+  "completeness_avg": 3.7778,
+  "groundedness_avg": 4.3333,
+  "citation_support_avg": 4.1111,
+  "concision_avg": 2.6667,
+  "errors": [],
+  "disclaimer": "这是同一模型家族的 LLM-as-judge 结果，不是人工金标准。正式发布前应人工复核 incorrect/partially_correct 样本。"
+}

@@ -78,23 +78,47 @@ def extract_qa_pairs(workbook_path: Path) -> list[dict[str, Any]]:
 
 
 def find_evidence_page(answer: str, page_texts: dict[int, str]) -> int | None:
+    pages = find_evidence_pages(answer, page_texts)
+    return pages[0] if pages else None
+
+
+def find_evidence_pages(answer: str, page_texts: dict[int, str]) -> list[int]:
     normalized_answer = normalize_for_match(answer)
     if not normalized_answer:
-        return None
-    candidates: list[str] = []
-    for length in (48, 36, 28, 20):
-        if len(normalized_answer) >= length:
-            candidates.append(normalized_answer[:length])
-    for offset in (40, 80, 120, 160, 220):
-        fragment = normalized_answer[offset : offset + 32]
-        if len(fragment) >= 20:
-            candidates.append(fragment)
+        return []
+    window_size = 48
+    step = 24
+    windows = {
+        normalized_answer[offset : offset + window_size]
+        for offset in range(
+            0,
+            max(1, len(normalized_answer) - window_size + 1),
+            step,
+        )
+        if len(normalized_answer[offset : offset + window_size]) >= 24
+    }
+    if not windows:
+        windows = {normalized_answer}
+    pages = sorted(
+        page_number
+        for page_number, page_text in page_texts.items()
+        if any(window in page_text for window in windows)
+    )
+    if pages:
+        return pages
 
-    for candidate in dict.fromkeys(candidates):
-        for page_number, page_text in page_texts.items():
-            if candidate in page_text:
-                return page_number
-    return None
+    for length in (48, 36, 28, 20):
+        candidate = normalized_answer[:length]
+        if len(candidate) < 20:
+            continue
+        found = [
+            page_number
+            for page_number, page_text in page_texts.items()
+            if candidate in page_text
+        ]
+        if found:
+            return sorted(found)
+    return []
 
 
 def split_for_index(index: int, total: int) -> str:
@@ -172,7 +196,7 @@ def import_dataset(
     queries: list[dict[str, Any]] = []
     page_matches: list[dict[str, Any]] = []
     for index, pair in enumerate(pairs):
-        evidence_page = find_evidence_page(pair["answer"], page_texts)
+        evidence_pages = find_evidence_pages(pair["answer"], page_texts)
         query_id = f"marx-q{index + 1:03d}"
         queries.append(
             {
@@ -186,12 +210,13 @@ def import_dataset(
                 "qrels": [
                     {
                         "document_id": document_id,
-                        "page": evidence_page,
+                        "page": page,
                         "section": None,
                         "char_start": None,
                         "char_end": None,
                         "grade": 3,
                     }
+                    for page in evidence_pages
                 ],
                 "evidence_spans": [pair["answer"]],
                 "gold_answer": pair["answer"],
@@ -201,7 +226,7 @@ def import_dataset(
                 "notes": (
                     f"由评测集.xlsx 第 {pair['source_row']} 行导入；"
                     f"答案合并自行 {pair['answer_rows']}；"
-                    f"自动定位页码 {evidence_page}。"
+                    f"自动定位页码 {evidence_pages}。"
                 ),
             }
         )
@@ -209,7 +234,7 @@ def import_dataset(
             {
                 "query_id": query_id,
                 "question": pair["question"],
-                "page": evidence_page,
+                "pages": evidence_pages,
                 "source_row": pair["source_row"],
                 "answer_rows": pair["answer_rows"],
             }
@@ -245,7 +270,7 @@ def import_dataset(
         "dataset": dataset_name,
         "query_count": len(queries),
         "pdf_pages": len(reader.pages),
-        "matched_pages": sum(1 for item in page_matches if item["page"]),
+        "matched_pages": sum(1 for item in page_matches if item["pages"]),
         "page_matches": page_matches,
     }
 

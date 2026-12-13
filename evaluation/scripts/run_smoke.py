@@ -21,7 +21,9 @@ if str(ROOT) not in sys.path:
 from app.answering import answer_question
 from app.chunking import ChunkConfig, chunk_units
 from app.config import DEFAULT_SETTINGS
+from app.db import Database
 from app.embeddings import embed_texts
+from app.model_config import effective_settings
 from app.parsing import parse_file
 from app.text import tokenize
 
@@ -58,6 +60,15 @@ def coverage(reference: str, candidate: str) -> float:
         return 0.0
     return len(reference_ngrams.intersection(text_ngrams(candidate))) / len(
         reference_ngrams
+    )
+
+
+def precision(reference: str, candidate: str) -> float:
+    candidate_ngrams = text_ngrams(candidate)
+    if not candidate_ngrams:
+        return 0.0
+    return len(candidate_ngrams.intersection(text_ngrams(reference))) / len(
+        candidate_ngrams
     )
 
 
@@ -255,6 +266,29 @@ def evaluate_query(
             coverage(gold_answer, answer_text),
             4,
         ),
+        "answer_four_gram_precision": round(
+            precision(gold_answer, answer_text),
+            4,
+        ),
+        "answer_four_gram_f1": round(
+            (
+                2
+                * coverage(gold_answer, answer_text)
+                * precision(gold_answer, answer_text)
+                / (
+                    coverage(gold_answer, answer_text)
+                    + precision(gold_answer, answer_text)
+                )
+                if coverage(gold_answer, answer_text)
+                + precision(gold_answer, answer_text)
+                > 0
+                else 0.0
+            ),
+            4,
+        ),
+        "gold_answer_exact_match": (
+            normalize_text(gold_answer) in normalize_text(answer_text)
+        ),
         "citation_page_precision": round(
             len(cited_page_hits) / len(citation_pages)
             if citation_pages
@@ -269,11 +303,14 @@ def evaluate_query(
         ),
         "citation_validity": not response["citation_info"]["invalid_ids"],
         "generated_by": response["generated_by"],
+        "model": response.get("model"),
         "query_method": response["query_plan"]["method"],
         "planned_queries": response["query_plan"]["queries"],
         "latency_ms": round(latency_ms, 2),
         "context_chars": response["context_info"]["total_chars"],
         "warning": response.get("warning", ""),
+        "rag_generated_answer": answer_text,
+        "rag_full_response": response["answer"],
         "answer_preview": answer_text[:800],
     }
 
@@ -306,6 +343,18 @@ def summarize(results: list[dict[str, Any]]) -> dict[str, Any]:
             ),
             "answer_four_gram_coverage": round(
                 mean([item["answer_four_gram_coverage"] for item in group]),
+                4,
+            ),
+            "answer_four_gram_precision": round(
+                mean([item["answer_four_gram_precision"] for item in group]),
+                4,
+            ),
+            "answer_four_gram_f1": round(
+                mean([item["answer_four_gram_f1"] for item in group]),
+                4,
+            ),
+            "gold_answer_exact_match": round(
+                mean([float(item["gold_answer_exact_match"]) for item in group]),
                 4,
             ),
             "citation_page_precision": round(
@@ -414,6 +463,17 @@ def main() -> int:
     )
     parser.add_argument("--top-k", type=int, default=8)
     parser.add_argument(
+        "--limit",
+        type=int,
+        default=0,
+        help="仅运行前 N 道题；0 表示全部。",
+    )
+    parser.add_argument(
+        "--workspace-id",
+        default="",
+        help="从该工作区读取加密的 LLM/Embedding 配置；不传则仅使用环境配置。",
+    )
+    parser.add_argument(
         "--output-root",
         type=Path,
         default=ROOT / "evaluation" / "results",
@@ -424,8 +484,17 @@ def main() -> int:
     manifest = load_json(dataset_dir / "dataset.json")
     documents = load_jsonl(dataset_dir / str(manifest["corpus_manifest"]))
     queries = load_jsonl(dataset_dir / str(manifest["queries"]))
+    if args.limit > 0:
+        queries = queries[: args.limit]
 
     settings = DEFAULT_SETTINGS
+    if args.workspace_id:
+        database = Database(settings.db_path)
+        settings = effective_settings(
+            database,
+            settings,
+            args.workspace_id,
+        )
     if args.embedding_backend == "hash":
         settings = replace(settings, embedding_backend="hash")
     if args.variant == "original":
@@ -437,7 +506,8 @@ def main() -> int:
             query_coverage_fusion_enabled=False,
             retrieval_rerank_backend="none",
         )
-    settings = replace(settings, llm_api_key="", llm_model="")
+    if not args.workspace_id:
+        settings = replace(settings, llm_api_key="", llm_model="")
 
     started = datetime.now().strftime("%Y-%m-%d_%H%M%S")
     output_dir = (
@@ -484,6 +554,13 @@ def main() -> int:
         "query_prf_enabled": settings.query_prf_enabled,
         "query_coverage_fusion_enabled": settings.query_coverage_fusion_enabled,
         "reranker": settings.retrieval_rerank_backend,
+        "llm_configured": bool(
+            settings.llm_api_key
+            and settings.llm_model
+            and settings.llm_base_url
+        ),
+        "llm_model": settings.llm_model or None,
+        "workspace_id": args.workspace_id or None,
     }
     (output_dir / "config.json").write_text(
         json.dumps(run_config, ensure_ascii=False, indent=2) + "\n",
