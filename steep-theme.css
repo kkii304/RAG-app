@@ -2287,6 +2287,28 @@ textarea {
   to { transform: translate3d(8vw, -5vw, 0) scale(1.1); }
 }
 
+/* 登录注册区：延续首屏的卡片绕圈旋转动效（持续播放，无需 hover） */
+.auth-panel .auth-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 0;
+  animation-play-state: running;
+}
+
+.auth-panel > .auth-card {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-panel .auth-ring span {
+  opacity: 0.5;
+  transform:
+    rotate(var(--tile-angle))
+    translateX(clamp(230px, 30vw, 440px))
+    rotate(calc(var(--tile-angle) * -1));
+}
+
 /* 需求6：增强立体层次与玻璃质感 */
 .glass-panel,
 .upload-panel,
