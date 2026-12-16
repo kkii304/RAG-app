@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#fefdfc">
   <title>知汇 KnowledgeHub</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./app.css?v=20261209230150">
-  <link rel="stylesheet" href="./steep-theme.css?v=20261209230150">
-  <script src="./runtime-config.js?v=20261209230150"></script>
-  <script src="./collab.js?v=20261209230150" defer></script>
-  <script src="./app.js?v=20261209230150" defer></script>
+  <link rel="stylesheet" href="./app.css?v=20261216172634">
+  <link rel="stylesheet" href="./steep-theme.css?v=20261216172634">
+  <script src="./runtime-config.js?v=20261216172634"></script>
+  <script src="./collab.js?v=20261216172634" defer></script>
+  <script src="./app.js?v=20261216172634" defer></script>
 </head>
 <body>
   <div id="auth-view" class="auth-shell">
@@ -78,7 +78,6 @@
         </div>
         <div class="auth-tabs" role="tablist" aria-label="登录方式">
           <button class="auth-tab is-active" type="button" data-auth-tab="login" role="tab" aria-selected="true">登录</button>
-          <button class="auth-tab" type="button" data-auth-tab="phone" role="tab" aria-selected="false">手机</button>
           <button class="auth-tab" type="button" data-auth-tab="register" role="tab" aria-selected="false">注册</button>
         </div>
         <form id="login-form" class="auth-form" data-auth-panel="login">
@@ -100,19 +99,6 @@
           </label>
           <button class="button button-primary button-wide" type="submit">创建账号与默认知识库</button>
           <p class="form-note">注册后自动创建个人工作区和“我的知识库”。</p>
-        </form>
-        <form id="phone-form" class="auth-form" data-auth-panel="phone" hidden>
-          <label>手机号
-            <input id="phone-number" type="tel" autocomplete="tel" placeholder="+86 13800000000" required>
-          </label>
-          <label>验证码
-            <div class="code-row">
-              <input id="phone-code" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="6 位验证码" required>
-              <button id="send-phone-code" class="button button-secondary" type="button">获取验证码</button>
-            </div>
-          </label>
-          <button class="button button-primary button-wide" type="submit">手机号登录 / 注册</button>
-          <p class="form-note">未注册手机号验证成功后将自动创建私有工作区。</p>
         </form>
         <p id="auth-error" class="form-error" role="alert" hidden></p>
       </div>
@@ -230,6 +216,30 @@
             <div id="team-workspace-list" class="workspace-card-list"></div>
           </article>
         </div>
+        <section class="invite-center" aria-label="团队邀请">
+          <article class="glass-panel invite-panel">
+            <div class="panel-title-row">
+              <div>
+                <p class="eyebrow">INBOX</p>
+                <h2>收到的邀请</h2>
+              </div>
+              <span id="incoming-invite-count" class="status-badge">0</span>
+            </div>
+            <p class="panel-description">别人邀请你加入的团队。接受后才会成为成员。</p>
+            <div id="incoming-invite-list" class="invite-list"></div>
+          </article>
+          <article class="glass-panel invite-panel">
+            <div class="panel-title-row">
+              <div>
+                <p class="eyebrow">SENT</p>
+                <h2>我发出的邀请</h2>
+              </div>
+              <span id="sent-invite-count" class="status-badge">0</span>
+            </div>
+            <p class="panel-description">查看你发出的邀请及对方是否已接受，可撤销未处理的邀请。</p>
+            <div id="sent-invite-list" class="invite-list"></div>
+          </article>
+        </section>
         <select id="workspace-select" hidden aria-label="切换工作区"></select>
         <span id="workspace-role" hidden>个人空间</span>
       </section>
@@ -279,30 +289,37 @@
         </div>
 
         <div id="documents-view" class="panel-view">
-          <label id="drop-zone" class="drop-zone" for="file-input">
-            <input id="file-input" type="file" multiple accept=".pdf,.docx,.pptx,.xlsx,.csv,.txt,.md,.png,.jpg,.jpeg,.webp,.zip,.7z,.rar">
-            <span class="upload-glyph">↑</span>
-            <strong>拖入资料，或点击选择文件</strong>
-            <small id="upload-limit-note">支持 PDF、Word、PPT、Excel、CSV、TXT、Markdown、图片、ZIP/7Z/RAR · 单文件最大 100 MB</small>
-          </label>
-          <div id="upload-progress" class="upload-progress" hidden>
-            <div class="progress-copy"><span id="progress-name"></span><span id="progress-percent">0%</span></div>
-            <div class="progress-track"><span id="progress-bar"></span></div>
+          <div class="documents-grid">
+            <section class="upload-panel glass-panel">
+              <label id="drop-zone" class="drop-zone" for="file-input">
+                <input id="file-input" type="file" multiple accept=".pdf,.docx,.pptx,.xlsx,.csv,.txt,.md,.png,.jpg,.jpeg,.webp,.zip,.7z,.rar">
+                <span class="upload-glyph">↑</span>
+                <strong>拖入资料，或点击选择文件</strong>
+                <small id="upload-limit-note">支持 PDF、Word、PPT、Excel、CSV、TXT、Markdown、图片、ZIP/7Z/RAR · 单文件最大 100 MB</small>
+              </label>
+              <div id="upload-progress" class="upload-progress" hidden>
+                <div class="progress-copy"><span id="progress-name"></span><span id="progress-percent">0%</span></div>
+                <div class="progress-track"><span id="progress-bar"></span></div>
+              </div>
+              <p class="upload-panel-tip">上传后的资料会自动解析、归类，并出现在右侧的知识资料列表中。</p>
+            </section>
+            <section class="library-panel glass-panel">
+              <div class="section-heading library-heading">
+                <h2>知识资料</h2>
+                <span id="document-list-summary">还没有资料</span>
+              </div>
+              <div class="document-toolbar">
+                <input id="document-search" type="search" placeholder="搜索文件名、标签或摘要…" aria-label="搜索资料">
+                <select id="document-status-filter" aria-label="按处理状态筛选">
+                  <option value="all">全部状态</option>
+                  <option value="ready">可检索</option>
+                  <option value="processing">处理中</option>
+                  <option value="failed">处理失败</option>
+                </select>
+              </div>
+              <div id="document-list" class="document-list"></div>
+            </section>
           </div>
-          <div class="section-heading">
-            <h2>知识资料</h2>
-            <span id="document-list-summary">还没有资料</span>
-          </div>
-          <div class="document-toolbar">
-            <input id="document-search" type="search" placeholder="搜索文件名、标签或摘要…" aria-label="搜索资料">
-            <select id="document-status-filter" aria-label="按处理状态筛选">
-              <option value="all">全部状态</option>
-              <option value="ready">可检索</option>
-              <option value="processing">处理中</option>
-              <option value="failed">处理失败</option>
-            </select>
-          </div>
-          <div id="document-list" class="document-list"></div>
         </div>
 
         <div id="ask-view" class="panel-view knowledge-qa">
@@ -337,7 +354,7 @@
             <aside class="context-card glass-panel recent-session-card">
               <p class="eyebrow">RECENT SESSIONS</p>
               <h3>最近会话</h3>
-              <p>从任意知识库快速回到之前的问答。</p>
+              <p>当前知识库的历史问答，切换知识库后会自动清空。</p>
               <div id="conversation-list" class="conversation-list"></div>
             </aside>
           </div>
