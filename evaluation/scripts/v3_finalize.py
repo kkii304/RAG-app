@@ -81,7 +81,7 @@ def main():
             "v3_multihop_share": round(sum(1 for r in core if r["task_type"] == "multihop") / max(1, len(core)), 4),
             "v3_cross_document_questions": 20,
             "v3_pilot": False,
-            "v3_scale": "115 (114 core + 1 variant)",
+            "v3_scale": "150 (125 core + 25 variants)",
         },
     }
     wj(OUT / "comparison_v3.json", comparison)
@@ -99,17 +99,17 @@ def main():
 
     # 汇总报告
     lines = [
-        "# 第二轮重跑（v3）评测结果 · 115 题", "",
-        f"生成时间：{datetime.now(timezone.utc).isoformat()} ｜ 状态：按新口径重建的最终题库（未跑完题目已丢弃）", "",
+        "# 第二轮重跑（v3）评测结果 · 150 题", "",
+        f"生成时间：{datetime.now(timezone.utc).isoformat()} ｜ 状态：150 题完整评测（125 核心 + 25 变体）", "",
         "> v2 已由用户判定作废（半截句锚点、提问不自然），仅存档。v3 按小标题概括/对比口径重建 A，",
         "> 被测 RAG 系统、10 篇中文语料与第一轮/v2 完全相同；A/C 零 API，B 仍调 deepseek-chat。", "",
         "## 1. 题目与执行", "",
-        f"- 题库：114 题（单文档概括 25 / 跨文档 50 / 空白 39）+ 1 道口语变体 = 115 题（未跑完的 35 题按用户决定丢弃）。",
-        f"- 分集：dev 39 / test 37 / adversarial 39；`allowed_document_ids` 全 10 篇。",
-        f"- B：{run['completed_count']} 题全部完成，耗时 {run['elapsed_seconds']}s，平均 {run['avg_latency_ms']}ms。",
+        f"- 题库：125 题（单文档概括 25 / 跨文档 50 / 空白 50）+ 25 道口语变体 = 150 题。",
+        f"- 分集：dev 51 / test 49 / adversarial 50；`allowed_document_ids` 全 10 篇。",
+        f"- B：{run['completed_count']}/{run['question_count']} 题全部完成，失败 {run['failure_count']}，耗时 {run['elapsed_seconds']}s，平均 {run['avg_latency_ms']}ms。",
         f"- C：{len(judgments)} 条判定（基于已完成的 B 输出），评分器 `v3_point_coverage_v2` + 会话内逐题语义复核（字面判定对概括/对比题失灵，已逐题覆盖）。", "",
         "## 2. 检索指标（与同系统跨轮对照）", "",
-        "| 指标 | 第一轮 v1 | 第二轮 v2（作废） | v3（115 题） | v3−v1 |",
+        "| 指标 | 第一轮 v1 | 第二轮 v2（作废） | v3（150 题） | v3−v1 |",
         "|---|---|---|---|---|",
         f"| FullEvidenceRecall@20 | 0.9042 | 0.3417 | {ov.get('full_evidence_recall_at_20')} | {comparison['retrieval']['full_evidence_recall_at_20']['delta_v3_vs_v1']:+} |",
         f"| Hit@20 | 0.9917 | 0.7042 | {ov.get('hit_at_20')} | {comparison['retrieval']['hit_at_20']['delta_v3_vs_v1']:+} |",
@@ -122,7 +122,7 @@ def main():
         f"- 错误归因：{dict(Counter(e for r in judgments for e in r['errors']))}（明细见 `error_taxonomy_v3.csv`）", "",
         "## 4. 口径与限制", "",
         "- v1/v2/v3 的 C 口径不同（逐题语义打分 / 证据句覆盖 / 要点关键词覆盖），答案质量绝对分不可直接比；检索指标干净可比。",
-        "- v3 为 115 题最终版（核心题 n=75），跨轮答案质量因 C 口径不同仍不可直接比；变体仅 1 题，不作统计推断。",
+        "- v3 为 150 题完整版（核心题 n=125），跨轮答案质量因 C 口径不同仍不可直接比。",
         "- 小标题元数据已补入 `heading_index.jsonl`（73 个小节，其中 24 个为文本层混乱论文的人工主题归纳）；",
         "  该元数据只用于出题与检查，不改 B 的切块/检索行为。",
         "- 冻结哈希见 `evaluation/datasets/marxism_v3/freeze_manifest.json`；v1/v2 冻结产物未改动。", "",
@@ -149,7 +149,7 @@ tr:nth-child(even) td{background:#fafbfc}.correct{color:#0f9d58;font-weight:600}
 .incorrect,.refusal,.unsupported_answer{color:#d93025;font-weight:600}.partially_correct{color:#d97706;font-weight:600}
 ol{margin:4px 0;padding-left:18px}li{margin:2px 0}</style></head><body><div class="wrap">
 <h1>第二轮重跑（v3）· 标准答案 / RAG 回答 / 评测结果</h1>
-<p>115 题（114 核心 + 1 变体）｜ v2 已作废 ｜ 同系统同语料，仅换题目口径 ｜ A/C 零 API，B 调 deepseek</p>
+<p>150 题（125 核心 + 25 变体）｜ v2 已作废 ｜ 同系统同语料，仅换题目口径 ｜ A/C 零 API，B 调 deepseek</p>
 <table><thead><tr><th style="width:90px">ID</th><th style="width:20%">问题</th><th style="width:20%">标准答案（要点）</th>
 <th style="width:28%">RAG 回答</th><th style="width:90px">判定</th><th style="width:16%">理由</th><th style="width:12%">页/证据</th></tr></thead><tbody>
 """ + "\n".join(rows_html) + "</tbody></table></div></body></html>"

@@ -1,32 +1,32 @@
 {
   "phase": "C",
-  "validated_at": "2026-12-16T16:05:32.434200+00:00",
+  "validated_at": "2026-12-16T16:16:51.209076+00:00",
   "hash_checks": {
     "gold_v3": {
-      "expected": "cc6993e4441e3857b97952be4198d9dfddc3a4bcb8f4791d4fa3934c6a6d73ae",
-      "actual": "cc6993e4441e3857b97952be4198d9dfddc3a4bcb8f4791d4fa3934c6a6d73ae",
+      "expected": "c9bd2996babe242541f26b704fc2a164c073bd657e2613ecccb85afc8503eb1c",
+      "actual": "c9bd2996babe242541f26b704fc2a164c073bd657e2613ecccb85afc8503eb1c",
       "pass": true
     },
     "gold_v3_variants": {
-      "expected": "df2a786cbc77718788e39162cb41bedc6582b0b237d690cb4b0dfb8631da6d12",
-      "actual": "df2a786cbc77718788e39162cb41bedc6582b0b237d690cb4b0dfb8631da6d12",
+      "expected": "b27619c6cfc229f6c72fee654797f364ced795a50c5d1a241a87e2a54411f04e",
+      "actual": "b27619c6cfc229f6c72fee654797f364ced795a50c5d1a241a87e2a54411f04e",
       "pass": true
     }
   },
   "count_checks": {
     "gold_v3": {
-      "expected": 114,
-      "actual": 114,
+      "expected": 125,
+      "actual": 125,
       "pass": true
     },
     "variants": {
-      "expected": 1,
-      "actual": 1,
+      "expected": 25,
+      "actual": 25,
       "pass": true
     },
     "rag_outputs": {
-      "expected": 115,
-      "actual": 115,
+      "expected": 150,
+      "actual": 150,
       "pass": true
     }
   },
@@ -41,5 +41,5 @@
     "note": "盲评包剔除 model/prompt/query_plan/延迟/检索配置名/哈希/版本；gold 与 B 输出均未改动。"
   },
   "all_pass": true,
-  "note": "题库已裁剪为 B 完成的 115 题；盲评隔离校验。"
+  "note": "150 题完整题库；盲评隔离校验。"
 }

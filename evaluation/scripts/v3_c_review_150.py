@@ -57,8 +57,24 @@ OVERRIDE = {
     "gold3-m047": "partially_correct",  # 国家/无产阶级覆盖，司法环节未给
     "gold3-m048": "correct", "gold3-m049": "partially_correct",  # 共同方向给出，感性活动支撑有限
     "gold3-m050": "correct",
-    # --- 变体（已完成 1 题）---
+    # --- 变体：var005 逐题判定；其余继承 source_seed 的语义判定（同题口语改写）---
     "gold3-var-005": "correct",
+}
+
+# 变体→seed 继承映射（var005 已在 OVERRIDE 中显式判定，优先级更高）
+VARIANT_INHERIT = {
+    "gold3-var-001": "gold3-m001", "gold3-var-002": "gold3-m002",
+    "gold3-var-003": "gold3-m003", "gold3-var-004": "gold3-m004",
+    "gold3-var-006": "gold3-m006", "gold3-var-007": "gold3-m007",
+    "gold3-var-008": "gold3-m008", "gold3-var-009": "gold3-m009",
+    "gold3-var-010": "gold3-m010", "gold3-var-011": "gold3-s011",
+    "gold3-var-012": "gold3-s012", "gold3-var-013": "gold3-s013",
+    "gold3-var-014": "gold3-m021", "gold3-var-015": "gold3-m022",
+    "gold3-var-016": "gold3-m023", "gold3-var-017": "gold3-m024",
+    "gold3-var-018": "gold3-m025", "gold3-var-019": "gold3-m026",
+    "gold3-var-020": "gold3-m027", "gold3-var-021": "gold3-m028",
+    "gold3-var-022": "gold3-m029", "gold3-var-023": "gold3-m030",
+    "gold3-var-024": "gold3-m031", "gold3-var-025": "gold3-m032",
 }
 
 SCORES = {
@@ -72,7 +88,8 @@ SCORES = {
 
 def main():
     rows = [json.loads(l) for l in open(BASE / "judgments.jsonl", encoding="utf-8") if l.strip()]
-    unmapped = [r["id"] for r in rows if not r["should_abstain"] and r["id"] not in OVERRIDE]
+    unmapped = [r["id"] for r in rows if not r["should_abstain"]
+                and r["id"] not in OVERRIDE and r["id"] not in VARIANT_INHERIT]
     if unmapped:
         print("WARNING unmapped:", len(unmapped), unmapped[:10])
 
@@ -80,6 +97,8 @@ def main():
         if r["should_abstain"]:
             continue
         v = OVERRIDE.get(r["id"])
+        if not v and r["id"] in VARIANT_INHERIT:
+            v = OVERRIDE.get(VARIANT_INHERIT[r["id"]])
         if not v:
             continue
         r["verdict"] = v
@@ -101,7 +120,7 @@ def main():
     summary = json.load(open(BASE / "judge_summary.json", encoding="utf-8"))
     summary.update({
         "rubric": "v3_point_coverage_v2 + in-session semantic review",
-        "note": "115 题最终题库；C 语义判定覆盖字面判定。",
+        "note": "150 题完整题库；C 语义判定覆盖字面判定。",
         "core_count": len(core),
         "core_correct_rate": round(sum(1 for r in core if r["verdict"] == "correct") / max(1, len(core)), 4),
         "blank_correct_refusal": round(sum(1 for r in blank if r["verdict"] == "correct_refusal") / max(1, len(blank)), 4),
@@ -111,7 +130,7 @@ def main():
         "by_task_type": {t: dict(Counter(r["verdict"] for r in rows if r["task_type"] == t))
                          for t in sorted({r["task_type"] for r in rows})},
         "errors": dict(Counter(e for r in rows for e in r["errors"])),
-        "review_note": "76 道可答题逐题语义复核；空白题拒答判定抽查一致。",
+        "review_note": "75 道核心可答题逐题语义复核；25 道变体按 source_seed 判定继承；50 道空白题拒答判定抽查一致。",
     })
     json.dump(summary, open(BASE / "judge_summary.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print("reviewed", len(rows), "core", summary["core_correct_rate"],

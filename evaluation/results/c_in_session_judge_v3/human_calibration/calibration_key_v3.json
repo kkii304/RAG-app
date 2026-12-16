@@ -5,54 +5,6 @@
   "rows": [
     {
       "code": "R01",
-      "id": "gold3-m016",
-      "group": "core",
-      "split": "test",
-      "is_blank": false,
-      "c_verdict": "partially_correct",
-      "c_scores": {
-        "faithfulness": 4,
-        "relevance": 4,
-        "completeness": 2,
-        "correctness": 3,
-        "citation_support": 4,
-        "concision": 4
-      }
-    },
-    {
-      "code": "R02",
-      "id": "gold3-m034",
-      "group": "core",
-      "split": "test",
-      "is_blank": false,
-      "c_verdict": "partially_correct",
-      "c_scores": {
-        "faithfulness": 4,
-        "relevance": 4,
-        "completeness": 2,
-        "correctness": 3,
-        "citation_support": 4,
-        "concision": 4
-      }
-    },
-    {
-      "code": "R03",
-      "id": "gold3-n035",
-      "group": "blank",
-      "split": "adversarial",
-      "is_blank": true,
-      "c_verdict": "correct_refusal",
-      "c_scores": {
-        "faithfulness": 5,
-        "relevance": 5,
-        "completeness": 5,
-        "correctness": 5,
-        "citation_support": 5,
-        "concision": 4
-      }
-    },
-    {
-      "code": "R04",
       "id": "gold3-s008",
       "group": "core",
       "split": "test",
@@ -68,8 +20,8 @@
       }
     },
     {
-      "code": "R05",
-      "id": "gold3-n036",
+      "code": "R02",
+      "id": "gold3-n016",
       "group": "blank",
       "split": "adversarial",
       "is_blank": true,
@@ -84,215 +36,7 @@
       }
     },
     {
-      "code": "R06",
-      "id": "gold3-s002",
-      "group": "core",
-      "split": "test",
-      "is_blank": false,
-      "c_verdict": "correct",
-      "c_scores": {
-        "faithfulness": 5,
-        "relevance": 5,
-        "completeness": 5,
-        "correctness": 5,
-        "citation_support": 5,
-        "concision": 4
-      }
-    },
-    {
-      "code": "R07",
-      "id": "gold3-n008",
-      "group": "blank",
-      "split": "adversarial",
-      "is_blank": true,
-      "c_verdict": "correct_refusal",
-      "c_scores": {
-        "faithfulness": 5,
-        "relevance": 5,
-        "completeness": 5,
-        "correctness": 5,
-        "citation_support": 5,
-        "concision": 4
-      }
-    },
-    {
-      "code": "R08",
-      "id": "gold3-s001",
-      "group": "core",
-      "split": "dev",
-      "is_blank": false,
-      "c_verdict": "correct",
-      "c_scores": {
-        "faithfulness": 5,
-        "relevance": 5,
-        "completeness": 5,
-        "correctness": 5,
-        "citation_support": 5,
-        "concision": 4
-      }
-    },
-    {
-      "code": "R09",
-      "id": "gold3-s017",
-      "group": "core",
-      "split": "dev",
-      "is_blank": false,
-      "c_verdict": "correct",
-      "c_scores": {
-        "faithfulness": 5,
-        "relevance": 5,
-        "completeness": 5,
-        "correctness": 5,
-        "citation_support": 5,
-        "concision": 4
-      }
-    },
-    {
-      "code": "R10",
-      "id": "gold3-s004",
-      "group": "core",
-      "split": "test",
-      "is_blank": false,
-      "c_verdict": "partially_correct",
-      "c_scores": {
-        "faithfulness": 4,
-        "relevance": 4,
-        "completeness": 2,
-        "correctness": 3,
-        "citation_support": 4,
-        "concision": 4
-      }
-    },
-    {
-      "code": "R11",
-      "id": "gold3-m048",
-      "group": "core",
-      "split": "test",
-      "is_blank": false,
-      "c_verdict": "correct",
-      "c_scores": {
-        "faithfulness": 5,
-        "relevance": 5,
-        "completeness": 5,
-        "correctness": 5,
-        "citation_support": 5,
-        "concision": 4
-      }
-    },
-    {
-      "code": "R12",
-      "id": "gold3-m036",
-      "group": "core",
-      "split": "test",
-      "is_blank": false,
-      "c_verdict": "partially_correct",
-      "c_scores": {
-        "faithfulness": 4,
-        "relevance": 4,
-        "completeness": 2,
-        "correctness": 3,
-        "citation_support": 4,
-        "concision": 4
-      }
-    },
-    {
-      "code": "R13",
-      "id": "gold3-s003",
-      "group": "core",
-      "split": "dev",
-      "is_blank": false,
-      "c_verdict": "correct",
-      "c_scores": {
-        "faithfulness": 5,
-        "relevance": 5,
-        "completeness": 5,
-        "correctness": 5,
-        "citation_support": 5,
-        "concision": 4
-      }
-    },
-    {
-      "code": "R14",
-      "id": "gold3-n028",
-      "group": "blank",
-      "split": "adversarial",
-      "is_blank": true,
-      "c_verdict": "correct_refusal",
-      "c_scores": {
-        "faithfulness": 5,
-        "relevance": 5,
-        "completeness": 5,
-        "correctness": 5,
-        "citation_support": 5,
-        "concision": 4
-      }
-    },
-    {
-      "code": "R15",
-      "id": "gold3-var-005",
-      "group": "variant",
-      "split": "dev",
-      "is_blank": false,
-      "c_verdict": "correct",
-      "c_scores": {
-        "faithfulness": 5,
-        "relevance": 5,
-        "completeness": 5,
-        "correctness": 5,
-        "citation_support": 5,
-        "concision": 4
-      }
-    },
-    {
-      "code": "R16",
-      "id": "gold3-m013",
-      "group": "core",
-      "split": "dev",
-      "is_blank": false,
-      "c_verdict": "correct",
-      "c_scores": {
-        "faithfulness": 5,
-        "relevance": 5,
-        "completeness": 5,
-        "correctness": 5,
-        "citation_support": 5,
-        "concision": 4
-      }
-    },
-    {
-      "code": "R17",
-      "id": "gold3-n029",
-      "group": "blank",
-      "split": "adversarial",
-      "is_blank": true,
-      "c_verdict": "correct_refusal",
-      "c_scores": {
-        "faithfulness": 5,
-        "relevance": 5,
-        "completeness": 5,
-        "correctness": 5,
-        "citation_support": 5,
-        "concision": 4
-      }
-    },
-    {
-      "code": "R18",
-      "id": "gold3-m043",
-      "group": "core",
-      "split": "dev",
-      "is_blank": false,
-      "c_verdict": "partially_correct",
-      "c_scores": {
-        "faithfulness": 4,
-        "relevance": 4,
-        "completeness": 2,
-        "correctness": 3,
-        "citation_support": 4,
-        "concision": 4
-      }
-    },
-    {
-      "code": "R19",
+      "code": "R03",
       "id": "gold3-m019",
       "group": "core",
       "split": "dev",
@@ -308,7 +52,23 @@
       }
     },
     {
-      "code": "R20",
+      "code": "R04",
+      "id": "gold3-var-018",
+      "group": "variant",
+      "split": "dev",
+      "is_blank": false,
+      "c_verdict": "partially_correct",
+      "c_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      }
+    },
+    {
+      "code": "R05",
       "id": "gold3-s013",
       "group": "core",
       "split": "dev",
@@ -320,6 +80,246 @@
         "completeness": 5,
         "correctness": 5,
         "citation_support": 5,
+        "concision": 4
+      }
+    },
+    {
+      "code": "R06",
+      "id": "gold3-m036",
+      "group": "core",
+      "split": "test",
+      "is_blank": false,
+      "c_verdict": "partially_correct",
+      "c_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      }
+    },
+    {
+      "code": "R07",
+      "id": "gold3-s017",
+      "group": "core",
+      "split": "dev",
+      "is_blank": false,
+      "c_verdict": "correct",
+      "c_scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5,
+        "correctness": 5,
+        "citation_support": 5,
+        "concision": 4
+      }
+    },
+    {
+      "code": "R08",
+      "id": "gold3-m016",
+      "group": "core",
+      "split": "test",
+      "is_blank": false,
+      "c_verdict": "partially_correct",
+      "c_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      }
+    },
+    {
+      "code": "R09",
+      "id": "gold3-s002",
+      "group": "core",
+      "split": "test",
+      "is_blank": false,
+      "c_verdict": "correct",
+      "c_scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5,
+        "correctness": 5,
+        "citation_support": 5,
+        "concision": 4
+      }
+    },
+    {
+      "code": "R10",
+      "id": "gold3-m048",
+      "group": "core",
+      "split": "test",
+      "is_blank": false,
+      "c_verdict": "correct",
+      "c_scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5,
+        "correctness": 5,
+        "citation_support": 5,
+        "concision": 4
+      }
+    },
+    {
+      "code": "R11",
+      "id": "gold3-m013",
+      "group": "core",
+      "split": "dev",
+      "is_blank": false,
+      "c_verdict": "correct",
+      "c_scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5,
+        "correctness": 5,
+        "citation_support": 5,
+        "concision": 4
+      }
+    },
+    {
+      "code": "R12",
+      "id": "gold3-n013",
+      "group": "blank",
+      "split": "adversarial",
+      "is_blank": true,
+      "c_verdict": "correct_refusal",
+      "c_scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5,
+        "correctness": 5,
+        "citation_support": 5,
+        "concision": 4
+      }
+    },
+    {
+      "code": "R13",
+      "id": "gold3-var-001",
+      "group": "variant",
+      "split": "dev",
+      "is_blank": false,
+      "c_verdict": "correct",
+      "c_scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5,
+        "correctness": 5,
+        "citation_support": 5,
+        "concision": 4
+      }
+    },
+    {
+      "code": "R14",
+      "id": "gold3-var-020",
+      "group": "variant",
+      "split": "dev",
+      "is_blank": false,
+      "c_verdict": "correct",
+      "c_scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5,
+        "correctness": 5,
+        "citation_support": 5,
+        "concision": 4
+      }
+    },
+    {
+      "code": "R15",
+      "id": "gold3-n032",
+      "group": "blank",
+      "split": "adversarial",
+      "is_blank": true,
+      "c_verdict": "correct_refusal",
+      "c_scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5,
+        "correctness": 5,
+        "citation_support": 5,
+        "concision": 4
+      }
+    },
+    {
+      "code": "R16",
+      "id": "gold3-s003",
+      "group": "core",
+      "split": "dev",
+      "is_blank": false,
+      "c_verdict": "correct",
+      "c_scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5,
+        "correctness": 5,
+        "citation_support": 5,
+        "concision": 4
+      }
+    },
+    {
+      "code": "R17",
+      "id": "gold3-n045",
+      "group": "blank",
+      "split": "adversarial",
+      "is_blank": true,
+      "c_verdict": "correct_refusal",
+      "c_scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5,
+        "correctness": 5,
+        "citation_support": 5,
+        "concision": 4
+      }
+    },
+    {
+      "code": "R18",
+      "id": "gold3-n036",
+      "group": "blank",
+      "split": "adversarial",
+      "is_blank": true,
+      "c_verdict": "correct_refusal",
+      "c_scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5,
+        "correctness": 5,
+        "citation_support": 5,
+        "concision": 4
+      }
+    },
+    {
+      "code": "R19",
+      "id": "gold3-m034",
+      "group": "core",
+      "split": "test",
+      "is_blank": false,
+      "c_verdict": "partially_correct",
+      "c_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      }
+    },
+    {
+      "code": "R20",
+      "id": "gold3-m043",
+      "group": "core",
+      "split": "dev",
+      "is_blank": false,
+      "c_verdict": "partially_correct",
+      "c_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
         "concision": 4
       }
     }

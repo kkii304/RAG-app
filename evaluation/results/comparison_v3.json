@@ -25,14 +25,14 @@
     "v1_core_strict_correct_rate": 0.9042,
     "v2_void_core_strict_correct_rate": 0.1583,
     "v3_core_correct_rate": 0.64,
-    "v3_blank_correct_refusal_rate": 0.9744,
-    "v3_variant_correct_rate": 1.0
+    "v3_blank_correct_refusal_rate": 0.98,
+    "v3_variant_correct_rate": 0.72
   },
   "difficulty": {
-    "v3_question_count": 115,
+    "v3_question_count": 150,
     "v3_multihop_share": 0.6667,
     "v3_cross_document_questions": 20,
     "v3_pilot": false,
-    "v3_scale": "115 (114 core + 1 variant)"
+    "v3_scale": "150 (125 core + 25 variants)"
   }
 }

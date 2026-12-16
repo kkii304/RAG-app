@@ -27,3 +27,10 @@ gold3-m046,core,test,multihop,refusal,可回答题误拒答,人格脱离人只�
 gold3-m047,core,dev,multihop,partially_correct,要点覆盖不完整,黑格尔诉诸国家与伦理整合 | 马克思指向无产阶级的现实解放
 gold3-m049,core,dev,multihop,partially_correct,要点覆盖不完整,感性活动强调主体的实践活动 | 物质生活关系强调社会的客观基础
 gold3-n015,blank,adversarial,no_answer,unsupported_answer,空白题被无据作答。,
+gold3-var-002,variant,test,multihop,partially_correct,要点覆盖不完整,政治社会谱系以自然法思想与政治属性为基础 | 经济社会谱系以近代欧洲经济现实和国民经济学为基础 | 黑格尔的市民社会概念属于经济社会谱系
+gold3-var-003,variant,dev,multihop,partially_correct,要点覆盖不完整,批判：揭示黑格尔辩证法的唯心性质与劳动概念的消极方面 | 超越：以现实的人及其物质生活关系为出发点，指向无产阶级的现实解放
+gold3-var-004,variant,test,multihop,partially_correct,要点覆盖不完整,《德意志意识形态》确立市民社会历史观
+gold3-var-006,variant,test,multihop,partially_correct,要点覆盖不完整,《德意志意识形态》把交往异化与物象化联系起来 | 马克思在辩证法批判中指认劳动的消极方面 | 出路被指向现实的人的解放与无产阶级
+gold3-var-008,variant,test,multihop,partially_correct,要点覆盖不完整,《德意志意识形态》提出市民社会概念的三重规定 | 《演变逻辑》区分狭义与广义的市民社会内涵
+gold3-var-018,variant,dev,multihop,partially_correct,要点覆盖不完整,以前的理解多停留在黑格尔国家观的框架内 | 市民社会被看作特殊利益的领域
+gold3-var-023,variant,test,multihop,partially_correct,要点覆盖不完整,占有需经承认才成为所有物 | 所有权与私有财产构成市民社会的基础 | 物质生活关系决定法的规定

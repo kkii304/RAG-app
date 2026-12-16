@@ -55,9 +55,9 @@ def main():
         "hash_checks": {k: {"expected": v, "actual": actual_hashes[k], "pass": v == actual_hashes[k]}
                         for k, v in expected_hashes.items()},
         "count_checks": {
-            "gold_v3": {"expected": 114, "actual": len(gold), "pass": len(gold) == 114},
-            "variants": {"expected": 1, "actual": len(variants), "pass": len(variants) == 1},
-            "rag_outputs": {"expected": 115, "actual": len(rag), "pass": len(rag) == 115},
+            "gold_v3": {"expected": 125, "actual": len(gold), "pass": len(gold) == 125},
+            "variants": {"expected": 25, "actual": len(variants), "pass": len(variants) == 25},
+            "rag_outputs": {"expected": 150, "actual": len(rag), "pass": len(rag) == 150},
         },
         "id_checks": {
             "all_ids_have_output": all_ids <= set(rag_by_id), "missing_count": len(all_ids - set(rag_by_id)),
@@ -74,7 +74,7 @@ def main():
         and all(v["pass"] for v in validation["count_checks"].values())
         and not validation["id_checks"]["extra"]
     )
-    validation["note"] = "题库已裁剪为 B 完成的 115 题；盲评隔离校验。"
+    validation["note"] = "150 题完整题库；盲评隔离校验。"
     json.dump(validation, open(C_DIR / "handoff_validation.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
     def packet(g, group):
