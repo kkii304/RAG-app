@@ -455,7 +455,15 @@ function renderWorkspaceSwitcher() {
     $("#workspace-role").textContent = state.selectedWorkspace.is_personal
       ? "个人空间"
       : roleText || "团队成员";
-    $("#members-button").hidden = Boolean(state.selectedWorkspace.is_personal);
+    const isPersonal = Boolean(state.selectedWorkspace.is_personal);
+    $("#members-button").hidden = isPersonal;
+    // 协作（知识卡）仅团队工作区可用：个人工作区隐藏协作 tab。
+    $$(".workspace-tab").forEach((tab) => {
+      if (tab.dataset.view === "collab") tab.hidden = isPersonal;
+    });
+    if (isPersonal && state.activeView === "collab") {
+      state.activeView = "knowledge";
+    }
     const canEdit = ["owner", "admin", "editor"].includes(state.selectedWorkspace.role);
     $("#new-kb-button").disabled = !canEdit;
     $("#upload-trigger").disabled = !canEdit;
