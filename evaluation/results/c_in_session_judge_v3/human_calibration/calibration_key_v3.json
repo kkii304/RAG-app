@@ -1,7 +1,7 @@
 {
   "seed": 2026121623,
   "size": 20,
-  "note": "评审员不可见本文件；v3 20 题精简版评分键。",
+  "note": "v3 20题评分键；C 按 rubric v3 重评（要点覆盖判定 + 六维独立打分），旧版备份 pre_rubric3。",
   "rows": [
     {
       "code": "R01",
@@ -9,15 +9,16 @@
       "group": "core",
       "split": "test",
       "is_blank": false,
-      "c_verdict": "partially_correct",
+      "c_verdict": "correct",
       "c_scores": {
         "faithfulness": 4,
         "relevance": 4,
-        "completeness": 2,
-        "correctness": 3,
+        "completeness": 3,
+        "correctness": 4,
         "citation_support": 4,
-        "concision": 4
-      }
+        "concision": 3
+      },
+      "rubric3_rationale": "覆盖：主断言'概念出现分化'命中；'结合物质经济基础'为次要子项，RAG 亦声明该细节无法回答｜打分：分化表现有据但夹带蒲鲁东论战等题外展开，物质基础未覆盖故完整性扣"
     },
     {
       "code": "R02",
@@ -26,14 +27,8 @@
       "split": "adversarial",
       "is_blank": true,
       "c_verdict": "correct_refusal",
-      "c_scores": {
-        "faithfulness": 5,
-        "relevance": 5,
-        "completeness": 5,
-        "correctness": 5,
-        "citation_support": 5,
-        "concision": 4
-      }
+      "c_scores": {},
+      "rubric3_rationale": "空白题：明确说明知识源无法回答且未编造事实"
     },
     {
       "code": "R03",
@@ -45,11 +40,12 @@
       "c_scores": {
         "faithfulness": 5,
         "relevance": 5,
-        "completeness": 5,
+        "completeness": 4,
         "correctness": 5,
         "citation_support": 5,
         "concision": 4
-      }
+      },
+      "rubric3_rationale": "覆盖：3要点：国家(含伦理整合)hit、人的解放hit、无产阶级hit；司法为题干附带项非要点｜打分：要点全覆盖且引用到位；司法环节缺证记完整性小扣，篇幅偏长"
     },
     {
       "code": "R04",
@@ -57,15 +53,16 @@
       "group": "variant",
       "split": "dev",
       "is_blank": false,
-      "c_verdict": "partially_correct",
+      "c_verdict": "correct",
       "c_scores": {
         "faithfulness": 4,
         "relevance": 4,
-        "completeness": 2,
-        "correctness": 3,
+        "completeness": 4,
+        "correctness": 4,
         "citation_support": 4,
-        "concision": 4
-      }
+        "concision": 2
+      },
+      "rubric3_rationale": "覆盖：2要点：停留黑格尔框架hit、特殊利益领域hit(以物质/私人利益表述)｜打分：要点覆盖但枚举七个时期、严重堆砌，简洁性降至2"
     },
     {
       "code": "R05",
@@ -80,8 +77,9 @@
         "completeness": 5,
         "correctness": 5,
         "citation_support": 5,
-        "concision": 4
-      }
+        "concision": 3
+      },
+      "rubric3_rationale": "覆盖：2要点：黑格尔特殊/普遍hit、马克思现实出发hit｜打分：要点全覆盖引用充分；展开较多故简洁性3"
     },
     {
       "code": "R06",
@@ -93,11 +91,12 @@
       "c_scores": {
         "faithfulness": 4,
         "relevance": 4,
-        "completeness": 2,
-        "correctness": 3,
+        "completeness": 3,
+        "correctness": 4,
         "citation_support": 4,
-        "concision": 4
-      }
+        "concision": 3
+      },
+      "rubric3_rationale": "覆盖：2要点：政治解放保留利己主义hit，'形式普遍性'RAG自述无正面定义=partial；人的解放hit →(1+0.5)/2=0.75｜打分：覆盖面2/3，形式普遍性缺证记完整性扣；引用整体可靠"
     },
     {
       "code": "R07",
@@ -107,13 +106,14 @@
       "is_blank": false,
       "c_verdict": "correct",
       "c_scores": {
-        "faithfulness": 5,
-        "relevance": 5,
-        "completeness": 5,
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 4,
         "correctness": 5,
-        "citation_support": 5,
-        "concision": 4
-      }
+        "citation_support": 4,
+        "concision": 2
+      },
+      "rubric3_rationale": "覆盖：2要点：思辨唯心论hit、转向经济关系hit｜打分：要点覆盖但列五条原因、冗长，简洁性2"
     },
     {
       "code": "R08",
@@ -125,11 +125,12 @@
       "c_scores": {
         "faithfulness": 4,
         "relevance": 4,
-        "completeness": 2,
-        "correctness": 3,
+        "completeness": 3,
+        "correctness": 4,
         "citation_support": 4,
-        "concision": 4
-      }
+        "concision": 3
+      },
+      "rubric3_rationale": "覆盖：2要点：需要体系hit；'物质生活关系总和'RAG明确称无法依证据说明=miss →0.5｜打分：仅覆盖一半要点，完整性3；已诚实声明故忠实度不重罚"
     },
     {
       "code": "R09",
@@ -137,15 +138,16 @@
       "group": "core",
       "split": "test",
       "is_blank": false,
-      "c_verdict": "correct",
+      "c_verdict": "partially_correct",
       "c_scores": {
-        "faithfulness": 5,
-        "relevance": 5,
-        "completeness": 5,
-        "correctness": 5,
-        "citation_support": 5,
-        "concision": 4
-      }
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 3,
+        "correctness": 4,
+        "citation_support": 4,
+        "concision": 3
+      },
+      "rubric3_rationale": "覆盖：3要点：需要体系hit、司法保护所有权miss、警察同业公会hit →2/3=0.667｜打分：司法功能缺失，完整性3；三环节定位本身有据"
     },
     {
       "code": "R10",
@@ -155,13 +157,14 @@
       "is_blank": false,
       "c_verdict": "correct",
       "c_scores": {
-        "faithfulness": 5,
-        "relevance": 5,
+        "faithfulness": 4,
+        "relevance": 4,
         "completeness": 5,
-        "correctness": 5,
-        "citation_support": 5,
-        "concision": 4
-      }
+        "correctness": 4,
+        "citation_support": 4,
+        "concision": 2
+      },
+      "rubric3_rationale": "覆盖：2要点：青年马克思前理解hit、概念史演变hit｜打分：两篇互补关系覆盖充分；三段式长篇展开，简洁性2"
     },
     {
       "code": "R11",
@@ -172,12 +175,13 @@
       "c_verdict": "correct",
       "c_scores": {
         "faithfulness": 5,
-        "relevance": 5,
-        "completeness": 5,
-        "correctness": 5,
+        "relevance": 4,
+        "completeness": 4,
+        "correctness": 4,
         "citation_support": 5,
-        "concision": 4
-      }
+        "concision": 3
+      },
+      "rubric3_rationale": "覆盖：3要点：现实关系hit、上升到政治存在hit、出自法哲学批判文献hit｜打分：核心引文精确、引用强；其余文献未论及如实说明"
     },
     {
       "code": "R12",
@@ -186,14 +190,8 @@
       "split": "adversarial",
       "is_blank": true,
       "c_verdict": "correct_refusal",
-      "c_scores": {
-        "faithfulness": 5,
-        "relevance": 5,
-        "completeness": 5,
-        "correctness": 5,
-        "citation_support": 5,
-        "concision": 4
-      }
+      "c_scores": {},
+      "rubric3_rationale": "空白题：明确说明知识源无法回答且未编造事实"
     },
     {
       "code": "R13",
@@ -207,9 +205,10 @@
         "relevance": 5,
         "completeness": 5,
         "correctness": 5,
-        "citation_support": 5,
+        "citation_support": 4,
         "concision": 4
-      }
+      },
+      "rubric3_rationale": "覆盖：2要点：国家决定市民社会hit、市民社会决定国家hit｜打分：对比清晰无事实错误；引用稍弱于最优"
     },
     {
       "code": "R14",
@@ -222,10 +221,11 @@
         "faithfulness": 5,
         "relevance": 5,
         "completeness": 5,
-        "correctness": 5,
-        "citation_support": 5,
+        "correctness": 4,
+        "citation_support": 4,
         "concision": 4
-      }
+      },
+      "rubric3_rationale": "覆盖：2要点：等级要素立法中介hit、同业公会伦理整合hit｜打分：两环节区分明确，无关键错误"
     },
     {
       "code": "R15",
@@ -234,14 +234,8 @@
       "split": "adversarial",
       "is_blank": true,
       "c_verdict": "correct_refusal",
-      "c_scores": {
-        "faithfulness": 5,
-        "relevance": 5,
-        "completeness": 5,
-        "correctness": 5,
-        "citation_support": 5,
-        "concision": 4
-      }
+      "c_scores": {},
+      "rubric3_rationale": "空白题：明确说明知识源无法回答且未编造事实"
     },
     {
       "code": "R16",
@@ -251,13 +245,14 @@
       "is_blank": false,
       "c_verdict": "correct",
       "c_scores": {
-        "faithfulness": 5,
-        "relevance": 5,
-        "completeness": 5,
-        "correctness": 5,
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 3,
+        "correctness": 4,
         "citation_support": 5,
-        "concision": 4
-      }
+        "concision": 3
+      },
+      "rubric3_rationale": "覆盖：2要点：所有制与分工(私有+分工)hit、交往异化物象化hit；但RAG的二重性框架与要点措辞不同｜打分：要点实质覆盖但表述错位，完整性3；引用充分"
     },
     {
       "code": "R17",
@@ -266,14 +261,8 @@
       "split": "adversarial",
       "is_blank": true,
       "c_verdict": "correct_refusal",
-      "c_scores": {
-        "faithfulness": 5,
-        "relevance": 5,
-        "completeness": 5,
-        "correctness": 5,
-        "citation_support": 5,
-        "concision": 4
-      }
+      "c_scores": {},
+      "rubric3_rationale": "空白题：明确说明知识源无法回答且未编造事实"
     },
     {
       "code": "R18",
@@ -282,14 +271,8 @@
       "split": "adversarial",
       "is_blank": true,
       "c_verdict": "correct_refusal",
-      "c_scores": {
-        "faithfulness": 5,
-        "relevance": 5,
-        "completeness": 5,
-        "correctness": 5,
-        "citation_support": 5,
-        "concision": 4
-      }
+      "c_scores": {},
+      "rubric3_rationale": "空白题：明确说明知识源无法回答且未编造事实"
     },
     {
       "code": "R19",
@@ -299,13 +282,14 @@
       "is_blank": false,
       "c_verdict": "partially_correct",
       "c_scores": {
-        "faithfulness": 4,
+        "faithfulness": 3,
         "relevance": 4,
-        "completeness": 2,
-        "correctness": 3,
+        "completeness": 3,
+        "correctness": 4,
         "citation_support": 4,
-        "concision": 4
-      }
+        "concision": 2
+      },
+      "rubric3_rationale": "覆盖：2要点：宗教批判起点partial(仅提及青年黑格尔派未落实宗教批判)、共产主义思想资源partial(仅为'并非没有可能'推断) →0.5｜打分：两要点均为推断/缺证，忠实度与完整性偏低；篇幅长且自述证据不足"
     },
     {
       "code": "R20",
@@ -315,13 +299,15 @@
       "is_blank": false,
       "c_verdict": "partially_correct",
       "c_scores": {
-        "faithfulness": 4,
+        "faithfulness": 5,
         "relevance": 4,
         "completeness": 2,
-        "correctness": 3,
+        "correctness": 4,
         "citation_support": 4,
         "concision": 4
-      }
+      },
+      "rubric3_rationale": "覆盖：2要点：三论稿篇目hit；'文本节点含德意志意识形态'RAG明确称无此说法=miss →0.5｜打分：诚实拒答该子项，忠实度高；但一半问题未覆盖，完整性仅2"
     }
-  ]
+  ],
+  "rubric": "scoring_rubric_v3.md"
 }

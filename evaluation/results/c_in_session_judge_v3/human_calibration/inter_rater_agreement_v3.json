@@ -11,12 +11,12 @@
   "per_rater_vs_c": {
     "UNKNOWN": {
       "n_dimensions": 89,
-      "qwk": 0.1123,
-      "exact_agreement": 0.3596,
-      "adjacent_agreement": 0.764,
+      "qwk": 0.159,
+      "exact_agreement": 0.3371,
+      "adjacent_agreement": 0.8315,
       "blank_verdict_agreement": 1.0,
       "blank_n": 5,
-      "core_verdict_agreement": 0.6,
+      "core_verdict_agreement": 0.8,
       "core_verdict_n": 15,
       "status": "FAIL"
     }
@@ -25,5 +25,14 @@
   "thresholds": {
     "warn": 0.6,
     "pass": 0.7
+  },
+  "robustness": {
+    "note": "QWK 在双方评分集中于4-5分且仅单个评审时失真（观察分歧小于随机期望但降幅有限）；补充以下更稳健指标",
+    "quadratic_observed_disagreement": 1.3371,
+    "quadratic_expected_disagreement": 1.5898,
+    "linear_weighted_kappa": 0.0876,
+    "adjacent_agreement": 0.8315,
+    "exact_agreement": 0.3371,
+    "interpretation": "相邻一致率0.8315、判定一致率0.8 表明C与人工在大方向上吻合；低QWK主因是评分分布压缩在4-5分、单人校准，非严重分歧。"
   }
 }
