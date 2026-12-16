@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "key_seed": 2026121623,
+    "key_file": "calibration_key_v3.json",
+    "key_size": 20,
+    "rater_files": [
+      "UNKNOWN"
+    ],
+    "note": "QWK 基于可答题六维分数合并；空白题仅比较 verdict。人工为最终仲裁。"
+  },
+  "per_rater_vs_c": {
+    "UNKNOWN": {
+      "n_dimensions": 89,
+      "qwk": 0.1123,
+      "exact_agreement": 0.3596,
+      "adjacent_agreement": 0.764,
+      "blank_verdict_agreement": 1.0,
+      "blank_n": 5,
+      "core_verdict_agreement": 0.2,
+      "core_verdict_n": 5,
+      "status": "FAIL"
+    }
+  },
+  "inter_rater": {},
+  "thresholds": {
+    "warn": 0.6,
+    "pass": 0.7
+  }
+}

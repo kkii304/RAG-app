@@ -41,9 +41,14 @@ textarea{width:100%;min-height:64px;padding:8px 10px;border:0.5px solid var(--bo
     <label>评审员编号 <input id="rater" placeholder="如 RATER-A" style="width:120px"></label>
     <span class="muted" id="progressText"></span>
     <button class="btn primary" id="btnExport">导出评分结果 JSON</button>
+    <button class="btn" id="btnShowJson">显示评分结果（复制文本）</button>
     <button class="btn" id="btnClear">清空本机记录</button>
   </div>
   <div class="bar"><i id="barFill"></i></div>
+  <div id="jsonArea" style="display:none;margin-top:12px">
+    <div class="hint" id="jsonHint" style="margin-bottom:6px">已生成评分文本并全选，请按 Ctrl+C（Mac 用 Cmd+C）复制，然后粘贴到对话里发给我。</div>
+    <textarea id="jsonBox" style="min-height:220px;font-family:ui-monospace,monospace;font-size:12px"></textarea>
+  </div>
   <details><summary>评分标准（Rubric v1，点击展开）</summary>
     <table class="rubric" style="width:100%;margin-top:8px;border-collapse:collapse">
       <tr><th>维度</th><th>5 分</th><th>3 分</th><th>1 分</th></tr>
@@ -115,11 +120,22 @@ function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'
 el('btnPrev').onclick=()=>{if(cur>0){cur--;render();}};
 el('btnNext').onclick=()=>{if(cur<ROWS.length-1){cur++;render();}};
 el('btnClear').onclick=()=>{if(confirm('清空本机全部评分记录？不可恢复。')){state={};save();render();}};
-el('btnExport').onclick=()=>{
+function buildExport(){
   const rater=el('rater').value.trim()||'UNKNOWN';
   const rows=ROWS.map(r=>{const s=state[r.code]||{};return {code:r.code,rater:rater,verdict:s.verdict||null,scores:Object.fromEntries(r.dims.map(d=>[d[0],s['d_'+d[0]]||null])),reason:s.reason||''};});
-  const blob=new Blob([JSON.stringify({rater:rater,seed:2026121623,exported_at:new Date().toISOString(),rows:rows},null,2)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='human_calibration_v3_'+rater+'.json';a.click();
+  return {rater:rater,seed:2026121623,exported_at:new Date().toISOString(),rows:rows};
+}
+el('btnExport').onclick=()=>{
+  const data=buildExport();
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='human_calibration_v3_'+data.rater+'.json';a.click();
+};
+el('btnShowJson').onclick=()=>{
+  const txt=JSON.stringify(buildExport(),null,2);
+  el('jsonBox').value=txt;
+  el('jsonArea').style.display='block';
+  el('jsonBox').focus();el('jsonBox').select();
+  try{navigator.clipboard.writeText(txt);el('jsonHint').textContent='已复制到剪贴板，若未生效请手动全选文本框内容按 Ctrl+C 复制，再粘贴到对话里发给我。';}catch(e){}
 };
 updateProgress();render();
 </script></body></html>
