@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "marxism_v3",
+  "description": "第二轮重跑：按新口径重建的概括性/对比性、依据小标题、跨文档问答集",
+  "language": "zh-CN",
+  "corpus_manifest": "corpus_manifest.jsonl",
+  "queries": "gold_v3.jsonl",
+  "corpus_root": "../../../../评测文档",
+  "splits": [
+    "dev",
+    "test",
+    "adversarial"
+  ],
+  "confidentiality": "restricted"
+}

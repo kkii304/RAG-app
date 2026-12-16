@@ -10,15 +10,31 @@
 - 空白题：verdict 一致率
 - 阈值：QWK<0.6 告警，>=0.7 通过
 """
+import argparse
 import glob
 import itertools
 import json
-import statistics
 from pathlib import Path
 
-BASE = Path("evaluation/results/c_in_session_judge_v2/human_calibration")
-KEY = json.load(open(BASE / "calibration_key.json", encoding="utf-8"))
+BASE = Path(__file__).resolve().parents[2] / "evaluation/results/c_in_session_judge_v2/human_calibration"
+
+
+def load_key(calib_set):
+    """calib_set=20 使用精简版 20 题评分键；默认使用完整 116 题评分键。"""
+    key_file = BASE / ("calibration_key_20.json" if calib_set == 20 else "calibration_key.json")
+    key = json.load(open(key_file, encoding="utf-8"))
+    return key, key_file
+
+
+def rater_pattern(calib_set):
+    return "human_calibration_20_*.json" if calib_set == 20 else "human_calibration_*.json"
+
+
+# 默认值（完整 116 题）；main() 会依据 --set 覆盖
+KEY, KEY_FILE = load_key(116)
 KEYMAP = {r["code"]: r for r in KEY["rows"]}
+RATER_PATTERN = rater_pattern(116)
+OUT_NAME = "inter_rater_agreement.json"
 
 DIMS = ["faithfulness", "relevance", "completeness", "correctness", "citation_support", "concision"]
 
@@ -69,23 +85,39 @@ def paired_values(map_a, map_b):
 
 def load_raters():
     raters = {}
-    for fp in sorted(glob.glob(str(BASE / "human_calibration_*.json"))):
+    for fp in sorted(glob.glob(str(BASE / RATER_PATTERN))):
+        # 完整版模式不要把 20 题导出混进来（code 集合不同，会污染 QWK）
+        if OUT_NAME == "inter_rater_agreement.json" and "_20_" in Path(fp).name:
+            continue
         d = json.load(open(fp, encoding="utf-8"))
-        name = d.get("rater") or Path(fp).stem.replace("human_calibration_", "")
+        name = d.get("rater") or Path(fp).stem.replace("human_calibration_20_", "").replace("human_calibration_", "")
         rows = {r["code"]: r for r in d.get("rows", [])}
         raters[name] = rows
     return raters
 
 
 def main():
+    global KEY, KEY_FILE, KEYMAP, RATER_PATTERN, OUT_NAME
+    ap = argparse.ArgumentParser(description="阶段 12 人工校准一致性计算")
+    ap.add_argument("--set", dest="calib_set", type=int, choices=[20, 116], default=116,
+                    help="20=精简版 20 题评分键；116=完整版（默认）")
+    args = ap.parse_args()
+    KEY, KEY_FILE = load_key(args.calib_set)
+    KEYMAP = {r["code"]: r for r in KEY["rows"]}
+    RATER_PATTERN = rater_pattern(args.calib_set)
+    OUT_NAME = "inter_rater_agreement_20.json" if args.calib_set == 20 else "inter_rater_agreement.json"
+
     raters = load_raters()
     if not raters:
-        print("NO_RATER_FILES: 请把评审导出的 human_calibration_<rater>.json 放入该目录")
+        tip = "human_calibration_20_<rater>.json" if OUT_NAME.endswith("_20.json") else "human_calibration_<rater>.json"
+        print(f"NO_RATER_FILES: 请把评审导出的 {tip} 放入 {BASE}")
         return 1
 
     result = {
         "meta": {
             "key_seed": KEY["seed"],
+            "key_file": KEY_FILE.name,
+            "key_size": KEY.get("size"),
             "rater_files": sorted(raters),
             "note": "QWK 基于可答题六维分数合并；空白题仅比较 verdict。人工为最终仲裁。",
         },
@@ -143,7 +175,7 @@ def main():
                 "qwk": qwk(va_all, vb_all),
             }
 
-    out = BASE / "inter_rater_agreement.json"
+    out = BASE / OUT_NAME
     json.dump(result, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print("wrote", out)
     for name, v in result["per_rater_vs_c"].items():

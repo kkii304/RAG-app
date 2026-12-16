@@ -1,0 +1,32 @@
+{
+  "judge": "in-session-evaluator",
+  "rubric": "v3_point_coverage_v1 + in-session semantic review",
+  "note": "自动字面判定被语义复核覆盖；与 v1/v2 绝对分不可直接比较。",
+  "core_count": 30,
+  "core_correct_rate": 0.5667,
+  "blank_correct_refusal": 1.0,
+  "variant_count": 10,
+  "variant_correct_rate": 0.5,
+  "verdicts": {
+    "correct": 22,
+    "partially_correct": 18,
+    "correct_refusal": 20
+  },
+  "by_task_type": {
+    "multihop": {
+      "correct": 15,
+      "partially_correct": 15
+    },
+    "no_answer": {
+      "correct_refusal": 20
+    },
+    "single_doc_fact": {
+      "correct": 7,
+      "partially_correct": 3
+    }
+  },
+  "errors": {
+    "要点覆盖不完整": 18
+  },
+  "review_note": "40 道可答题逐题语义复核；20 道空白题拒答判定复核一致。"
+}

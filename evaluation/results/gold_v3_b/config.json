@@ -1,0 +1,18 @@
+{
+  "run_id": "gold_v3_b",
+  "created_at": "2026-12-16T15:22:29.872091+00:00",
+  "workspace_id": "4d51dd35-0c0b-40b2-8d14-fcb31c67597e",
+  "question_count": 60,
+  "top_k": 20,
+  "strict_grounded": true,
+  "generation_prompt_sha256": "0cd7aac8fab743ea2a78c10a037664630badaafdd63f3bce06a428bab37aeddf",
+  "generation_model": "deepseek-chat",
+  "generation_temperature": 0.0,
+  "embedding_backend": "local:BAAI/bge-small-zh-v1.5:e21e4a97",
+  "query_rewrite_enabled": true,
+  "query_prf_enabled": true,
+  "query_coverage_fusion_enabled": true,
+  "reranker": "none",
+  "chunk_count": 348,
+  "warnings": []
+}

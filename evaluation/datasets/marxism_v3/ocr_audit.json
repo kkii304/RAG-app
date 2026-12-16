@@ -1,0 +1,11 @@
+{
+  "method": "pypdf 文本层直接抽取；分层抽检确认无扫描页，未触发 OCR",
+  "sampled_pages": 51,
+  "sampled_with_text_layer": 51,
+  "sampled_scan_suspected": [],
+  "low_text_pages_all": [],
+  "gate_sampled_pages_at_least_20": true,
+  "gate_no_scan_pages": true,
+  "ocr_backend": "auto",
+  "ocr_language": "user_profile"
+}

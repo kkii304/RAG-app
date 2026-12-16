@@ -1,0 +1,56 @@
+"""v3 检索评测：对 60 题试点计算 @5/@10/@20 检索指标（程序客观计算，零 API）。
+
+复用 v2 指标定义，但参数化数据集与结果目录，并把 gold 文件名改为 gold_v3.jsonl。
+"""
+from __future__ import annotations
+
+import json
+import math
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from evaluation.scripts.evaluate_b_retrieval import load_jsonl, metrics, required_chunks  # noqa: E402
+
+DATA = ROOT / "evaluation/datasets/marxism_v3"
+RUN = ROOT / "evaluation/results/gold_v3_b"
+
+
+def main():
+    gold = {r["id"]: r for r in load_jsonl(DATA / "gold_v3.jsonl")}
+    outputs = {r["id"]: r for r in load_jsonl(RUN / "rag_outputs.jsonl")}
+    joined, missing = [], []
+    for qid, row in gold.items():
+        if row["task_type"] == "no_answer":
+            continue
+        out = outputs.get(qid)
+        if out is None:
+            missing.append(qid)
+            continue
+        joined.append({**row, "required_chunk_ids": required_chunks(row),
+                       "ranked_chunk_ids": [item["id"] for item in out["retrieved"]]})
+    report = {
+        "answerable_expected": sum(1 for g in gold.values() if g["task_type"] != "no_answer"),
+        "answerable_evaluated": len(joined),
+        "missing_answerable_ids": missing,
+        "overall": metrics(joined),
+        "by_split": {s: metrics([r for r in joined if r["split"] == s]) for s in ("dev", "test")},
+        "by_task_type": {t: metrics([r for r in joined if r["task_type"] == t])
+                         for t in ("single_doc_fact", "multihop")},
+        "outputs_completed": len(outputs),
+        "gold_count": len(gold),
+        "note": "v3 试点 60 题；指标定义与 v1/v2 完全一致。",
+    }
+    (RUN / "retrieval_metrics.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({k: v for k, v in report["overall"].items()
+                      if k in ("query_count", "full_evidence_recall_at_20", "hit_at_20", "ndcg_at_20", "mrr_at_20")},
+                     ensure_ascii=False, indent=2))
+    print("answerable", report["answerable_evaluated"], "/", report["answerable_expected"], "missing", missing)
+
+
+if __name__ == "__main__":
+    main()

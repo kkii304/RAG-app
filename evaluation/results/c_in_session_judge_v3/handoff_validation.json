@@ -1,0 +1,43 @@
+{
+  "phase": "C",
+  "validated_at": "2026-12-16T15:31:11.557000+00:00",
+  "hash_checks": {
+    "gold_v3": {
+      "expected": "3eb03ed1f4e6f7ed002dcae38fa3f7f825a6d124b9c24a41fbeba6bbe01c9f6f",
+      "actual": "3eb03ed1f4e6f7ed002dcae38fa3f7f825a6d124b9c24a41fbeba6bbe01c9f6f",
+      "pass": true
+    },
+    "gold_v3_variants": {
+      "expected": "f9e0c7e0bc7ba900d2e02bb4e2bf7c00ff32c75dfd76ba5e4bcfb424b0304577",
+      "actual": "f9e0c7e0bc7ba900d2e02bb4e2bf7c00ff32c75dfd76ba5e4bcfb424b0304577",
+      "pass": true
+    }
+  },
+  "count_checks": {
+    "gold_v3": {
+      "expected": 50,
+      "actual": 50,
+      "pass": true
+    },
+    "variants": {
+      "expected": 10,
+      "actual": 10,
+      "pass": true
+    },
+    "rag_outputs": {
+      "expected": 60,
+      "actual": 60,
+      "pass": true
+    }
+  },
+  "id_checks": {
+    "all_ids_have_output": true,
+    "missing": [],
+    "extra": []
+  },
+  "isolation": {
+    "no_b_model_identity_in_packets": true,
+    "note": "盲评包剔除 model/prompt/query_plan/延迟/检索配置名/哈希/版本；gold 与 B 输出均未改动。"
+  },
+  "all_pass": true
+}

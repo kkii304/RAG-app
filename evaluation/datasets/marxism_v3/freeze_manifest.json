@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-16T15:21:00.041139+00:00",
+  "dataset": "marxism_v3",
+  "files": {
+    "corpus_manifest.jsonl": "d9c25eb224746c0a260bbbe48e0ab261f46ab352508decdcb1d2fcaad88d3a0b",
+    "chunk_manifest.jsonl": "ca2b89ebecd278bb1ce9a2aa08852abd6c664af93202843b61aea6b49181e9b4",
+    "heading_index.jsonl": "bb94ad51c0b2c41c762eb19c108a658385388eed5c1c5342eed94ed146005a8f",
+    "gold_v3.jsonl": "e5f52ca6df275fc3a19f63d9a9d71be8b74dddfbe7fa7553b2828d5f87870baa",
+    "gold_v3_variants.jsonl": "a0d712cbe30c4a3917822c95310569fc1ae27c4d1c7fc74a2932463227593c93",
+    "questions_blind_all.jsonl": "fc05fb5fd4c84a09e86787b7fba7b90c83dc35af33e5c40e685f720b7bd4d7fd"
+  },
+  "question_count": 50,
+  "variant_count": 10,
+  "note": "v3 题库冻结；证据 chunk 映射修正为单一最匹配 chunk（句子级证据）；原 v1/v2 冻结文件未改动。"
+}

@@ -35,12 +35,18 @@ B 身份信息。`handoff_validation.json` 的 `all_pass=true`。第一轮冻结
 
 ## 4. D 阶段人工校准（真人完成，禁止由编排方代打分）
 
-1. 工作表：`human_calibration/calibration_blind_form.html`（116 题，R01–R116 重编号随机排序，
-   隐藏 B 身份、C 判定与分数、分层标签）。评审员填评审编号后逐题评分并导出 JSON。
-2. `human_calibration/calibration_key.json` 是序号→题目 ID / 分层 / C 判定的映射，**评审员不要打开**。
-3. 建议两名评审独立评至少 20 题，以便同时算评审间一致性与各评审 vs C 的偏差。
+1. **推荐入口（20 题精简版）**：`human_calibration/calibration_blind_form_20.html`。
+   从 116 题校准样本按分层配额抽取 20 题（R01–R20 重编号随机排序），覆盖全部题型分层、
+   dev/test/adversarial 与可答/空白两类；隐藏 B 身份、C 判定与分数、分层标签。
+   抽样依据见 `calibration_20_selection.md`（编排方文件，评审员勿看）。
+2. 完整版备用：`human_calibration/calibration_blind_form.html`（116 题，R01–R116）。
+   两套表单的编号互不通用，评分键与导出文件也分开，不要混用。
+3. 评审员填评审编号后逐题评分；可答题打六维 1–5 分并选判定，空白题只选拒答类型。
+   `calibration_key.json` / `calibration_key_20.json` 是序号→题目 ID / 分层 / C 判定的映射，**评审员不要打开**。
+   建议两名评审独立评同一套 20 题，以便同时算评审间一致性与各评审 vs C 的偏差。
 4. 回收 JSON 放入 `human_calibration/` 后运行：
-   `python evaluation/scripts/v2_compute_agreement.py`
+   - 20 题版：`python evaluation/scripts/v2_compute_agreement.py --set 20`（读 `human_calibration_20_<rater>.json`，产出 `inter_rater_agreement_20.json`）
+   - 完整版：`python evaluation/scripts/v2_compute_agreement.py`（读 `human_calibration_<rater>.json`，产出 `inter_rater_agreement.json`）
    产出 QWK、完全一致率、相邻一致率、空白题判定一致率；<0.6 需修订 rubric 重评，验收建议 ≥0.7。
 
 ## 5. 已知限制

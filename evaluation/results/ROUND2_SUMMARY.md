@@ -1,5 +1,10 @@
 # 第二轮 RAG 评测结果总结
 
+> **作废声明（2026-12-16，用户判定）**：A 部分题目存在语义不明的半截句锚点、提问方式
+> 不符合真实习惯，用户要求重建 A 部分问答对，本轮 A 及其下游 B/C/D 评测结果作废，
+> 仅作存档与工程参考，不再作为基线或发布依据。新出题原则与 10 道样题见
+> `evaluation/A_REBUILD_QUESTION_SAMPLES_10.md`。
+
 生成时间：2026-12-16T11:03:09.730019+00:00
 基线：第一轮 `evaluation/results/ROUND1_SUMMARY.md`（`codex/rag-evaluation` @ a21789f）
 

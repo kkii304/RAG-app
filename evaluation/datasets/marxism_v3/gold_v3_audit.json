@@ -1,0 +1,17 @@
+{
+  "question_count": 50,
+  "variant_count": 10,
+  "single_doc": 10,
+  "multihop": 20,
+  "no_answer": 20,
+  "multihop_cross_doc_all": true,
+  "missing_keywords": [],
+  "questions_with_evidence": 30,
+  "blank_with_evidence": 0,
+  "template_banned": true,
+  "split": {
+    "dev": 20,
+    "test": 20,
+    "adversarial": 20
+  }
+}
