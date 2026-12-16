@@ -17,7 +17,7 @@ if str(ROOT) not in sys.path:
 from evaluation.scripts.evaluate_b_retrieval import load_jsonl, metrics, required_chunks  # noqa: E402
 
 DATA = ROOT / "evaluation/datasets/marxism_v3"
-RUN = ROOT / "evaluation/results/gold_v3_b"
+RUN = ROOT / "evaluation/results/gold_v3_b_150"
 
 
 def main():

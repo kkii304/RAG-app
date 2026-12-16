@@ -120,3 +120,22 @@ B 交付清单和哈希：
 - 与 v1 对照需谨慎：v1/v2/v3 的 C 口径不同，绝对分不可直接比；检索指标干净可比。
 - 产出目录：`datasets/marxism_v3/`、`results/gold_v3_b/`、`results/c_in_session_judge_v3/`。
 - 待用户决定：是否按同一规则扩容到 322 题正式版；人工校准 20 题（calibration_blind_form_v3.html）回收后算 QWK。
+
+## v3 扩展到 150 题（用户："按这个规则扩展到150题即可，不需要322题"）
+
+更新时间：2026-12-16 ｜ 题库 `marxism_v3/` 已由 60 题扩展为 150 题（125 核心 + 25 变体）。
+
+| 阶段 | 状态 | 结果 |
+|---|---|---|
+| A 扩展+冻结 | 完成 | 25 单文档 / 50 跨文档 / 50 空白 + 25 变体；跨文档门禁全通过、关键词零缺失；证据映射句子级单 chunk；冻结哈希已更新 |
+| 8. B 真实 RAG | **部分完成（外部阻塞）** | 115/150 成功；第 116 题起 deepseek 返回 402 Insufficient Balance，35 题失败。**核心可答题 75/75 全部完成**，缺的是 n040–n050 与大部分变体 |
+| 9. 检索评测 | 完成（基于 75 道可答题） | FER@20 0.2533 / Hit@20 0.8667 / MRR@20 0.398 / nDCG@20 0.3711 |
+| 10-11. C 盲评 | 完成（基于 115 题） | 会话内语义复核；核心正确率 0.64（48/75）、空白拒答 0.9744（38/39）、变体 1/1 |
+| 12-14. 汇总 | 完成 | ROUND3_SUMMARY.md、comparison_v3.json、ABC_对照总表.html、20 题校准表 |
+
+**重要阻塞与续跑方式**：deepseek 账户余额耗尽，非代码/数据问题。B 脚本已有 cache 断点续跑机制，
+充值后直接重跑：
+`python evaluation/scripts/run_b_eval.py --workspace-id 4d51dd35-0c0b-40b2-8d14-fcb31c67597e --run-id gold_v3_b_150 --dataset-dir evaluation/datasets/marxism_v3 --questions evaluation/datasets/marxism_v3/questions_blind_all.jsonl --top-k 20`
+（只补 35 题），之后依次重跑 v3_evaluate_retrieval.py / v3_prepare_c.py / v3_c_judge_v2.py /
+v3_c_review_150.py / v3_finalize.py / v3_build_human_calibration.py。
+当前指标已覆盖全部可答题，可直接使用；补齐只影响空白题与变体的统计完整性。

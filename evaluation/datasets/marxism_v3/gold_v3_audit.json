@@ -1,17 +1,18 @@
 {
-  "question_count": 50,
-  "variant_count": 10,
-  "single_doc": 10,
-  "multihop": 20,
-  "no_answer": 20,
+  "question_count": 125,
+  "variant_count": 25,
+  "single_doc": 25,
+  "multihop": 50,
+  "no_answer": 50,
   "multihop_cross_doc_all": true,
   "missing_keywords": [],
-  "questions_with_evidence": 30,
+  "questions_with_evidence": 75,
   "blank_with_evidence": 0,
   "template_banned": true,
   "split": {
-    "dev": 20,
-    "test": 20,
-    "adversarial": 20
-  }
+    "dev": 51,
+    "test": 49,
+    "adversarial": 50
+  },
+  "expanded_from": 60
 }

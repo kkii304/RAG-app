@@ -65,6 +65,15 @@ def main():
                         break
         else:
             picked.extend(pool[:n])
+    # 某组因 B 未完成而题量不足时，从 core 池补足到 20 题
+    if len(picked) < 20:
+        chosen = {p["id"] for p in picked}
+        for p in by_group["core"]:
+            if p["id"] not in chosen:
+                picked.append(p)
+                chosen.add(p["id"])
+            if len(picked) >= 20:
+                break
     rng.shuffle(picked)
 
     form, key = [], []

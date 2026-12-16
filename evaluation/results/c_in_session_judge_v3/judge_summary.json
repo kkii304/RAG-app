@@ -1,32 +1,39 @@
 {
   "judge": "in-session-evaluator",
-  "rubric": "v3_point_coverage_v1 + in-session semantic review",
-  "note": "自动字面判定被语义复核覆盖；与 v1/v2 绝对分不可直接比较。",
-  "core_count": 30,
-  "core_correct_rate": 0.5667,
-  "blank_correct_refusal": 1.0,
-  "variant_count": 10,
-  "variant_correct_rate": 0.5,
+  "rubric": "v3_point_coverage_v2 + in-session semantic review",
+  "core_count": 75,
+  "core_correct_rate": 0.64,
+  "blank_correct_refusal": 0.9744,
+  "variant_count": 1,
+  "variant_correct_rate": 1.0,
   "verdicts": {
-    "correct": 22,
-    "partially_correct": 18,
-    "correct_refusal": 20
-  },
-  "by_task_type": {
-    "multihop": {
-      "correct": 15,
-      "partially_correct": 15
-    },
-    "no_answer": {
-      "correct_refusal": 20
-    },
-    "single_doc_fact": {
-      "correct": 7,
-      "partially_correct": 3
-    }
+    "correct": 49,
+    "partially_correct": 23,
+    "refusal": 4,
+    "correct_refusal": 38,
+    "unsupported_answer": 1
   },
   "errors": {
-    "要点覆盖不完整": 18
+    "要点覆盖不完整": 23,
+    "可回答题误拒答": 4,
+    "空白题被无据作答。": 1
   },
-  "review_note": "40 道可答题逐题语义复核；20 道空白题拒答判定复核一致。"
+  "note": "B 因 deepseek 余额耗尽缺 35 题输出；此处基于已完成 115 题。C 语义判定覆盖字面判定。",
+  "by_task_type": {
+    "multihop": {
+      "correct": 31,
+      "partially_correct": 18,
+      "refusal": 2
+    },
+    "no_answer": {
+      "correct_refusal": 38,
+      "unsupported_answer": 1
+    },
+    "single_doc_fact": {
+      "correct": 18,
+      "partially_correct": 5,
+      "refusal": 2
+    }
+  },
+  "review_note": "76 道可答题逐题语义复核；空白题拒答判定抽查一致。"
 }

@@ -5,33 +5,34 @@
     "full_evidence_recall_at_20": {
       "v1": 0.9042,
       "v2_void": 0.3417,
-      "v3": 0.2333,
-      "delta_v3_vs_v1": -0.6709
+      "v3": 0.2533,
+      "delta_v3_vs_v1": -0.6509
     },
     "hit_at_20": {
       "v1": 0.9917,
       "v2_void": 0.7042,
-      "v3": 0.9,
-      "delta_v3_vs_v1": -0.0917
+      "v3": 0.8667,
+      "delta_v3_vs_v1": -0.125
     },
     "ndcg_at_20": {
       "v1": 0.7922,
       "v2_void": 0.2405,
-      "v3": 0.367,
-      "delta_v3_vs_v1": -0.4252
+      "v3": 0.3711,
+      "delta_v3_vs_v1": -0.4211
     }
   },
   "answer_quality": {
     "v1_core_strict_correct_rate": 0.9042,
     "v2_void_core_strict_correct_rate": 0.1583,
-    "v3_core_correct_rate": 0.5667,
-    "v3_blank_correct_refusal_rate": 1.0,
-    "v3_variant_correct_rate": 0.5
+    "v3_core_correct_rate": 0.64,
+    "v3_blank_correct_refusal_rate": 0.9744,
+    "v3_variant_correct_rate": 1.0
   },
   "difficulty": {
-    "v3_question_count": 60,
+    "v3_question_count": 115,
     "v3_multihop_share": 0.6667,
     "v3_cross_document_questions": 20,
-    "v3_pilot": true
+    "v3_pilot": false,
+    "v3_scale": "150 (125 core + 25 variants)"
   }
 }
