@@ -1,76 +1,39 @@
 {
   "phase": "C",
-  "validated_at": "2026-12-16T15:59:15.426372+00:00",
+  "validated_at": "2026-12-16T16:05:32.434200+00:00",
   "hash_checks": {
     "gold_v3": {
-      "expected": "d353c10ef66bc89731a3aa6b4e1f06231890ce54ba4b19c27c033d85061d0072",
-      "actual": "d353c10ef66bc89731a3aa6b4e1f06231890ce54ba4b19c27c033d85061d0072",
+      "expected": "cc6993e4441e3857b97952be4198d9dfddc3a4bcb8f4791d4fa3934c6a6d73ae",
+      "actual": "cc6993e4441e3857b97952be4198d9dfddc3a4bcb8f4791d4fa3934c6a6d73ae",
       "pass": true
     },
     "gold_v3_variants": {
-      "expected": "b6ba5e482ec11d3ef7b4024357a9e2bcd93f41f5f8b8d05e0998d039e21be0ef",
-      "actual": "b6ba5e482ec11d3ef7b4024357a9e2bcd93f41f5f8b8d05e0998d039e21be0ef",
+      "expected": "df2a786cbc77718788e39162cb41bedc6582b0b237d690cb4b0dfb8631da6d12",
+      "actual": "df2a786cbc77718788e39162cb41bedc6582b0b237d690cb4b0dfb8631da6d12",
       "pass": true
     }
   },
   "count_checks": {
     "gold_v3": {
-      "expected": 125,
-      "actual": 125,
+      "expected": 114,
+      "actual": 114,
       "pass": true
     },
     "variants": {
-      "expected": 25,
-      "actual": 25,
+      "expected": 1,
+      "actual": 1,
       "pass": true
     },
     "rag_outputs": {
-      "expected": 150,
+      "expected": 115,
       "actual": 115,
-      "pass": true,
-      "partial": true
+      "pass": true
     }
   },
   "id_checks": {
-    "all_ids_have_output": false,
-    "missing_count": 35,
-    "missing": [
-      "gold3-n040",
-      "gold3-n041",
-      "gold3-n042",
-      "gold3-n043",
-      "gold3-n044",
-      "gold3-n045",
-      "gold3-n046",
-      "gold3-n047",
-      "gold3-n048",
-      "gold3-n049",
-      "gold3-n050",
-      "gold3-var-001",
-      "gold3-var-002",
-      "gold3-var-003",
-      "gold3-var-004",
-      "gold3-var-006",
-      "gold3-var-007",
-      "gold3-var-008",
-      "gold3-var-009",
-      "gold3-var-010",
-      "gold3-var-011",
-      "gold3-var-012",
-      "gold3-var-013",
-      "gold3-var-014",
-      "gold3-var-015",
-      "gold3-var-016",
-      "gold3-var-017",
-      "gold3-var-018",
-      "gold3-var-019",
-      "gold3-var-020",
-      "gold3-var-021",
-      "gold3-var-022",
-      "gold3-var-023",
-      "gold3-var-024",
-      "gold3-var-025"
-    ],
+    "all_ids_have_output": true,
+    "missing_count": 0,
+    "missing": [],
     "extra": []
   },
   "isolation": {
@@ -78,5 +41,5 @@
     "note": "盲评包剔除 model/prompt/query_plan/延迟/检索配置名/哈希/版本；gold 与 B 输出均未改动。"
   },
   "all_pass": true,
-  "note": "B 因 deepseek 余额耗尽缺 35 题输出；盲评包只含已输出题目，核心可答题 75/75 完整。"
+  "note": "题库已裁剪为 B 完成的 115 题；盲评隔离校验。"
 }

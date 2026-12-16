@@ -33,6 +33,6 @@
     "v3_multihop_share": 0.6667,
     "v3_cross_document_questions": 20,
     "v3_pilot": false,
-    "v3_scale": "150 (125 core + 25 variants)"
+    "v3_scale": "115 (114 core + 1 variant)"
   }
 }

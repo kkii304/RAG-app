@@ -101,7 +101,7 @@ def main():
     summary = json.load(open(BASE / "judge_summary.json", encoding="utf-8"))
     summary.update({
         "rubric": "v3_point_coverage_v2 + in-session semantic review",
-        "note": "B 因 deepseek 余额耗尽缺 35 题输出；此处基于已完成 115 题。C 语义判定覆盖字面判定。",
+        "note": "115 题最终题库；C 语义判定覆盖字面判定。",
         "core_count": len(core),
         "core_correct_rate": round(sum(1 for r in core if r["verdict"] == "correct") / max(1, len(core)), 4),
         "blank_correct_refusal": round(sum(1 for r in blank if r["verdict"] == "correct_refusal") / max(1, len(blank)), 4),

@@ -43,7 +43,7 @@ def main():
                          for t in ("single_doc_fact", "multihop")},
         "outputs_completed": len(outputs),
         "gold_count": len(gold),
-        "note": "v3 试点 60 题；指标定义与 v1/v2 完全一致。",
+        "note": "v3 最终 115 题库（75 道可答题参与检索计算）；指标定义与 v1/v2 完全一致。",
     }
     (RUN / "retrieval_metrics.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in report["overall"].items()

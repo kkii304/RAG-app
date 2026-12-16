@@ -5,11 +5,12 @@
     "corpus_manifest.jsonl": "d9c25eb224746c0a260bbbe48e0ab261f46ab352508decdcb1d2fcaad88d3a0b",
     "chunk_manifest.jsonl": "ca2b89ebecd278bb1ce9a2aa08852abd6c664af93202843b61aea6b49181e9b4",
     "heading_index.jsonl": "bb94ad51c0b2c41c762eb19c108a658385388eed5c1c5342eed94ed146005a8f",
-    "gold_v3.jsonl": "d353c10ef66bc89731a3aa6b4e1f06231890ce54ba4b19c27c033d85061d0072",
-    "gold_v3_variants.jsonl": "b6ba5e482ec11d3ef7b4024357a9e2bcd93f41f5f8b8d05e0998d039e21be0ef",
-    "questions_blind_all.jsonl": "8b2c8d1e4ee839c5269f5654e5563ff57bed22258530e1e4ebb15ab406e1ff10"
+    "gold_v3.jsonl": "cc6993e4441e3857b97952be4198d9dfddc3a4bcb8f4791d4fa3934c6a6d73ae",
+    "gold_v3_variants.jsonl": "df2a786cbc77718788e39162cb41bedc6582b0b237d690cb4b0dfb8631da6d12",
+    "questions_blind_all.jsonl": "4921a6e9abbcfa96d227c266510b679e279541a267fe55948f5cb73f68a87696"
   },
-  "question_count": 125,
-  "variant_count": 25,
-  "note": "v3 题库冻结；证据 chunk 映射修正为单一最匹配 chunk（句子级证据）；原 v1/v2 冻结文件未改动。"
+  "question_count": 114,
+  "variant_count": 1,
+  "note": "用户决定丢弃未跑完的 35 题；题库裁剪为 B 已产出的 114 核心 + 1 变体 = 115 题。",
+  "trimmed_at": "2026-12-16T16:05:09.637538+00:00"
 }
