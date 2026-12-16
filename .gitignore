@@ -28,4 +28,5 @@ local-data/
 .local-data-migrating-*/
 desktop/release/
 desktop/.package-app/
+.workbuddy/
 

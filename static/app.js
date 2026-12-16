@@ -34,6 +34,13 @@ const state = {
   modelStatus: null,
 };
 
+const ROLE_LABELS = {
+  owner: "所有者",
+  admin: "管理员",
+  editor: "编辑者",
+  viewer: "只读成员",
+};
+
 const AUTH_TOKEN_KEY = "zhihui_session_token";
 
 const MODEL_PRESETS = {
@@ -292,6 +299,7 @@ async function navigateMainSection(section, options = {}) {
     }
   } else if (section === "workspaces") {
     renderWorkspaceDirectory();
+    loadInvitations();
   } else if (section === "topics") {
     renderTopics();
   } else if (section === "models") {
@@ -309,11 +317,7 @@ function switchAuthTab(tab) {
     panel.hidden = panel.dataset.authPanel !== tab;
   });
   $("#auth-heading").textContent =
-    tab === "login"
-      ? "开始你的知识工作流"
-      : tab === "phone"
-        ? "使用手机号继续"
-        : "创建你的私有知识空间";
+    tab === "login" ? "开始你的知识工作流" : "创建你的私有知识空间";
   $("#auth-error").hidden = true;
 }
 
@@ -451,7 +455,15 @@ function renderWorkspaceSwitcher() {
     $("#workspace-role").textContent = state.selectedWorkspace.is_personal
       ? "个人空间"
       : roleText || "团队成员";
-    $("#members-button").hidden = Boolean(state.selectedWorkspace.is_personal);
+    const isPersonal = Boolean(state.selectedWorkspace.is_personal);
+    $("#members-button").hidden = isPersonal;
+    // 协作（知识卡）仅团队工作区可用：个人工作区隐藏协作 tab。
+    $$(".workspace-tab").forEach((tab) => {
+      if (tab.dataset.view === "collab") tab.hidden = isPersonal;
+    });
+    if (isPersonal && state.activeView === "collab") {
+      state.activeView = "knowledge";
+    }
     const canEdit = ["owner", "admin", "editor"].includes(state.selectedWorkspace.role);
     $("#new-kb-button").disabled = !canEdit;
     $("#upload-trigger").disabled = !canEdit;
@@ -505,6 +517,103 @@ function renderWorkspaceDirectory() {
   $("#team-workspace-list").innerHTML = workspaceCards(
     state.workspaces.filter((workspace) => !workspace.is_personal),
   );
+}
+
+async function loadInvitations() {
+  try {
+    const [incoming, sent] = await Promise.all([
+      api("/api/invitations/inbox"),
+      api("/api/invitations/sent"),
+    ]);
+    renderIncomingInvitations(incoming.items || []);
+    renderSentInvitations(sent.items || []);
+  } catch (err) {
+    // 邀请信息加载失败不应阻断工作区页面。
+    console.warn("加载邀请信息失败", err);
+  }
+}
+
+function renderIncomingInvitations(items) {
+  $("#incoming-invite-count").textContent = String(items.length);
+  $("#incoming-invite-list").innerHTML = items.length
+    ? items
+        .map(
+          (item) => `
+            <div class="invite-row">
+              <span class="invite-badge">${escapeHtml((item.workspace_name || "团队").slice(0, 1))}</span>
+              <div class="invite-main">
+                <strong>${escapeHtml(item.workspace_name || "团队工作区")}</strong>
+                <small>${escapeHtml(item.invited_by_email || "团队管理员")} 邀请你 · ${escapeHtml(ROLE_LABELS[item.role] || item.role)}</small>
+              </div>
+              <div class="invite-actions">
+                <button class="button button-primary" type="button" data-accept-invite="${escapeHtml(item.id)}">接受</button>
+                <button class="button button-secondary" type="button" data-decline-invite="${escapeHtml(item.id)}">拒绝</button>
+              </div>
+            </div>`,
+        )
+        .join("")
+    : '<div class="list-empty invite-empty"><strong>暂无邀请</strong>收到团队邀请后会显示在这里。</div>';
+}
+
+function renderSentInvitations(items) {
+  $("#sent-invite-count").textContent = String(items.length);
+  const statusText = {
+    pending: "待接受",
+    accepted: "已接受",
+    revoked: "已撤销",
+    expired: "已过期",
+  };
+  $("#sent-invite-list").innerHTML = items.length
+    ? items
+        .map(
+          (item) => `
+            <div class="invite-row">
+              <span class="invite-badge">${escapeHtml(item.email.slice(0, 1).toUpperCase())}</span>
+              <div class="invite-main">
+                <strong>${escapeHtml(item.email)}</strong>
+                <small>${escapeHtml(item.workspace_name || "团队")} · ${escapeHtml(ROLE_LABELS[item.role] || item.role)}</small>
+              </div>
+              <div class="invite-actions">
+                <span class="status-badge ${item.status === "accepted" ? "ready" : ""}">${statusText[item.status] || escapeHtml(item.status)}</span>
+                ${
+                  item.status === "pending"
+                    ? `<button class="member-remove" type="button" data-revoke-sent="${escapeHtml(item.id)}" aria-label="撤销邀请">×</button>`
+                    : ""
+                }
+              </div>
+            </div>`,
+        )
+        .join("")
+    : '<div class="list-empty invite-empty"><strong>还没有发出邀请</strong>在团队成员里邀请的成员会显示在这里。</div>';
+}
+
+async function respondInvitation(invitationId, accept) {
+  try {
+    if (accept) {
+      const result = await api(`/api/invitations/${encodeURIComponent(invitationId)}/accept`, {
+        method: "POST",
+      });
+      toast("已加入团队工作区");
+      await loadWorkspacesAndKbs();
+      const workspace = state.workspaces.find((item) => item.id === result.workspace_id);
+      if (workspace) {
+        state.selectedWorkspace = workspace;
+        state.knowledgeBases = state.allKnowledgeBases.filter(
+          (kb) => kb.workspace_id === workspace.id,
+        );
+        renderWorkspaceSwitcher();
+      }
+    } else {
+      await api(`/api/invitations/${encodeURIComponent(invitationId)}/decline`, {
+        method: "POST",
+      });
+      toast("已拒绝邀请");
+    }
+    await loadInvitations();
+    renderWorkspaceDirectory();
+  } catch (err) {
+    toast(err.message, true);
+  }
 }
 
 function renderModelPage() {
@@ -572,6 +681,7 @@ async function selectKnowledgeBase(kbId, rerender = true) {
     }
   }
   if (!kb) return;
+  const kbChanged = state.selectedKb?.id !== kb.id;
   state.selectedKb = kb;
   if (rerender) renderSidebar();
   document.body.classList.remove("sidebar-open");
@@ -579,6 +689,11 @@ async function selectKnowledgeBase(kbId, rerender = true) {
   $("#kb-title").textContent = kb.name;
   $("#kb-owner").textContent = kb.name;
   $("#kb-description").textContent = kb.description || "上传资料后即可检索和提问";
+  // 切换知识库时清空上一个库的问答记录与会话选中态，避免串库显示。
+  if (kbChanged) {
+    state.conversationId = null;
+    $("#chat-messages").innerHTML = emptyChatMarkup();
+  }
   await loadDocuments();
   await loadConversations();
   await loadCollaboration();
@@ -1133,18 +1248,16 @@ async function createCollabPage(event) {
 
 async function loadConversations() {
   const data = await api("/api/conversations/recent");
-  state.conversations = data.items;
+  // 只保留当前知识库的会话：切换知识库后，最近会话应为该库自己的记录，
+  // 不再串显上一个知识库的会话。
+  state.conversations = (data.items || []).filter(
+    (item) => item.kb_id === state.selectedKb?.id,
+  );
   if (
     state.conversationId &&
     !state.conversations.some((item) => item.id === state.conversationId)
   ) {
     state.conversationId = null;
-  }
-  if (!state.conversationId) {
-    const selectedConversation = state.conversations.find(
-      (item) => item.kb_id === state.selectedKb?.id,
-    );
-    if (selectedConversation) state.conversationId = selectedConversation.id;
   }
   renderConversations();
   if (state.conversationId && state.mainView === "knowledge") {
@@ -2005,11 +2118,7 @@ async function inviteMember(event) {
       }),
     });
     $("#invite-email").value = "";
-    toast(
-      result.status === "invited"
-        ? "邀请已创建，对方注册后会自动加入"
-        : "成员已加入工作区",
-    );
+    toast("邀请已发出，对方接受后才会加入工作区");
     await openMembers();
     await loadWorkspacesAndKbs();
   } catch (err) {
@@ -2310,64 +2419,6 @@ async function login(event, mode) {
   }
 }
 
-async function sendPhoneCode() {
-  const error = $("#auth-error");
-  error.hidden = true;
-  const button = $("#send-phone-code");
-  button.disabled = true;
-  try {
-    const result = await api("/api/auth/phone/send", {
-      method: "POST",
-      body: JSON.stringify({ phone: $("#phone-number").value, purpose: "login" }),
-    });
-    if (result.debug_code) {
-      $("#phone-code").value = result.debug_code;
-      toast(`本地开发验证码：${result.debug_code}`);
-    } else {
-      toast("验证码已发送");
-    }
-    let remaining = 60;
-    button.textContent = `${remaining}s`;
-    button.timer = window.setInterval(() => {
-      remaining -= 1;
-      button.textContent = remaining > 0 ? `${remaining}s` : "获取验证码";
-      if (remaining <= 0) {
-        window.clearInterval(button.timer);
-        button.disabled = false;
-      }
-    }, 1000);
-  } catch (err) {
-    error.textContent = err.message;
-    error.hidden = false;
-    button.disabled = false;
-  }
-}
-
-async function verifyPhone(event) {
-  event.preventDefault();
-  const error = $("#auth-error");
-  error.hidden = true;
-  const button = $("#phone-form button[type=submit]");
-  button.disabled = true;
-  try {
-    const result = await api("/api/auth/phone/verify", {
-      method: "POST",
-      body: JSON.stringify({
-        phone: $("#phone-number").value,
-        code: $("#phone-code").value,
-        purpose: "login",
-      }),
-    });
-    setSessionToken(result.session_token);
-    await loadInitialData();
-  } catch (err) {
-    error.textContent = err.message;
-    error.hidden = false;
-  } finally {
-    button.disabled = false;
-  }
-}
-
 function bindEvents() {
   $("#experience-button").addEventListener("click", (event) => {
     event.preventDefault();
@@ -2382,8 +2433,6 @@ function bindEvents() {
   });
   $("#login-form").addEventListener("submit", (event) => login(event, "login"));
   $("#register-form").addEventListener("submit", (event) => login(event, "register"));
-  $("#phone-form").addEventListener("submit", verifyPhone);
-  $("#send-phone-code").addEventListener("click", sendPhoneCode);
   $("#forgot-password-button").addEventListener("click", async () => {
     const email = window.prompt("输入注册邮箱，我们会发送密码重置链接", $("#login-email").value);
     if (!email) return;
@@ -2551,6 +2600,28 @@ function bindEvents() {
     }
   });
   $("#members-button").addEventListener("click", openMembers);
+  $("#incoming-invite-list").addEventListener("click", (event) => {
+    const acceptBtn = event.target.closest("[data-accept-invite]");
+    if (acceptBtn) {
+      respondInvitation(acceptBtn.dataset.acceptInvite, true);
+      return;
+    }
+    const declineBtn = event.target.closest("[data-decline-invite]");
+    if (declineBtn) respondInvitation(declineBtn.dataset.declineInvite, false);
+  });
+  $("#sent-invite-list").addEventListener("click", (event) => {
+    const revokeBtn = event.target.closest("[data-revoke-sent]");
+    if (!revokeBtn) return;
+    api(
+      `/api/invitations/${encodeURIComponent(revokeBtn.dataset.revokeSent)}`,
+      { method: "DELETE" },
+    )
+      .then(() => {
+        toast("已撤销邀请");
+        return loadInvitations();
+      })
+      .catch((err) => toast(err.message, true));
+  });
   $("#admin-button").addEventListener("click", openAdminCenter);
   $$("[data-main-section]").forEach((button) => {
     button.addEventListener("click", () =>

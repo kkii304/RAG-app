@@ -967,6 +967,103 @@ class Database:
             conn.commit()
         return workspace_ids
 
+    def list_incoming_invitations(self, email: str) -> list[dict[str, Any]]:
+        """当前用户收到的、仍待接受的团队邀请（收件箱）。"""
+        timestamp = now_iso()
+        with self.connect() as conn:
+            rows = conn.execute(
+                "SELECT i.id, i.workspace_id, i.email, i.role, i.created_at, i.expires_at, "
+                "w.name AS workspace_name, u.email AS invited_by_email "
+                "FROM workspace_invitations i "
+                "JOIN workspaces w ON w.id = i.workspace_id "
+                "LEFT JOIN users u ON u.id = i.invited_by "
+                "WHERE i.email = ? AND i.accepted_at IS NULL AND i.revoked_at IS NULL "
+                "AND i.expires_at > ? ORDER BY i.created_at DESC",
+                (email, timestamp),
+            ).fetchall()
+        return [dict(row) for row in rows]
+
+    def list_sent_invitations(self, user_id: str) -> list[dict[str, Any]]:
+        """当前用户发出的邀请（发件箱），含已接受/已撤销/已过期的历史记录。"""
+        timestamp = now_iso()
+        with self.connect() as conn:
+            rows = conn.execute(
+                "SELECT i.id, i.workspace_id, i.email, i.role, i.created_at, i.expires_at, "
+                "i.accepted_at, i.revoked_at, w.name AS workspace_name "
+                "FROM workspace_invitations i "
+                "JOIN workspaces w ON w.id = i.workspace_id "
+                "WHERE i.invited_by = ? ORDER BY i.created_at DESC LIMIT 100",
+                (user_id,),
+            ).fetchall()
+        result = []
+        for row in rows:
+            item = dict(row)
+            if item["accepted_at"]:
+                item["status"] = "accepted"
+            elif item["revoked_at"]:
+                item["status"] = "revoked"
+            elif item["expires_at"] <= timestamp:
+                item["status"] = "expired"
+            else:
+                item["status"] = "pending"
+            result.append(item)
+        return result
+
+    def accept_invitation_by_id(
+        self,
+        *,
+        invitation_id: str,
+        user_id: str,
+        email: str,
+    ) -> str | None:
+        """按邀请 id 接受邀请（用于已登录用户的收件箱，无需 token）。"""
+        timestamp = now_iso()
+        with self.connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            row = conn.execute(
+                "SELECT * FROM workspace_invitations "
+                "WHERE id = ? AND email = ? AND revoked_at IS NULL",
+                (invitation_id, email),
+            ).fetchone()
+            if not row or row["expires_at"] <= timestamp:
+                return None
+            conn.execute(
+                "INSERT INTO workspace_members(workspace_id, user_id, role, created_at) "
+                "VALUES (?, ?, ?, ?) "
+                "ON CONFLICT(workspace_id, user_id) DO UPDATE SET role = excluded.role",
+                (row["workspace_id"], user_id, row["role"], timestamp),
+            )
+            conn.execute(
+                "UPDATE workspace_invitations SET accepted_at = ? WHERE id = ?",
+                (timestamp, row["id"]),
+            )
+            conn.commit()
+            return row["workspace_id"]
+
+    def decline_invitation_by_id(self, *, invitation_id: str, email: str) -> bool:
+        """被邀请人拒绝邀请：标记为撤销。"""
+        with self.connect() as conn:
+            cursor = conn.execute(
+                "UPDATE workspace_invitations SET revoked_at = ? "
+                "WHERE id = ? AND email = ? AND accepted_at IS NULL "
+                "AND revoked_at IS NULL",
+                (now_iso(), invitation_id, email),
+            )
+            conn.commit()
+            return cursor.rowcount > 0
+
+    def revoke_invitation_by_id(self, *, invitation_id: str, user_id: str) -> bool:
+        """邀请人全局撤销自己发出的邀请（不依赖当前选中的工作区）。"""
+        with self.connect() as conn:
+            cursor = conn.execute(
+                "UPDATE workspace_invitations SET revoked_at = ? "
+                "WHERE id = ? AND invited_by = ? AND accepted_at IS NULL "
+                "AND revoked_at IS NULL",
+                (now_iso(), invitation_id, user_id),
+            )
+            conn.commit()
+            return cursor.rowcount > 0
+
     def update_workspace_member_role(self, workspace_id: str, user_id: str, role: str) -> bool:
         with self.connect() as conn:
             cursor = conn.execute(

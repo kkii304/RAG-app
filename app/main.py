@@ -910,22 +910,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         require_workspace_manager(workspace_id, user)
         email = normalize_email(payload.email)
         invited = database.get_user_by_email(email)
-        if invited:
-            if database.get_workspace_membership(workspace_id, invited["id"]):
-                raise HTTPException(status_code=409, detail="该用户已在工作区中")
-            database.add_workspace_member(
-                workspace_id=workspace_id,
-                user_id=invited["id"],
-                role=payload.role,
-            )
-            database.add_audit_event(
-                user_id=user["id"],
-                action="workspace.member.invite",
-                resource_type="workspace",
-                resource_id=workspace_id,
-                metadata={"member_id": invited["id"], "role": payload.role},
-            )
-            return {"ok": True, "status": "member_added"}
+        # 即便对方已注册，也必须先发送邀请、由对方确认后才会加入工作区，
+        # 不允许管理员单方面把成员"直接加进去"。
+        if invited and database.get_workspace_membership(workspace_id, invited["id"]):
+            raise HTTPException(status_code=409, detail="该用户已在工作区中")
 
         raw_token = new_session_token()
         invitation = database.create_workspace_invitation(
@@ -1015,6 +1003,66 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             resource_id=workspace_id,
         )
         return {"ok": True, "workspace_id": workspace_id}
+
+    @app.get("/api/invitations/inbox")
+    def list_invitation_inbox(user: CurrentUser):
+        email = user.get("email") or ""
+        return {"items": database.list_incoming_invitations(email)}
+
+    @app.get("/api/invitations/sent")
+    def list_invitation_sent(user: CurrentUser):
+        return {"items": database.list_sent_invitations(user["id"])}
+
+    @app.post("/api/invitations/{invitation_id}/accept")
+    def accept_invitation_by_id(invitation_id: str, user: CurrentUser):
+        workspace_id = database.accept_invitation_by_id(
+            invitation_id=invitation_id,
+            user_id=user["id"],
+            email=user.get("email") or "",
+        )
+        if not workspace_id:
+            raise HTTPException(
+                status_code=400,
+                detail="邀请无效、已过期，或与当前登录邮箱不一致",
+            )
+        database.add_audit_event(
+            user_id=user["id"],
+            action="workspace.invitation.accept",
+            resource_type="workspace",
+            resource_id=workspace_id,
+            metadata={"invitation_id": invitation_id},
+        )
+        return {"ok": True, "workspace_id": workspace_id}
+
+    @app.post("/api/invitations/{invitation_id}/decline")
+    def decline_invitation_by_id(invitation_id: str, user: CurrentUser):
+        if not database.decline_invitation_by_id(
+            invitation_id=invitation_id,
+            email=user.get("email") or "",
+        ):
+            raise HTTPException(status_code=404, detail="邀请不存在或已处理")
+        database.add_audit_event(
+            user_id=user["id"],
+            action="workspace.invitation.decline",
+            resource_type="workspace",
+            metadata={"invitation_id": invitation_id},
+        )
+        return {"ok": True}
+
+    @app.delete("/api/invitations/{invitation_id}")
+    def revoke_invitation_by_id(invitation_id: str, user: CurrentUser):
+        if not database.revoke_invitation_by_id(
+            invitation_id=invitation_id,
+            user_id=user["id"],
+        ):
+            raise HTTPException(status_code=404, detail="邀请不存在或已处理")
+        database.add_audit_event(
+            user_id=user["id"],
+            action="workspace.invitation.revoke",
+            resource_type="workspace",
+            metadata={"invitation_id": invitation_id},
+        )
+        return {"ok": True}
 
     @app.get("/invite", include_in_schema=False)
     def invitation_page():
