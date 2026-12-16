@@ -336,6 +336,12 @@ def test_collab_page_token_for_editor_and_viewer(
             f"/api/workspaces/{workspace['id']}/members",
             json={"email": "collab-viewer@example.com", "role": "viewer"},
         )
+        viewer_invite = next(
+            item["id"]
+            for item in member.get("/api/invitations/inbox").json()["items"]
+            if item["workspace_id"] == workspace["id"]
+        )
+        assert member.post(f"/api/invitations/{viewer_invite}/accept").status_code == 200
         owner.put(
             f"/api/knowledge-bases/{workspace['default_kb_id']}/access",
             json={
@@ -1189,6 +1195,27 @@ def test_team_workspace_roles_and_member_management(settings):
             json={"email": "member@example.com", "role": "viewer"},
         )
         assert invite.status_code == 200
+        # 已注册成员也必须先收到邀请并主动接受，不能单方面直接加入。
+        assert invite.json()["status"] == "invited"
+        assert not any(
+            item["email"] == "member@example.com"
+            for item in owner.get(
+                f"/api/workspaces/{workspace['id']}/members"
+            ).json()["items"]
+        )
+        inbox = member.get("/api/invitations/inbox").json()["items"]
+        pending_id = next(
+            item["id"]
+            for item in inbox
+            if item["workspace_id"] == workspace["id"]
+        )
+        accepted = member.post(f"/api/invitations/{pending_id}/accept")
+        assert accepted.status_code == 200
+        sent = owner.get("/api/invitations/sent").json()["items"]
+        assert any(
+            item["id"] == pending_id and item["status"] == "accepted"
+            for item in sent
+        )
         overview = owner.get(f"/api/workspaces/{workspace['id']}/admin/overview")
         assert overview.status_code == 200
         assert overview.json()["members"] == 2
