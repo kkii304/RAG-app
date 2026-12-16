@@ -1,0 +1,38 @@
+{
+  "design": "同一被测系统（同 embedding / 检索参数 / 生成模型），只换知识源与题目；符合阶段 13 每次只改一个主要因素",
+  "caveat": "C 评分口径不同（v1 会话内逐题语义打分，v2 确定性证据覆盖映射），严格正确率绝对值不可直接比较；检索指标为程序客观计算，可直接比较。",
+  "retrieval": {
+    "full_evidence_recall_at_20": {
+      "v1": 0.9042,
+      "v2": 0.3417,
+      "delta": -0.5625
+    },
+    "hit_at_20": {
+      "v1": 0.9917,
+      "v2": 0.7042,
+      "delta": -0.2875
+    },
+    "ndcg_at_20": {
+      "v1": 0.7922,
+      "v2": 0.2405,
+      "delta": -0.5517
+    }
+  },
+  "answer_quality": {
+    "v1_core_strict_correct_rate": 0.9042,
+    "v2_core_strict_correct_rate": 0.1583,
+    "v1_blank_correct_refusal_rate": 1.0,
+    "v2_blank_correct_refusal_rate": 1.0,
+    "note": "答案质量跨轮比较受评分口径变化影响，仅作参考；检索指标才是干净的同系统对照。"
+  },
+  "difficulty_shift": {
+    "v1_multihop_share": 0.4,
+    "v2_multihop_share": 0.6,
+    "v1_cross_document_evidence_pairs": 0,
+    "v2_cross_document_evidence_pairs": 180,
+    "v1_documents": 1,
+    "v2_documents": 10,
+    "v1_chunks": 657,
+    "v2_chunks": 348
+  }
+}

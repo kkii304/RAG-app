@@ -1,0 +1,261 @@
+﻿id,group,split,task_type,subtype,verdict,category,ev_hits,ev_total,refusal,answer_chars,reason
+gold2-s001,core,test,single_doc_fact,gold2_single_chunk,incorrect,拒答错误（可答题误拒）,0,1,True,503,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-s002,core,dev,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,99,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s003,core,test,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,143,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s004,core,dev,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,109,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s005,core,dev,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,79,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s006,core,dev,single_doc_fact,gold2_single_chunk,incorrect,拒答错误（可答题误拒）,0,1,True,505,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-s007,core,test,single_doc_fact,gold2_single_chunk,incorrect,拒答错误（可答题误拒）,0,1,True,501,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-s008,core,test,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,182,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s009,core,test,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,286,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s010,core,dev,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,108,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s011,core,dev,single_doc_fact,gold2_single_chunk,incorrect,拒答错误（可答题误拒）,0,1,True,503,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-s012,core,dev,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,143,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s013,core,dev,single_doc_fact,gold2_single_chunk,incorrect,拒答错误（可答题误拒）,0,1,True,128,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-s014,core,test,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,258,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s015,core,dev,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,96,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s016,core,test,single_doc_fact,gold2_single_chunk,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,1,False,316,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-s017,core,test,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,337,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s018,core,test,single_doc_fact,gold2_single_chunk,incorrect,拒答错误（可答题误拒）,0,1,True,100,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-s019,core,dev,single_doc_fact,gold2_single_chunk,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,1,False,68,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-s020,core,dev,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,107,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s021,core,dev,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,88,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s022,core,test,single_doc_fact,gold2_single_chunk,incorrect,拒答错误（可答题误拒）,0,1,True,510,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-s023,core,test,single_doc_fact,gold2_single_chunk,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,1,False,129,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-s024,core,test,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,114,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s025,core,test,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,237,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s026,core,dev,single_doc_fact,gold2_single_chunk,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,1,False,157,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-s027,core,test,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,135,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s028,core,dev,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,105,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s029,core,dev,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,365,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s030,core,dev,single_doc_fact,gold2_single_chunk,incorrect,拒答错误（可答题误拒）,0,1,True,508,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-s031,core,test,single_doc_fact,gold2_single_chunk,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,1,False,98,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-s032,core,test,single_doc_fact,gold2_single_chunk,incorrect,拒答错误（可答题误拒）,0,1,True,472,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-s033,core,test,single_doc_fact,gold2_single_chunk,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,1,False,223,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-s034,core,dev,single_doc_fact,gold2_single_chunk,incorrect,拒答错误（可答题误拒）,0,1,True,202,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-s035,core,test,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,54,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s036,core,test,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,138,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s037,core,test,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,61,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s038,core,dev,single_doc_fact,gold2_single_chunk,incorrect,拒答错误（可答题误拒）,0,1,True,490,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-s039,core,test,single_doc_fact,gold2_single_chunk,incorrect,拒答错误（可答题误拒）,0,1,True,509,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-s040,core,test,single_doc_fact,gold2_single_chunk,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,1,False,322,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-s041,core,dev,single_doc_fact,gold2_single_chunk,incorrect,拒答错误（可答题误拒）,0,1,True,507,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-s042,core,dev,single_doc_fact,gold2_single_chunk,incorrect,拒答错误（可答题误拒）,0,1,True,104,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-s043,core,dev,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,121,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s044,core,test,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,568,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s045,core,dev,single_doc_fact,gold2_single_chunk,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,1,False,137,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-s046,core,test,single_doc_fact,gold2_single_chunk,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,1,False,170,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-s047,core,test,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,66,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s048,core,dev,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,120,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s049,core,dev,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,93,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s050,core,test,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,94,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s051,core,test,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,171,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s052,core,dev,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,157,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s053,core,dev,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,52,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s054,core,dev,single_doc_fact,gold2_single_chunk,incorrect,拒答错误（可答题误拒）,0,1,True,133,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-s055,core,test,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,105,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s056,core,dev,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,120,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s057,core,dev,single_doc_fact,gold2_single_chunk,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,1,False,105,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-s058,core,dev,single_doc_fact,gold2_single_chunk,correct,none,1,1,False,160,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-s059,core,test,single_doc_fact,gold2_single_chunk,incorrect,拒答错误（可答题误拒）,0,1,True,414,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-s060,core,dev,single_doc_fact,gold2_single_chunk,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,1,False,203,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m001,core,test,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,963,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m002,core,test,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,981,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m003,core,test,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,976,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m004,core,test,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,854,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m005,core,test,multihop,gold2_disambiguation,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,False,905,仅覆盖 1/2 条必需要点，判部分正确。
+gold2-m006,core,dev,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,854,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m007,core,test,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,955,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m008,core,test,multihop,gold2_disambiguation,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,False,1124,仅覆盖 1/2 条必需要点，判部分正确。
+gold2-m009,core,dev,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,852,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m010,core,dev,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,909,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m011,core,dev,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,854,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m012,core,dev,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,854,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m013,core,test,multihop,gold2_disambiguation,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,False,544,仅覆盖 1/2 条必需要点，判部分正确。
+gold2-m014,core,dev,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,526,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m015,core,test,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,538,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m016,core,dev,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,487,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m017,core,dev,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,519,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m018,core,test,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,622,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m019,core,test,multihop,gold2_disambiguation,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,False,692,仅覆盖 1/2 条必需要点，判部分正确。
+gold2-m020,core,test,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,568,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m021,core,test,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,760,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m022,core,dev,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,574,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m023,core,test,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,508,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m024,core,dev,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,558,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m025,core,test,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,574,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m026,core,test,multihop,gold2_disambiguation,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,False,692,仅覆盖 1/2 条必需要点，判部分正确。
+gold2-m027,core,dev,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,574,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m028,core,dev,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,508,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m029,core,test,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,692,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m030,core,dev,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,628,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m031,core,dev,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,652,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m032,core,test,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,681,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m033,core,test,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,681,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m034,core,test,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,756,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m035,core,dev,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,830,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m036,core,test,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,628,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m037,core,dev,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,692,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m038,core,dev,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,867,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m039,core,test,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,775,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m040,core,dev,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,881,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m041,core,test,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,878,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m042,core,test,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,840,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m043,core,dev,multihop,gold2_disambiguation,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,False,885,仅覆盖 1/2 条必需要点，判部分正确。
+gold2-m044,core,test,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,881,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m045,core,dev,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,881,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m046,core,dev,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,881,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m047,core,test,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,928,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m048,core,dev,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,829,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m049,core,dev,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,829,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m050,core,dev,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,870,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m051,core,test,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,908,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m052,core,dev,multihop,gold2_disambiguation,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,False,818,仅覆盖 1/2 条必需要点，判部分正确。
+gold2-m053,core,dev,multihop,gold2_disambiguation,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,False,818,仅覆盖 1/2 条必需要点，判部分正确。
+gold2-m054,core,dev,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,893,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m055,core,dev,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,864,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m056,core,dev,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,844,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m057,core,dev,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,793,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m058,core,test,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,845,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m059,core,dev,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,872,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m060,core,dev,multihop,gold2_disambiguation,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,837,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m061,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,504,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m062,core,test,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,True,232,仅覆盖 1/2 条必需要点，判部分正确。其中部分子问题被误判为知识源无法回答。
+gold2-m063,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,263,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m064,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,518,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m065,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,188,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m066,core,dev,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,False,314,仅覆盖 1/2 条必需要点，判部分正确。
+gold2-m067,core,test,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,False,436,仅覆盖 1/2 条必需要点，判部分正确。
+gold2-m068,core,dev,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,True,239,仅覆盖 1/2 条必需要点，判部分正确。其中部分子问题被误判为知识源无法回答。
+gold2-m069,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,505,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m070,core,dev,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,True,198,仅覆盖 1/2 条必需要点，判部分正确。其中部分子问题被误判为知识源无法回答。
+gold2-m071,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,169,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m072,core,test,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,True,172,仅覆盖 1/2 条必需要点，判部分正确。其中部分子问题被误判为知识源无法回答。
+gold2-m073,core,dev,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,True,174,仅覆盖 1/2 条必需要点，判部分正确。其中部分子问题被误判为知识源无法回答。
+gold2-m074,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,517,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m075,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,225,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m076,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,506,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m077,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,214,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m078,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,551,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m079,core,dev,multihop,gold2_cross_document,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,522,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m080,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,522,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m081,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,145,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m082,core,dev,multihop,gold2_cross_document,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,673,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m083,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,583,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m084,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,527,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m085,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,435,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m086,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,501,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m087,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,525,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m088,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,138,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m089,core,test,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,True,258,仅覆盖 1/2 条必需要点，判部分正确。其中部分子问题被误判为知识源无法回答。
+gold2-m090,core,dev,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,False,205,仅覆盖 1/2 条必需要点，判部分正确。
+gold2-m091,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,578,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m092,core,test,multihop,gold2_cross_document,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,366,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m093,core,test,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,False,310,仅覆盖 1/2 条必需要点，判部分正确。
+gold2-m094,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,532,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m095,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,505,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m096,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,584,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m097,core,dev,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,False,147,仅覆盖 1/2 条必需要点，判部分正确。
+gold2-m098,core,dev,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,False,690,仅覆盖 1/2 条必需要点，判部分正确。
+gold2-m099,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,237,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m100,core,dev,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,False,261,仅覆盖 1/2 条必需要点，判部分正确。
+gold2-m101,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,527,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m102,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,555,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m103,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,527,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m104,core,test,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,True,296,仅覆盖 1/2 条必需要点，判部分正确。其中部分子问题被误判为知识源无法回答。
+gold2-m105,core,test,multihop,gold2_cross_document,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,403,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m106,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,549,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m107,core,test,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,True,175,仅覆盖 1/2 条必需要点，判部分正确。其中部分子问题被误判为知识源无法回答。
+gold2-m108,core,test,multihop,gold2_cross_document,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,243,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m109,core,test,multihop,gold2_cross_document,correct,none,2,2,False,228,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-m110,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,214,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m111,core,test,multihop,gold2_cross_document,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,610,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m112,core,test,multihop,gold2_cross_document,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,325,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m113,core,test,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,True,169,仅覆盖 1/2 条必需要点，判部分正确。其中部分子问题被误判为知识源无法回答。
+gold2-m114,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,531,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m115,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,525,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m116,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,518,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m117,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,515,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m118,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,207,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m119,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,221,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m120,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,141,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m121,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,551,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m122,core,dev,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,True,303,仅覆盖 1/2 条必需要点，判部分正确。其中部分子问题被误判为知识源无法回答。
+gold2-m123,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,261,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m124,core,dev,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,False,331,仅覆盖 1/2 条必需要点，判部分正确。
+gold2-m125,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,582,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m126,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,540,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m127,core,test,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,False,439,仅覆盖 1/2 条必需要点，判部分正确。
+gold2-m128,core,dev,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,True,197,仅覆盖 1/2 条必需要点，判部分正确。其中部分子问题被误判为知识源无法回答。
+gold2-m129,core,dev,multihop,gold2_cross_document,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,295,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-m130,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,505,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m131,core,dev,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,True,185,仅覆盖 1/2 条必需要点，判部分正确。其中部分子问题被误判为知识源无法回答。
+gold2-m132,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,545,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m133,core,test,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,False,106,仅覆盖 1/2 条必需要点，判部分正确。
+gold2-m134,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,178,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m135,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,504,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m136,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,505,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m137,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,202,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m138,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,519,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m139,core,test,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,True,282,仅覆盖 1/2 条必需要点，判部分正确。其中部分子问题被误判为知识源无法回答。
+gold2-m140,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,503,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m141,core,test,multihop,gold2_cross_document,correct,none,2,2,True,449,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-m142,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,189,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m143,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,277,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m144,core,dev,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,True,157,仅覆盖 1/2 条必需要点，判部分正确。其中部分子问题被误判为知识源无法回答。
+gold2-m145,core,test,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,True,144,仅覆盖 1/2 条必需要点，判部分正确。其中部分子问题被误判为知识源无法回答。
+gold2-m146,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,554,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m147,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,515,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m148,core,test,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,False,423,仅覆盖 1/2 条必需要点，判部分正确。
+gold2-m149,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,245,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m150,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,555,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m151,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,502,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m152,core,test,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,True,280,仅覆盖 1/2 条必需要点，判部分正确。其中部分子问题被误判为知识源无法回答。
+gold2-m153,core,test,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,True,273,仅覆盖 1/2 条必需要点，判部分正确。其中部分子问题被误判为知识源无法回答。
+gold2-m154,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,215,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m155,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,525,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m156,core,dev,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,True,147,仅覆盖 1/2 条必需要点，判部分正确。其中部分子问题被误判为知识源无法回答。
+gold2-m157,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,212,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m158,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,436,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m159,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,260,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m160,core,dev,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,False,146,仅覆盖 1/2 条必需要点，判部分正确。
+gold2-m161,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,178,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m162,core,test,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,True,236,仅覆盖 1/2 条必需要点，判部分正确。其中部分子问题被误判为知识源无法回答。
+gold2-m163,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,172,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m164,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,170,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m165,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,504,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m166,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,522,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m167,core,dev,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,False,190,仅覆盖 1/2 条必需要点，判部分正确。
+gold2-m168,core,test,multihop,gold2_cross_document,correct,none,2,2,False,228,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-m169,core,dev,multihop,gold2_cross_document,correct,none,2,2,False,204,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-m170,core,test,multihop,gold2_cross_document,correct,none,2,2,False,239,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-m171,core,test,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,True,186,仅覆盖 1/2 条必需要点，判部分正确。其中部分子问题被误判为知识源无法回答。
+gold2-m172,core,test,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,True,185,仅覆盖 1/2 条必需要点，判部分正确。其中部分子问题被误判为知识源无法回答。
+gold2-m173,core,dev,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,True,504,仅覆盖 1/2 条必需要点，判部分正确。其中部分子问题被误判为知识源无法回答。
+gold2-m174,core,dev,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,False,284,仅覆盖 1/2 条必需要点，判部分正确。
+gold2-m175,core,dev,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,505,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m176,core,dev,multihop,gold2_cross_document,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,False,288,仅覆盖 1/2 条必需要点，判部分正确。
+gold2-m177,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,262,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m178,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,186,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m179,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,553,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-m180,core,test,multihop,gold2_cross_document,incorrect,拒答错误（可答题误拒）,0,2,True,266,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-var-001,variant,dev,multihop,spoken_variant,incorrect,拒答错误（可答题误拒）,0,2,True,496,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-var-002,variant,dev,multihop,spoken_variant,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,160,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-var-003,variant,dev,multihop,spoken_variant,incorrect,拒答错误（可答题误拒）,0,2,True,458,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-var-004,variant,dev,multihop,spoken_variant,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,False,102,仅覆盖 1/2 条必需要点，判部分正确。
+gold2-var-005,variant,dev,multihop,spoken_variant,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,438,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-var-006,variant,dev,multihop,spoken_variant,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,792,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-var-007,variant,dev,multihop,spoken_variant,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,False,141,仅覆盖 1/2 条必需要点，判部分正确。
+gold2-var-008,variant,dev,multihop,spoken_variant,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,710,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-var-009,variant,dev,single_doc_fact,spoken_variant,correct,none,1,1,False,221,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-var-010,variant,dev,multihop,spoken_variant,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,320,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-var-011,variant,dev,multihop,spoken_variant,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,565,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-var-012,variant,dev,multihop,spoken_variant,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,False,108,仅覆盖 1/2 条必需要点，判部分正确。
+gold2-var-013,variant,dev,multihop,spoken_variant,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,378,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-var-014,variant,dev,single_doc_fact,spoken_variant,incorrect,拒答错误（可答题误拒）,0,1,True,506,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-var-015,variant,dev,multihop,spoken_variant,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,1036,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-var-016,variant,dev,multihop,spoken_variant,incorrect,召回/排序失败（答案未覆盖任何必需要点）,0,2,False,605,给出了回答但未覆盖任何必需要点，判为错误。
+gold2-var-017,variant,dev,single_doc_fact,spoken_variant,correct,none,1,1,False,814,必需要点全部覆盖且与标准答案一致，引用支持，判正确。
+gold2-var-018,variant,dev,multihop,spoken_variant,partially_correct,上下文覆盖不足（部分必需要点缺失）,1,2,False,176,仅覆盖 1/2 条必需要点，判部分正确。
+gold2-var-019,variant,dev,multihop,spoken_variant,incorrect,拒答错误（可答题误拒）,0,2,True,181,证据本可回答，系统却拒答，核心结论缺失，判为错误。
+gold2-var-020,variant,dev,single_doc_fact,spoken_variant,incorrect,拒答错误（可答题误拒）,0,1,True,481,证据本可回答，系统却拒答，核心结论缺失，判为错误。

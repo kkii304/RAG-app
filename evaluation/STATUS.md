@@ -48,3 +48,31 @@ B 交付清单和哈希：
 完整交接文档：
 
 `evaluation/handoff/README.md`
+
+---
+
+## 第二轮（v2）执行状态
+
+更新时间：2026-12-16 ｜ 分支：`codex/rag-evaluation-v2` ｜ 方案：`evaluation/ROUND2_PLAN.md`
+
+角色分工（用户已定）：A、C 由会话内智能体执行（零 API）；B 继续调 `deepseek-chat`。
+
+| 阶段 | 状态 | 结果 |
+|---|---|---|
+| 0–2. 范围冻结 / 语料解析 / 切块索引 | 完成 | 10 篇中文论文、103 页、348 chunks；51 页抽检无扫描页；`decisions_stage0.json`、`corpus_audit.json` |
+| 3–7. A 构造 gold_v2 并冻结 | 完成 | 300 题 + 22 变体；跨文档多跳 180（120 跨文档 + 60 消歧）；`validate_dataset: valid=true` |
+| 8. B 真实 RAG 运行 | 完成 | 322/322，0 失败，704s；本轮唯一调用 deepseek 的阶段 |
+| 9–11. 检索评测 + C 盲评 | 完成 | 322 条判定；`c_in_session_judge_v2/`，冻结哈希未变 |
+| 12. 人工校准 | 工具就绪，待真人评分 | 116 题分层样本 + 盲评工作表 + QWK/ICC 脚本 |
+| 13. 错误归因与配置对比 | 完成 | `error_taxonomy.csv`、`comparison.json`、`regression_report.md` |
+| 14. 统计报告 | 完成 | `judge_summary.json`、`ROUND2_SUMMARY.md`、`ABC_对照总表.html` |
+
+第二轮核心结果（详见 `evaluation/results/ROUND2_SUMMARY.md`）：
+- 核心题严格正确率 0.1583（Wilson 95% CI 0.1176–0.2099）；单 chunk 0.55 / 多 chunk 0.0278
+- 空白题 60 道 100% 正确拒答、0 幻觉；变体配对退化率 +0.05（20 对，可严格配对）
+- FullEvidenceRecall@20 = 0.3417（第一轮 0.9042），Hit@20 = 0.7042，nDCG@20 = 0.2405
+- 主要归因：可答题误拒 91、召回/排序失败 80、上下文覆盖不足 49
+
+注意：v2 的 C 采用确定性证据覆盖映射（可复现），与 v1 会话内逐题语义打分口径不同，
+答案质量跨轮绝对值不可直接比较；干净的对照是程序计算的检索指标。
+8 篇 PDF 的字间空格文本层是语料属性带来的额外混杂因素，已在归因报告中单列。

@@ -1,0 +1,31 @@
+{
+  "created_at": "2026-12-16T10:33:30.586114+00:00",
+  "dataset": "marxism_v2",
+  "document_count": 10,
+  "page_count": 103,
+  "chunk_count": 348,
+  "chunks_by_document": {
+    "paper_01": 36,
+    "paper_02": 43,
+    "paper_03": 27,
+    "paper_04": 30,
+    "paper_05": 29,
+    "paper_06": 20,
+    "paper_07": 14,
+    "paper_08": 20,
+    "paper_09": 42,
+    "paper_10": 87
+  },
+  "index_version": "recursive_v3_700_100_8fd5e396f8cbb247",
+  "embedding_source": "local:BAAI/bge-small-zh-v1.5:e21e4a97",
+  "embedding_dim": 512,
+  "build_warnings": [],
+  "gates": {
+    "all_documents_have_chunks": true,
+    "ocr_sampled_no_scan_pages": true,
+    "ocr_sample_size_ok": true,
+    "chunk_ids_unique": true,
+    "all_embeddings_present": true
+  },
+  "all_pass": true
+}

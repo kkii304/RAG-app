@@ -1,0 +1,53 @@
+{
+  "phase": "C-v2",
+  "validated_at": "2026-12-16T10:59:40.408202+00:00",
+  "hash_checks": {
+    "gold_v2": {
+      "expected": "e146907c19fa195330e5b2544bdf0b330ae2c25c1e8489848aff5e0c2822d3cc",
+      "actual": "e146907c19fa195330e5b2544bdf0b330ae2c25c1e8489848aff5e0c2822d3cc",
+      "pass": true
+    },
+    "variants": {
+      "expected": "7535d8a7ebe3c52025c19580cb15ac810046e83cdb0d6d5026b81761f10b5032",
+      "actual": "7535d8a7ebe3c52025c19580cb15ac810046e83cdb0d6d5026b81761f10b5032",
+      "pass": true
+    },
+    "rag_outputs": {
+      "expected": "3ac1854c0783a83cabd0a4e7cdce333a91b829aa377e256605fcc49b61256d77",
+      "actual": "3ac1854c0783a83cabd0a4e7cdce333a91b829aa377e256605fcc49b61256d77",
+      "pass": true
+    }
+  },
+  "count_checks": {
+    "gold_v2": {
+      "expected": 300,
+      "actual": 300,
+      "pass": true
+    },
+    "variants": {
+      "expected": 22,
+      "actual": 22,
+      "pass": true
+    },
+    "rag_outputs": {
+      "expected": 322,
+      "actual": 322,
+      "pass": true
+    }
+  },
+  "id_checks": {
+    "all_ids_have_output": true,
+    "missing_output_ids": [],
+    "extra_output_ids": []
+  },
+  "group_counts": {
+    "answerable_core": 240,
+    "blank_core": 60,
+    "variants": 22
+  },
+  "isolation": {
+    "no_b_model_identity_in_packets": true,
+    "note": "blind packets 剥离 model/prompt/temperature/检索配置名/配置哈希/版本标签；B 未重跑，gold 与 B 输出未修改"
+  },
+  "all_pass": true
+}

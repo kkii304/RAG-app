@@ -54,9 +54,16 @@ def main() -> int:
     parser.add_argument("--run-id", default="gold_v1_b")
     parser.add_argument("--top-k", type=int, default=20)
     parser.add_argument(
+        "--dataset-dir",
+        type=Path,
+        default=DATASET_DIR,
+        help="数据集目录（默认 marxism_v1；第二轮用 marxism_v2）",
+    )
+    parser.add_argument(
         "--questions",
         type=Path,
-        default=DATASET_DIR / "questions_blind_all.jsonl",
+        default=None,
+        help="盲化问题清单；默认取 dataset-dir/questions_blind_all.jsonl",
     )
     args = parser.parse_args()
 
@@ -70,11 +77,13 @@ def main() -> int:
         args.workspace_id,
     )
     settings = replace(settings, llm_timeout_seconds=180)
-    manifest = load_json(DATASET_DIR / "dataset.json")
-    documents = load_jsonl(DATASET_DIR / manifest["corpus_manifest"])
-    questions = load_jsonl(args.questions)
+    ds_dir = args.dataset_dir
+    questions_path = args.questions or (ds_dir / "questions_blind_all.jsonl")
+    manifest = load_json(ds_dir / "dataset.json")
+    documents = load_jsonl(ds_dir / manifest["corpus_manifest"])
+    questions = load_jsonl(questions_path)
     chunks, warnings = build_chunks(
-        dataset_dir=DATASET_DIR,
+        dataset_dir=ds_dir,
         manifest=manifest,
         documents=documents,
         settings=settings,

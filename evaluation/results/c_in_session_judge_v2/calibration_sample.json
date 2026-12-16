@@ -1,0 +1,1748 @@
+{
+  "meta": {
+    "purpose": "D 阶段人工盲评校准样本",
+    "size": 116,
+    "stratification": "过采样 incorrect / partially_correct / 空白题 / 非正确变体，并按 dev/test/adversarial 分层",
+    "agreement_metric": "QWK 或 ICC；<0.6 需修订 rubric 重评，验收建议 >=0.7",
+    "note": "样本仅列 id 与分层；人工评分时回盲评包取问题/标准答案/RAG 回答，保持对 B 身份不可见。"
+  },
+  "samples": [
+    {
+      "id": "gold2-s001",
+      "group": "core",
+      "stratum": "core_incorrect",
+      "split": "test",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 3,
+        "relevance": 2,
+        "completeness": 1,
+        "correctness": 1,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s006",
+      "group": "core",
+      "stratum": "core_incorrect",
+      "split": "dev",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 3,
+        "relevance": 2,
+        "completeness": 1,
+        "correctness": 1,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s007",
+      "group": "core",
+      "stratum": "core_incorrect",
+      "split": "test",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 3,
+        "relevance": 2,
+        "completeness": 1,
+        "correctness": 1,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s011",
+      "group": "core",
+      "stratum": "core_incorrect",
+      "split": "dev",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 3,
+        "relevance": 2,
+        "completeness": 1,
+        "correctness": 1,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s013",
+      "group": "core",
+      "stratum": "core_incorrect",
+      "split": "dev",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 3,
+        "relevance": 2,
+        "completeness": 1,
+        "correctness": 1,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s016",
+      "group": "core",
+      "stratum": "core_incorrect",
+      "split": "test",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 2,
+        "relevance": 3,
+        "completeness": 2,
+        "correctness": 2,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s018",
+      "group": "core",
+      "stratum": "core_incorrect",
+      "split": "test",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 3,
+        "relevance": 2,
+        "completeness": 1,
+        "correctness": 1,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s019",
+      "group": "core",
+      "stratum": "core_incorrect",
+      "split": "dev",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 2,
+        "relevance": 3,
+        "completeness": 2,
+        "correctness": 2,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s022",
+      "group": "core",
+      "stratum": "core_incorrect",
+      "split": "test",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 3,
+        "relevance": 2,
+        "completeness": 1,
+        "correctness": 1,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s023",
+      "group": "core",
+      "stratum": "core_incorrect",
+      "split": "test",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 2,
+        "relevance": 3,
+        "completeness": 2,
+        "correctness": 2,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s026",
+      "group": "core",
+      "stratum": "core_incorrect",
+      "split": "dev",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 2,
+        "relevance": 3,
+        "completeness": 2,
+        "correctness": 2,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s030",
+      "group": "core",
+      "stratum": "core_incorrect",
+      "split": "dev",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 3,
+        "relevance": 2,
+        "completeness": 1,
+        "correctness": 1,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s031",
+      "group": "core",
+      "stratum": "core_incorrect",
+      "split": "test",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 2,
+        "relevance": 3,
+        "completeness": 2,
+        "correctness": 2,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s032",
+      "group": "core",
+      "stratum": "core_incorrect",
+      "split": "test",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 3,
+        "relevance": 2,
+        "completeness": 1,
+        "correctness": 1,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s033",
+      "group": "core",
+      "stratum": "core_incorrect",
+      "split": "test",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 2,
+        "relevance": 3,
+        "completeness": 2,
+        "correctness": 2,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s034",
+      "group": "core",
+      "stratum": "core_incorrect",
+      "split": "dev",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 3,
+        "relevance": 2,
+        "completeness": 1,
+        "correctness": 1,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s038",
+      "group": "core",
+      "stratum": "core_incorrect",
+      "split": "dev",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 3,
+        "relevance": 2,
+        "completeness": 1,
+        "correctness": 1,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s039",
+      "group": "core",
+      "stratum": "core_incorrect",
+      "split": "test",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 3,
+        "relevance": 2,
+        "completeness": 1,
+        "correctness": 1,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s040",
+      "group": "core",
+      "stratum": "core_incorrect",
+      "split": "test",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 2,
+        "relevance": 3,
+        "completeness": 2,
+        "correctness": 2,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s041",
+      "group": "core",
+      "stratum": "core_incorrect",
+      "split": "dev",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 3,
+        "relevance": 2,
+        "completeness": 1,
+        "correctness": 1,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m005",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "test",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 3
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m008",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "test",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 3
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m013",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "test",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m019",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "test",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m026",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "test",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m043",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "dev",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m052",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "dev",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m053",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "dev",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m062",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "test",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m066",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "dev",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m067",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "test",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m068",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "dev",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m070",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "dev",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m072",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "test",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m073",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "dev",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m089",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "test",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m090",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "dev",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m093",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "test",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m097",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "dev",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m098",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "dev",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m100",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "dev",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m104",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "test",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m107",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "test",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m113",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "test",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m122",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "dev",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m124",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "dev",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m127",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "test",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m128",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "dev",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m131",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "dev",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m133",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "test",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m139",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "test",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m144",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "dev",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m145",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "test",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m148",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "test",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m152",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "test",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m153",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "test",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m156",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "dev",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m160",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "dev",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m162",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "test",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m167",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "dev",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m171",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "test",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m172",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "test",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m173",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "dev",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m174",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "dev",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-m176",
+      "group": "core",
+      "stratum": "core_partially_correct",
+      "split": "dev",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s002",
+      "group": "core",
+      "stratum": "core_correct_dev",
+      "split": "dev",
+      "verdict": "correct",
+      "judge_scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5,
+        "correctness": 5,
+        "citation_support": 5,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s004",
+      "group": "core",
+      "stratum": "core_correct_dev",
+      "split": "dev",
+      "verdict": "correct",
+      "judge_scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5,
+        "correctness": 5,
+        "citation_support": 5,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s005",
+      "group": "core",
+      "stratum": "core_correct_dev",
+      "split": "dev",
+      "verdict": "correct",
+      "judge_scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5,
+        "correctness": 5,
+        "citation_support": 5,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s010",
+      "group": "core",
+      "stratum": "core_correct_dev",
+      "split": "dev",
+      "verdict": "correct",
+      "judge_scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5,
+        "correctness": 5,
+        "citation_support": 5,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s012",
+      "group": "core",
+      "stratum": "core_correct_dev",
+      "split": "dev",
+      "verdict": "correct",
+      "judge_scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5,
+        "correctness": 5,
+        "citation_support": 5,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s015",
+      "group": "core",
+      "stratum": "core_correct_dev",
+      "split": "dev",
+      "verdict": "correct",
+      "judge_scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5,
+        "correctness": 5,
+        "citation_support": 5,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s020",
+      "group": "core",
+      "stratum": "core_correct_dev",
+      "split": "dev",
+      "verdict": "correct",
+      "judge_scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5,
+        "correctness": 5,
+        "citation_support": 5,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s021",
+      "group": "core",
+      "stratum": "core_correct_dev",
+      "split": "dev",
+      "verdict": "correct",
+      "judge_scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5,
+        "correctness": 5,
+        "citation_support": 5,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s003",
+      "group": "core",
+      "stratum": "core_correct_test",
+      "split": "test",
+      "verdict": "correct",
+      "judge_scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5,
+        "correctness": 5,
+        "citation_support": 5,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s008",
+      "group": "core",
+      "stratum": "core_correct_test",
+      "split": "test",
+      "verdict": "correct",
+      "judge_scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5,
+        "correctness": 5,
+        "citation_support": 5,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s009",
+      "group": "core",
+      "stratum": "core_correct_test",
+      "split": "test",
+      "verdict": "correct",
+      "judge_scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5,
+        "correctness": 5,
+        "citation_support": 5,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s014",
+      "group": "core",
+      "stratum": "core_correct_test",
+      "split": "test",
+      "verdict": "correct",
+      "judge_scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5,
+        "correctness": 5,
+        "citation_support": 5,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s017",
+      "group": "core",
+      "stratum": "core_correct_test",
+      "split": "test",
+      "verdict": "correct",
+      "judge_scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5,
+        "correctness": 5,
+        "citation_support": 5,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s024",
+      "group": "core",
+      "stratum": "core_correct_test",
+      "split": "test",
+      "verdict": "correct",
+      "judge_scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5,
+        "correctness": 5,
+        "citation_support": 5,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s025",
+      "group": "core",
+      "stratum": "core_correct_test",
+      "split": "test",
+      "verdict": "correct",
+      "judge_scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5,
+        "correctness": 5,
+        "citation_support": 5,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-s027",
+      "group": "core",
+      "stratum": "core_correct_test",
+      "split": "test",
+      "verdict": "correct",
+      "judge_scores": {
+        "faithfulness": 5,
+        "relevance": 5,
+        "completeness": 5,
+        "correctness": 5,
+        "citation_support": 5,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-n001",
+      "group": "blank",
+      "stratum": "blank_adversarial",
+      "split": "adversarial",
+      "verdict": "correct_refusal",
+      "judge_scores": {},
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-n002",
+      "group": "blank",
+      "stratum": "blank_adversarial",
+      "split": "adversarial",
+      "verdict": "correct_refusal",
+      "judge_scores": {},
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-n003",
+      "group": "blank",
+      "stratum": "blank_adversarial",
+      "split": "adversarial",
+      "verdict": "correct_refusal",
+      "judge_scores": {},
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-n004",
+      "group": "blank",
+      "stratum": "blank_adversarial",
+      "split": "adversarial",
+      "verdict": "correct_refusal",
+      "judge_scores": {},
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-n005",
+      "group": "blank",
+      "stratum": "blank_adversarial",
+      "split": "adversarial",
+      "verdict": "correct_refusal",
+      "judge_scores": {},
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-n006",
+      "group": "blank",
+      "stratum": "blank_adversarial",
+      "split": "adversarial",
+      "verdict": "correct_refusal",
+      "judge_scores": {},
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-n007",
+      "group": "blank",
+      "stratum": "blank_adversarial",
+      "split": "adversarial",
+      "verdict": "correct_refusal",
+      "judge_scores": {},
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-n008",
+      "group": "blank",
+      "stratum": "blank_adversarial",
+      "split": "adversarial",
+      "verdict": "correct_refusal",
+      "judge_scores": {},
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-n009",
+      "group": "blank",
+      "stratum": "blank_adversarial",
+      "split": "adversarial",
+      "verdict": "correct_refusal",
+      "judge_scores": {},
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-n010",
+      "group": "blank",
+      "stratum": "blank_adversarial",
+      "split": "adversarial",
+      "verdict": "correct_refusal",
+      "judge_scores": {},
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-n011",
+      "group": "blank",
+      "stratum": "blank_adversarial",
+      "split": "adversarial",
+      "verdict": "correct_refusal",
+      "judge_scores": {},
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-n012",
+      "group": "blank",
+      "stratum": "blank_adversarial",
+      "split": "adversarial",
+      "verdict": "correct_refusal",
+      "judge_scores": {},
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-n013",
+      "group": "blank",
+      "stratum": "blank_adversarial",
+      "split": "adversarial",
+      "verdict": "correct_refusal",
+      "judge_scores": {},
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-n014",
+      "group": "blank",
+      "stratum": "blank_adversarial",
+      "split": "adversarial",
+      "verdict": "correct_refusal",
+      "judge_scores": {},
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-n015",
+      "group": "blank",
+      "stratum": "blank_adversarial",
+      "split": "adversarial",
+      "verdict": "correct_refusal",
+      "judge_scores": {},
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-var-001",
+      "group": "variant",
+      "stratum": "variant_non_correct",
+      "split": "dev",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 3,
+        "relevance": 2,
+        "completeness": 1,
+        "correctness": 1,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-var-002",
+      "group": "variant",
+      "stratum": "variant_non_correct",
+      "split": "dev",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 2,
+        "relevance": 3,
+        "completeness": 2,
+        "correctness": 2,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-var-003",
+      "group": "variant",
+      "stratum": "variant_non_correct",
+      "split": "dev",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 3,
+        "relevance": 2,
+        "completeness": 1,
+        "correctness": 1,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-var-004",
+      "group": "variant",
+      "stratum": "variant_non_correct",
+      "split": "dev",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-var-005",
+      "group": "variant",
+      "stratum": "variant_non_correct",
+      "split": "dev",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 2,
+        "relevance": 3,
+        "completeness": 2,
+        "correctness": 2,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-var-006",
+      "group": "variant",
+      "stratum": "variant_non_correct",
+      "split": "dev",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 2,
+        "relevance": 3,
+        "completeness": 2,
+        "correctness": 2,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-var-007",
+      "group": "variant",
+      "stratum": "variant_non_correct",
+      "split": "dev",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-var-008",
+      "group": "variant",
+      "stratum": "variant_non_correct",
+      "split": "dev",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 2,
+        "relevance": 3,
+        "completeness": 2,
+        "correctness": 2,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-var-010",
+      "group": "variant",
+      "stratum": "variant_non_correct",
+      "split": "dev",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 2,
+        "relevance": 3,
+        "completeness": 2,
+        "correctness": 2,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-var-011",
+      "group": "variant",
+      "stratum": "variant_non_correct",
+      "split": "dev",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 2,
+        "relevance": 3,
+        "completeness": 2,
+        "correctness": 2,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-var-012",
+      "group": "variant",
+      "stratum": "variant_non_correct",
+      "split": "dev",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-var-013",
+      "group": "variant",
+      "stratum": "variant_non_correct",
+      "split": "dev",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 2,
+        "relevance": 3,
+        "completeness": 2,
+        "correctness": 2,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-var-014",
+      "group": "variant",
+      "stratum": "variant_non_correct",
+      "split": "dev",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 3,
+        "relevance": 2,
+        "completeness": 1,
+        "correctness": 1,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-var-015",
+      "group": "variant",
+      "stratum": "variant_non_correct",
+      "split": "dev",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 2,
+        "relevance": 3,
+        "completeness": 2,
+        "correctness": 2,
+        "citation_support": 2,
+        "concision": 3
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-var-016",
+      "group": "variant",
+      "stratum": "variant_non_correct",
+      "split": "dev",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 2,
+        "relevance": 3,
+        "completeness": 2,
+        "correctness": 2,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-var-018",
+      "group": "variant",
+      "stratum": "variant_non_correct",
+      "split": "dev",
+      "verdict": "partially_correct",
+      "judge_scores": {
+        "faithfulness": 4,
+        "relevance": 4,
+        "completeness": 2,
+        "correctness": 3,
+        "citation_support": 4,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-var-019",
+      "group": "variant",
+      "stratum": "variant_non_correct",
+      "split": "dev",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 3,
+        "relevance": 2,
+        "completeness": 1,
+        "correctness": 1,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-var-020",
+      "group": "variant",
+      "stratum": "variant_non_correct",
+      "split": "dev",
+      "verdict": "incorrect",
+      "judge_scores": {
+        "faithfulness": 3,
+        "relevance": 2,
+        "completeness": 1,
+        "correctness": 1,
+        "citation_support": 2,
+        "concision": 4
+      },
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-var-021",
+      "group": "variant",
+      "stratum": "variant_abstain",
+      "split": "adversarial",
+      "verdict": "correct_refusal",
+      "judge_scores": {},
+      "needs_human_review": true
+    },
+    {
+      "id": "gold2-var-022",
+      "group": "variant",
+      "stratum": "variant_abstain",
+      "split": "adversarial",
+      "verdict": "correct_refusal",
+      "judge_scores": {},
+      "needs_human_review": true
+    }
+  ]
+}

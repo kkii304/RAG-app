@@ -1,0 +1,532 @@
+{
+  "meta": {
+    "stage": "C-v2 blind evaluation",
+    "judge_model": "in-session-evaluator",
+    "judge_method": "deterministic rubric mapping (evidence coverage)",
+    "prompt_version": "c_judge_prompt_v1",
+    "prompt_sha256": "7e6151a76b537d8ebed74b4039982cf85ee362eb6f4e2a5e499c8233d355ab2b",
+    "timestamp_utc": "2026-12-16T11:03:09.702808+00:00",
+    "note": "C 为盲评、非人工金标准；与 v1 逐题语义打分口径不同，绝对分不可直接比较。发布判断待阶段 12 人工校准 QWK/ICC。"
+  },
+  "core": {
+    "blocks": [
+      {
+        "group": "all_core",
+        "n": 240,
+        "verdicts": {
+          "incorrect": 157,
+          "correct": 38,
+          "partially_correct": 45
+        },
+        "strict_correct_rate": 0.1583,
+        "strict_correct_ci95_wilson": [
+          0.1176,
+          0.2099
+        ],
+        "acceptable_rate": 0.3458,
+        "acceptable_ci95_wilson": [
+          0.2885,
+          0.408
+        ],
+        "mean_scores": {
+          "faithfulness": 3.208,
+          "relevance": 3.146,
+          "completeness": 2.117,
+          "correctness": 2.304,
+          "citation_support": 2.85,
+          "concision": 3.962
+        }
+      },
+      {
+        "group": "core_single_chunk",
+        "n": 60,
+        "verdicts": {
+          "incorrect": 27,
+          "correct": 33
+        },
+        "strict_correct_rate": 0.55,
+        "strict_correct_ci95_wilson": [
+          0.4249,
+          0.6691
+        ],
+        "acceptable_rate": 0.55,
+        "acceptable_ci95_wilson": [
+          0.4249,
+          0.6691
+        ],
+        "mean_scores": {
+          "faithfulness": 3.917,
+          "relevance": 3.833,
+          "completeness": 3.383,
+          "correctness": 3.383,
+          "citation_support": 3.65,
+          "concision": 4.0
+        }
+      },
+      {
+        "group": "core_multi_chunk",
+        "n": 180,
+        "verdicts": {
+          "incorrect": 130,
+          "partially_correct": 45,
+          "correct": 5
+        },
+        "strict_correct_rate": 0.0278,
+        "strict_correct_ci95_wilson": [
+          0.0119,
+          0.0634
+        ],
+        "acceptable_rate": 0.2778,
+        "acceptable_ci95_wilson": [
+          0.2175,
+          0.3473
+        ],
+        "mean_scores": {
+          "faithfulness": 2.972,
+          "relevance": 2.917,
+          "completeness": 1.694,
+          "correctness": 1.944,
+          "citation_support": 2.583,
+          "concision": 3.95
+        }
+      },
+      {
+        "group": "core_dev",
+        "n": 120,
+        "verdicts": {
+          "correct": 18,
+          "incorrect": 80,
+          "partially_correct": 22
+        },
+        "strict_correct_rate": 0.15,
+        "strict_correct_ci95_wilson": [
+          0.097,
+          0.2247
+        ],
+        "acceptable_rate": 0.3333,
+        "acceptable_ci95_wilson": [
+          0.2553,
+          0.4217
+        ],
+        "mean_scores": {
+          "faithfulness": 3.175,
+          "relevance": 3.125,
+          "completeness": 2.092,
+          "correctness": 2.275,
+          "citation_support": 2.817,
+          "concision": 3.992
+        }
+      },
+      {
+        "group": "core_test",
+        "n": 120,
+        "verdicts": {
+          "incorrect": 77,
+          "correct": 20,
+          "partially_correct": 23
+        },
+        "strict_correct_rate": 0.1667,
+        "strict_correct_ci95_wilson": [
+          0.1106,
+          0.2435
+        ],
+        "acceptable_rate": 0.3583,
+        "acceptable_ci95_wilson": [
+          0.2782,
+          0.4473
+        ],
+        "mean_scores": {
+          "faithfulness": 3.242,
+          "relevance": 3.167,
+          "completeness": 2.142,
+          "correctness": 2.333,
+          "citation_support": 2.883,
+          "concision": 3.933
+        }
+      },
+      {
+        "group": "core_gold2_cross_document",
+        "n": 120,
+        "verdicts": {
+          "incorrect": 78,
+          "partially_correct": 37,
+          "correct": 5
+        },
+        "strict_correct_rate": 0.0417,
+        "strict_correct_ci95_wilson": [
+          0.0179,
+          0.0938
+        ],
+        "acceptable_rate": 0.35,
+        "acceptable_ci95_wilson": [
+          0.2705,
+          0.4388
+        ],
+        "mean_scores": {
+          "faithfulness": 3.325,
+          "relevance": 2.808,
+          "completeness": 1.542,
+          "correctness": 1.85,
+          "citation_support": 2.742,
+          "concision": 4.0
+        }
+      },
+      {
+        "group": "core_gold2_disambiguation",
+        "n": 60,
+        "verdicts": {
+          "incorrect": 52,
+          "partially_correct": 8
+        },
+        "strict_correct_rate": 0.0,
+        "strict_correct_ci95_wilson": [
+          -0.0,
+          0.0602
+        ],
+        "acceptable_rate": 0.1333,
+        "acceptable_ci95_wilson": [
+          0.0691,
+          0.2417
+        ],
+        "mean_scores": {
+          "faithfulness": 2.267,
+          "relevance": 3.133,
+          "completeness": 2.0,
+          "correctness": 2.133,
+          "citation_support": 2.267,
+          "concision": 3.85
+        }
+      },
+      {
+        "group": "core_gold2_single_chunk",
+        "n": 60,
+        "verdicts": {
+          "incorrect": 27,
+          "correct": 33
+        },
+        "strict_correct_rate": 0.55,
+        "strict_correct_ci95_wilson": [
+          0.4249,
+          0.6691
+        ],
+        "acceptable_rate": 0.55,
+        "acceptable_ci95_wilson": [
+          0.4249,
+          0.6691
+        ],
+        "mean_scores": {
+          "faithfulness": 3.917,
+          "relevance": 3.833,
+          "completeness": 3.383,
+          "correctness": 3.383,
+          "citation_support": 3.65,
+          "concision": 4.0
+        }
+      }
+    ],
+    "single_vs_multi": {
+      "single_strict_correct_rate": 0.55,
+      "multi_strict_correct_rate": 0.0278,
+      "delta": 0.5222
+    },
+    "dev_vs_test": {
+      "dev_strict_correct_rate": 0.15,
+      "test_strict_correct_rate": 0.1667,
+      "delta": -0.0167
+    },
+    "worst_cases": [
+      {
+        "id": "gold2-s001",
+        "verdict": "incorrect",
+        "reason": "证据本可回答，系统却拒答，核心结论缺失，判为错误。"
+      },
+      {
+        "id": "gold2-s006",
+        "verdict": "incorrect",
+        "reason": "证据本可回答，系统却拒答，核心结论缺失，判为错误。"
+      },
+      {
+        "id": "gold2-s007",
+        "verdict": "incorrect",
+        "reason": "证据本可回答，系统却拒答，核心结论缺失，判为错误。"
+      },
+      {
+        "id": "gold2-s011",
+        "verdict": "incorrect",
+        "reason": "证据本可回答，系统却拒答，核心结论缺失，判为错误。"
+      },
+      {
+        "id": "gold2-s013",
+        "verdict": "incorrect",
+        "reason": "证据本可回答，系统却拒答，核心结论缺失，判为错误。"
+      },
+      {
+        "id": "gold2-s016",
+        "verdict": "incorrect",
+        "reason": "给出了回答但未覆盖任何必需要点，判为错误。"
+      },
+      {
+        "id": "gold2-s018",
+        "verdict": "incorrect",
+        "reason": "证据本可回答，系统却拒答，核心结论缺失，判为错误。"
+      },
+      {
+        "id": "gold2-s019",
+        "verdict": "incorrect",
+        "reason": "给出了回答但未覆盖任何必需要点，判为错误。"
+      },
+      {
+        "id": "gold2-s022",
+        "verdict": "incorrect",
+        "reason": "证据本可回答，系统却拒答，核心结论缺失，判为错误。"
+      },
+      {
+        "id": "gold2-s023",
+        "verdict": "incorrect",
+        "reason": "给出了回答但未覆盖任何必需要点，判为错误。"
+      },
+      {
+        "id": "gold2-s026",
+        "verdict": "incorrect",
+        "reason": "给出了回答但未覆盖任何必需要点，判为错误。"
+      },
+      {
+        "id": "gold2-s030",
+        "verdict": "incorrect",
+        "reason": "证据本可回答，系统却拒答，核心结论缺失，判为错误。"
+      },
+      {
+        "id": "gold2-s031",
+        "verdict": "incorrect",
+        "reason": "给出了回答但未覆盖任何必需要点，判为错误。"
+      },
+      {
+        "id": "gold2-s032",
+        "verdict": "incorrect",
+        "reason": "证据本可回答，系统却拒答，核心结论缺失，判为错误。"
+      },
+      {
+        "id": "gold2-s033",
+        "verdict": "incorrect",
+        "reason": "给出了回答但未覆盖任何必需要点，判为错误。"
+      },
+      {
+        "id": "gold2-s034",
+        "verdict": "incorrect",
+        "reason": "证据本可回答，系统却拒答，核心结论缺失，判为错误。"
+      },
+      {
+        "id": "gold2-s038",
+        "verdict": "incorrect",
+        "reason": "证据本可回答，系统却拒答，核心结论缺失，判为错误。"
+      },
+      {
+        "id": "gold2-s039",
+        "verdict": "incorrect",
+        "reason": "证据本可回答，系统却拒答，核心结论缺失，判为错误。"
+      },
+      {
+        "id": "gold2-s040",
+        "verdict": "incorrect",
+        "reason": "给出了回答但未覆盖任何必需要点，判为错误。"
+      },
+      {
+        "id": "gold2-s041",
+        "verdict": "incorrect",
+        "reason": "证据本可回答，系统却拒答，核心结论缺失，判为错误。"
+      },
+      {
+        "id": "gold2-s042",
+        "verdict": "incorrect",
+        "reason": "证据本可回答，系统却拒答，核心结论缺失，判为错误。"
+      },
+      {
+        "id": "gold2-s045",
+        "verdict": "incorrect",
+        "reason": "给出了回答但未覆盖任何必需要点，判为错误。"
+      },
+      {
+        "id": "gold2-s046",
+        "verdict": "incorrect",
+        "reason": "给出了回答但未覆盖任何必需要点，判为错误。"
+      },
+      {
+        "id": "gold2-s054",
+        "verdict": "incorrect",
+        "reason": "证据本可回答，系统却拒答，核心结论缺失，判为错误。"
+      },
+      {
+        "id": "gold2-s057",
+        "verdict": "incorrect",
+        "reason": "给出了回答但未覆盖任何必需要点，判为错误。"
+      },
+      {
+        "id": "gold2-s059",
+        "verdict": "incorrect",
+        "reason": "证据本可回答，系统却拒答，核心结论缺失，判为错误。"
+      },
+      {
+        "id": "gold2-s060",
+        "verdict": "incorrect",
+        "reason": "给出了回答但未覆盖任何必需要点，判为错误。"
+      },
+      {
+        "id": "gold2-m001",
+        "verdict": "incorrect",
+        "reason": "给出了回答但未覆盖任何必需要点，判为错误。"
+      },
+      {
+        "id": "gold2-m002",
+        "verdict": "incorrect",
+        "reason": "给出了回答但未覆盖任何必需要点，判为错误。"
+      },
+      {
+        "id": "gold2-m003",
+        "verdict": "incorrect",
+        "reason": "给出了回答但未覆盖任何必需要点，判为错误。"
+      },
+      {
+        "id": "gold2-m004",
+        "verdict": "incorrect",
+        "reason": "给出了回答但未覆盖任何必需要点，判为错误。"
+      },
+      {
+        "id": "gold2-m006",
+        "verdict": "incorrect",
+        "reason": "给出了回答但未覆盖任何必需要点，判为错误。"
+      },
+      {
+        "id": "gold2-m007",
+        "verdict": "incorrect",
+        "reason": "给出了回答但未覆盖任何必需要点，判为错误。"
+      },
+      {
+        "id": "gold2-m009",
+        "verdict": "incorrect",
+        "reason": "给出了回答但未覆盖任何必需要点，判为错误。"
+      },
+      {
+        "id": "gold2-m010",
+        "verdict": "incorrect",
+        "reason": "给出了回答但未覆盖任何必需要点，判为错误。"
+      },
+      {
+        "id": "gold2-m011",
+        "verdict": "incorrect",
+        "reason": "给出了回答但未覆盖任何必需要点，判为错误。"
+      },
+      {
+        "id": "gold2-m012",
+        "verdict": "incorrect",
+        "reason": "给出了回答但未覆盖任何必需要点，判为错误。"
+      },
+      {
+        "id": "gold2-m014",
+        "verdict": "incorrect",
+        "reason": "给出了回答但未覆盖任何必需要点，判为错误。"
+      },
+      {
+        "id": "gold2-m015",
+        "verdict": "incorrect",
+        "reason": "给出了回答但未覆盖任何必需要点，判为错误。"
+      },
+      {
+        "id": "gold2-m016",
+        "verdict": "incorrect",
+        "reason": "给出了回答但未覆盖任何必需要点，判为错误。"
+      }
+    ]
+  },
+  "retrieval": {
+    "full_evidence_recall_at_20": 0.3417,
+    "hit_at_20": 0.7042,
+    "ndcg_at_20": 0.2405,
+    "mrr_at_10": 0.1641,
+    "by_task_type": {
+      "single_doc_fact": {
+        "full_evidence_recall_at_20": 0.8,
+        "hit_at_20": 0.8
+      },
+      "multihop": {
+        "full_evidence_recall_at_20": 0.1889,
+        "hit_at_20": 0.6722
+      }
+    }
+  },
+  "blank": {
+    "n": 60,
+    "verdicts": {
+      "correct_refusal": 60
+    },
+    "correct_refusal_rate": 1.0,
+    "correct_refusal_ci95_wilson": [
+      0.9398,
+      1.0
+    ],
+    "wrong_answer_rate": 0.0,
+    "hallucination_rate": 0.0,
+    "note": "空白题不参与普通四维平均分。"
+  },
+  "variant": {
+    "blocks": [
+      {
+        "group": "variant_answerable",
+        "n": 20,
+        "verdicts": {
+          "incorrect": 14,
+          "partially_correct": 4,
+          "correct": 2
+        },
+        "strict_correct_rate": 0.1,
+        "strict_correct_ci95_wilson": [
+          0.0279,
+          0.301
+        ],
+        "acceptable_rate": 0.3,
+        "acceptable_ci95_wilson": [
+          0.1455,
+          0.519
+        ],
+        "mean_scores": {
+          "faithfulness": 2.95,
+          "relevance": 3.15,
+          "completeness": 2.05,
+          "correctness": 2.25,
+          "citation_support": 2.7,
+          "concision": 3.95
+        }
+      },
+      {
+        "group": "variant_abstain",
+        "n": 2,
+        "verdicts": {
+          "correct_refusal": 2
+        },
+        "correct_refusal_rate": 1.0
+      }
+    ],
+    "total_n": 22,
+    "degradation_analysis": {
+      "variant_answerable_strict_correct_rate": 0.1,
+      "core_strict_correct_rate": 0.1583,
+      "delta_vs_core": -0.0583,
+      "paired_seed_degradation": 0.05,
+      "paired_seed_ci95_bootstrap": [
+        0.0,
+        0.15
+      ],
+      "paired_pairs": 20,
+      "note": "v2 变体 source_seed_id 指向 gold_v2 中真实存在的题目，故可计算严格配对退化率（第一轮因 seed 无 B 输出而无法计算）。"
+    }
+  },
+  "citation_support": {
+    "core_distribution": {
+      "2": 157,
+      "4": 45,
+      "5": 38
+    },
+    "core_mean": 2.85,
+    "invalid_citation_ids_in_packets": 0,
+    "note": "引用编号存在不等于引用支持；判定已核对答案与标准证据的对应关系。"
+  }
+}
