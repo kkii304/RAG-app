@@ -16,8 +16,8 @@
       "adjacent_agreement": 0.764,
       "blank_verdict_agreement": 1.0,
       "blank_n": 5,
-      "core_verdict_agreement": 0.2,
-      "core_verdict_n": 5,
+      "core_verdict_agreement": 0.6,
+      "core_verdict_n": 15,
       "status": "FAIL"
     }
   },
