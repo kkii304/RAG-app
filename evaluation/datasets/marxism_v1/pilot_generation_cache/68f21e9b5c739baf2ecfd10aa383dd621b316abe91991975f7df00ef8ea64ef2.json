@@ -1,0 +1,121 @@
+[
+  {
+    "question": "马克思主义具有哪些鲜明特征？这些特征体现了什么？",
+    "gold_answer": "马克思主义具有鲜明的科学性、人民性、实践性、发展性，这些特征体现了马克思主义的本质和使命，也展现出马克思主义的理论形象。",
+    "difficulty": "L1",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:29",
+      "marxism_textbook_2023:34"
+    ],
+    "key_points": [
+      {
+        "point": "马克思主义具有鲜明的科学性、人民性、实践性、发展性",
+        "chunk_id": "marxism_textbook_2023:29",
+        "evidence_quote": "马克思主义具有鲜明的科学性、人民性、实践性、发展性，这些特征"
+      },
+      {
+        "point": "这些特征体现了马克思主义的本质和使命，也展现出马克思主义的理论形象",
+        "chunk_id": "marxism_textbook_2023:29",
+        "evidence_quote": "体现了马克思主义的本质和使命，也展现出马克思主义的理论形象。"
+      },
+      {
+        "point": "马克思主义的革命性建立在科学性基础上，与科学性高度统一",
+        "chunk_id": "marxism_textbook_2023:34",
+        "evidence_quote": "马克思主义的革命性是建立在科学性基础上的，是与科学性高度统一的。"
+      }
+    ]
+  },
+  {
+    "question": "马克思主义为什么是指引当代中国发展的行动指南？",
+    "gold_answer": "马克思主义是指引当代中国发展的精神旗帜。马克思主义传入中国，使中华民族在精神上从被动转为主动；中国共产党在马克思主义指导下，带领中国人民取得了革命、建设、改革的伟大胜利，迎来了从站起来、富起来到强起来的伟大飞跃。我国现代化建设的伟大成就，是马克思主义现实指导作用和当代价值最直接、最可靠的证明。",
+    "difficulty": "L2",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:37",
+      "marxism_textbook_2023:43"
+    ],
+    "key_points": [
+      {
+        "point": "马克思主义是指引当代中国发展的精神旗帜",
+        "chunk_id": "marxism_textbook_2023:37",
+        "evidence_quote": "马克思主义是指引当代中国发展的精神旗帜。"
+      },
+      {
+        "point": "马克思主义传入中国使中华民族在精神上从被动转为主动",
+        "chunk_id": "marxism_textbook_2023:37",
+        "evidence_quote": "马克思主义传入中国，使中华民族在精神上从被动转为主动。"
+      },
+      {
+        "point": "我国现代化建设成就是马克思主义现实指导作用和当代价值最直接、最可靠的证明",
+        "chunk_id": "marxism_textbook_2023:37",
+        "evidence_quote": "马克思主义的现实指导作用和当代价值最直接、最可靠的证明。"
+      },
+      {
+        "point": "马克思主义为青年成长成才指明正确方向、提供思想滋养",
+        "chunk_id": "marxism_textbook_2023:43",
+        "evidence_quote": "它为青年成长成才指明正确方向、提供思想滋养。"
+      }
+    ]
+  },
+  {
+    "question": "如何正确把握主观能动性和客观规律性的辩证统一关系？",
+    "gold_answer": "一方面，尊重客观规律是正确发挥主观能动性的前提，人们只有在认识和掌握客观规律的基础上，才能正确地认识世界、有效地改造世界；另一方面，只有充分发挥主观能动性，才能正确认识和利用客观规律。实践是客观规律性与主观能动性统一的基础。",
+    "difficulty": "L2",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:66",
+      "marxism_textbook_2023:74"
+    ],
+    "key_points": [
+      {
+        "point": "尊重客观规律是正确发挥主观能动性的前提",
+        "chunk_id": "marxism_textbook_2023:66",
+        "evidence_quote": "尊重客观规律是正确发挥主观能动性的前提。"
+      },
+      {
+        "point": "只有充分发挥主观能动性，才能正确认识和利用客观规律",
+        "chunk_id": "marxism_textbook_2023:66",
+        "evidence_quote": "只有充分发挥主观能动性，才能正确认识和利用客观规"
+      },
+      {
+        "point": "实践是客观规律性与主观能动性统一的基础",
+        "chunk_id": "marxism_textbook_2023:66",
+        "evidence_quote": "实践是客观规律性与主观能动性统一的基础。"
+      },
+      {
+        "point": "意识能动性的发挥必须以尊重物质世界的客观规律为前提",
+        "chunk_id": "marxism_textbook_2023:74",
+        "evidence_quote": "意识能动性的发挥必须以尊重物质世界的客观规律为前提。"
+      }
+    ]
+  },
+  {
+    "question": "唯物辩证法为什么是认识世界和改造世界的根本方法？系统思维能力对把握事物有什么作用？",
+    "gold_answer": "在马克思主义世界观和方法论中，唯物辩证法是其核心内容，为人们认识世界和改造世界提供了根本方法；唯物辩证法本质上是批判的和革命的。系统思维能力就是从事物相互联系的各个方面及其结构和功能进行系统思考的能力，是全面系统地分析和处理问题的能力，有助于从整体上把握事物发展规律。",
+    "difficulty": "L3",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:102",
+      "marxism_textbook_2023:119"
+    ],
+    "key_points": [
+      {
+        "point": "唯物辩证法为人们认识世界和改造世界提供了根本方法",
+        "chunk_id": "marxism_textbook_2023:102",
+        "evidence_quote": "为人们认识世界和改造世界提供了根本方法。"
+      },
+      {
+        "point": "唯物辩证法本质上是批判的和革命的",
+        "chunk_id": "marxism_textbook_2023:102",
+        "evidence_quote": "唯物辩证法本质上是批判的和革命的"
+      },
+      {
+        "point": "系统思维能力是全面系统地分析和处理问题的能力",
+        "chunk_id": "marxism_textbook_2023:119",
+        "evidence_quote": "就是全面系统地分析和处理问题的能力。"
+      },
+      {
+        "point": "用系统思维从整体上把握事物发展规律",
+        "chunk_id": "marxism_textbook_2023:119",
+        "evidence_quote": "从整体上把握事物发展规律。"
+      }
+    ]
+  }
+]

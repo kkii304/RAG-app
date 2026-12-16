@@ -1,0 +1,56 @@
+[
+  {
+    "question": "马克思主义理论区别于其他理论的根本特征是什么？",
+    "gold_answer": "实践性是马克思主义理论区别于其他理论的根本特征。",
+    "difficulty": "L1",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:130"
+    ],
+    "key_points": [
+      {
+        "point": "实践性是马克思主义理论区别于其他理论的根本特征",
+        "chunk_id": "marxism_textbook_2023:130",
+        "evidence_quote": "实践性是马克思主义理论区别于其他理论的根本特征。"
+      }
+    ]
+  },
+  {
+    "question": "根据教材，真理的一元性是指什么？",
+    "gold_answer": "真理的一元性是指在同一条件下对于特定的认识客体的真理性认识只有一个，而不可能有多个。",
+    "difficulty": "L2",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:173"
+    ],
+    "key_points": [
+      {
+        "point": "真理一元性的定义",
+        "chunk_id": "marxism_textbook_2023:173",
+        "evidence_quote": "真理的一元性是指在同一条件下对于特定的认识客体的真理性认识只有一个，而不可能有多个。"
+      }
+    ]
+  },
+  {
+    "question": "第一章课后思考题中，要求学生结合党的二十大报告关于系统观念的论述深入思考什么？",
+    "gold_answer": "要求学生深入思考系统观念的丰富内涵和现实意义。",
+    "difficulty": "L2",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:129"
+    ],
+    "key_points": [
+      {
+        "point": "思考系统观念的丰富内涵和现实意义",
+        "chunk_id": "marxism_textbook_2023:129",
+        "evidence_quote": "结合党的二十大报告关于系统观念的论述，深入思考系统观念的丰富内涵和现实意义。"
+      }
+    ]
+  },
+  {
+    "question": "第二章阅读文献中列出的毛泽东《实践论》收录于哪一版《毛泽东选集》？",
+    "gold_answer": "知识源无法回答。教材没有提供所问的具体信息。",
+    "difficulty": "L3",
+    "related_chunk_ids": [
+      "marxism_textbook_2023:227"
+    ],
+    "missing_information": "《实践论》所收录的《毛泽东选集》的具体卷次和出版年份"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "question": "空想社会主义的开山之作是哪一年、由谁所著的哪本书？",
+    "gold_answer": "空想社会主义的开山之作是1516年英国人托马斯·莫尔所著的《乌托邦》一书。",
+    "difficulty": "L1",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:512"
+    ],
+    "key_points": [
+      {
+        "point": "空想社会主义的开山之作是1516年英国人托马斯·莫尔所著的《乌托邦》。",
+        "chunk_id": "marxism_textbook_2023:512",
+        "evidence_quote": "空想社会主义的开山之作是1516年英国人托马斯・莫尔所著《乌托邦》"
+      }
+    ]
+  }
+]

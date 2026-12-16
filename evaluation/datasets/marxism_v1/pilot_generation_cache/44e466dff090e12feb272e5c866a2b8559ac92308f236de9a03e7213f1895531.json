@@ -1,0 +1,62 @@
+[
+  {
+    "question": "马克思主义理论区别于其他理论的根本特征是什么？",
+    "gold_answer": "实践性是马克思主义理论区别于其他理论的根本特征。",
+    "difficulty": "L1",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:130"
+    ],
+    "key_points": [
+      {
+        "point": "实践性是马克思主义理论区别于其他理论的根本特征",
+        "chunk_id": "marxism_textbook_2023:130",
+        "evidence_quote": "实践性是马克思主义理论区别于其他理论的根本特征。"
+      }
+    ]
+  },
+  {
+    "question": "什么是真理的一元性？",
+    "gold_answer": "真理的一元性是指在同一条件下对于特定的认识客体的真理性认识只有一个，而不可能有多个。",
+    "difficulty": "L2",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:173"
+    ],
+    "key_points": [
+      {
+        "point": "真理的一元性指同一条件下对特定认识客体的真理性认识只有一个",
+        "chunk_id": "marxism_textbook_2023:173",
+        "evidence_quote": "真理的一元性是指在同一条件下对于特定的认识客体的真理性认识只有一个，而不可能有多个。"
+      }
+    ]
+  },
+  {
+    "question": "第一章课后思考题中，要求学生结合党的二十大报告关于系统观念的论述，深入思考什么？",
+    "gold_answer": "要求学生深入思考系统观念的丰富内涵和现实意义。",
+    "difficulty": "L1",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:129"
+    ],
+    "key_points": [
+      {
+        "point": "思考系统观念的丰富内涵和现实意义",
+        "chunk_id": "marxism_textbook_2023:129",
+        "evidence_quote": "深入思考系统观念的\n丰富内涵和现实意义。"
+      }
+    ]
+  },
+  {
+    "question": "毛泽东在论述自由问题时指出，马克思在承认“自由是必然的认识”这一真理之后补充了什么？",
+    "gold_answer": "马克思补充了根据对必然的认识而“改造世界”这个真理。",
+    "difficulty": "L2",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:227"
+    ],
+    "key_points": [
+      {
+        "point": "马克思补充了根据对必然的认识而“改造世界”这个真理",
+        "chunk_id": "marxism_textbook_2023:227",
+        "evidence_quote": "加上了根据对必然的认识而‘改造世界’这个真理。"
+      }
+    ]
+  }
+]

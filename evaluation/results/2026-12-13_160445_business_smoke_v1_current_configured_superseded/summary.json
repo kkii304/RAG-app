@@ -1,0 +1,80 @@
+{
+  "overall": {
+    "query_count": 9,
+    "hit_at_5": 1.0,
+    "recall_at_k": 1.0,
+    "mrr_at_10": 0.8611,
+    "ndcg_at_10": 0.8957,
+    "exact_evidence_rate": 0.4444,
+    "span_coverage": 0.8246,
+    "answer_four_gram_coverage": 0.7019,
+    "answer_four_gram_precision": 0.2155,
+    "answer_four_gram_f1": 0.3162,
+    "gold_answer_exact_match": 0.1111,
+    "citation_page_precision": 0.5315,
+    "citation_page_recall": 1.0,
+    "citation_validity": 1.0,
+    "latency_ms_avg": 3238.43
+  },
+  "by_split": {
+    "dev": {
+      "query_count": 5,
+      "hit_at_5": 1.0,
+      "recall_at_k": 1.0,
+      "mrr_at_10": 1.0,
+      "ndcg_at_10": 1.0,
+      "exact_evidence_rate": 0.4,
+      "span_coverage": 0.7409,
+      "answer_four_gram_coverage": 0.7007,
+      "answer_four_gram_precision": 0.1822,
+      "answer_four_gram_f1": 0.2686,
+      "gold_answer_exact_match": 0.2,
+      "citation_page_precision": 0.44,
+      "citation_page_recall": 1.0,
+      "citation_validity": 1.0,
+      "latency_ms_avg": 3417.18
+    },
+    "test": {
+      "query_count": 4,
+      "hit_at_5": 1.0,
+      "recall_at_k": 1.0,
+      "mrr_at_10": 0.6875,
+      "ndcg_at_10": 0.7654,
+      "exact_evidence_rate": 0.5,
+      "span_coverage": 0.9293,
+      "answer_four_gram_coverage": 0.7033,
+      "answer_four_gram_precision": 0.2571,
+      "answer_four_gram_f1": 0.3756,
+      "gold_answer_exact_match": 0.0,
+      "citation_page_precision": 0.6458,
+      "citation_page_recall": 1.0,
+      "citation_validity": 1.0,
+      "latency_ms_avg": 3014.98
+    }
+  },
+  "by_task_type": {
+    "single_doc_fact": {
+      "query_count": 9,
+      "hit_at_5": 1.0,
+      "recall_at_k": 1.0,
+      "mrr_at_10": 0.8611,
+      "ndcg_at_10": 0.8957,
+      "exact_evidence_rate": 0.4444,
+      "span_coverage": 0.8246,
+      "answer_four_gram_coverage": 0.7019,
+      "answer_four_gram_precision": 0.2155,
+      "answer_four_gram_f1": 0.3162,
+      "gold_answer_exact_match": 0.1111,
+      "citation_page_precision": 0.5315,
+      "citation_page_recall": 1.0,
+      "citation_validity": 1.0,
+      "latency_ms_avg": 3238.43
+    }
+  },
+  "query_methods": {
+    "llm": 9
+  },
+  "generation_modes": {
+    "llm": 9
+  }
+}

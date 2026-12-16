@@ -1,0 +1,17 @@
+[
+  {
+    "question": "在迎来中国共产党成立100周年的重要时刻，我国脱贫攻坚战取得了全面胜利，现行标准下多少农村贫困人口全部脱贫？",
+    "gold_answer": "现行标准下9899万农村贫困人口全部脱贫。",
+    "difficulty": "L1",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:333"
+    ],
+    "key_points": [
+      {
+        "point": "现行标准下9899万农村贫困人口全部脱贫",
+        "chunk_id": "marxism_textbook_2023:333",
+        "evidence_quote": "现行标准下9 899万农村贫困人口全部脱贫"
+      }
+    ]
+  }
+]

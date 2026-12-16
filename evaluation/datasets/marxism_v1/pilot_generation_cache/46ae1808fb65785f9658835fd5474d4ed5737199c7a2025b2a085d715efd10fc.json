@@ -1,0 +1,17 @@
+[
+  {
+    "question": "资本主义的发展经历了哪两个阶段？",
+    "gold_answer": "资本主义的发展经历了自由竞争资本主义和垄断资本主义两个阶段。",
+    "difficulty": "L1",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:433"
+    ],
+    "key_points": [
+      {
+        "point": "资本主义发展经历的两个阶段是自由竞争资本主义和垄断资本主义。",
+        "chunk_id": "marxism_textbook_2023:433",
+        "evidence_quote": "资本主义的发展经历了两个阶段：自由竞争资本主义和垄断资本主义。"
+      }
+    ]
+  }
+]

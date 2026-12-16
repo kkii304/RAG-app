@@ -1,0 +1,17 @@
+[
+  {
+    "question": "学习马克思主义理论时，除了学习马克思主义基本原理，还要学习什么？",
+    "gold_answer": "还要学习马克思主义中国化时代化的理论成果。",
+    "difficulty": "L1",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:44"
+    ],
+    "key_points": [
+      {
+        "point": "学习马克思主义理论不仅要学习基本原理，而且要学习马克思主义中国化时代化的理论成果。",
+        "chunk_id": "marxism_textbook_2023:44",
+        "evidence_quote": "不仅要学习马克思主义基本原理，而且要学习马克思主\n义中国化时代化的理论成果。"
+      }
+    ]
+  }
+]

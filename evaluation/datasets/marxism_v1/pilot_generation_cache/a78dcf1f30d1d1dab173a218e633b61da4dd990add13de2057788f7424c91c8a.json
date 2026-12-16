@@ -1,0 +1,42 @@
+[
+  {
+    "question": "中国共产党领导人民经过多少年艰苦卓绝的革命斗争，于何时宣告成立中华人民共和国？",
+    "gold_answer": "经过28年艰苦卓绝的革命斗争，于1949年10月1日宣告成立中华人民共和国。",
+    "difficulty": "L1",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:536"
+    ],
+    "key_points": [
+      {
+        "point": "中国共产党领导人民经过28年艰苦卓绝的革命斗争。",
+        "chunk_id": "marxism_textbook_2023:536",
+        "evidence_quote": "中国共产党领导人民经过28年艰苦卓绝的革命斗争，于1949年10"
+      },
+      {
+        "point": "于1949年10月1日宣告成立中华人民共和国。",
+        "chunk_id": "marxism_textbook_2023:536",
+        "evidence_quote": "月1日宣告成立中华人民共和国。"
+      }
+    ]
+  },
+  {
+    "question": "科学社会主义的核心命题是什么？其根本依据是什么？",
+    "gold_answer": "科学社会主义的核心命题是“资本主义必然灭亡，社会主义必然胜利”；其根本依据是人类社会发展规律。",
+    "difficulty": "L2",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:542"
+    ],
+    "key_points": [
+      {
+        "point": "科学社会主义的核心命题是“资本主义必然灭亡，社会主义必然胜利”。",
+        "chunk_id": "marxism_textbook_2023:542",
+        "evidence_quote": "“资本主义必然灭亡，社会主义必然胜利”是科学社会主义的核心命"
+      },
+      {
+        "point": "“两个必然”的根本依据是人类社会发展规律。",
+        "chunk_id": "marxism_textbook_2023:542",
+        "evidence_quote": "“两个必然”的根本依据是人类社会发展规律。"
+      }
+    ]
+  }
+]

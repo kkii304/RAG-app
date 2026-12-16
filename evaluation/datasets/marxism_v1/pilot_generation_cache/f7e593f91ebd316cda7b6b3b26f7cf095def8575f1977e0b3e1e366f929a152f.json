@@ -1,0 +1,37 @@
+[
+  {
+    "question": "1876—1878年，恩格斯写出哪部著作，全面阐述了马克思主义理论体系？",
+    "gold_answer": "恩格斯写出了《反杜林论》，全面阐述了马克思主义理论体系。",
+    "difficulty": "L1",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:19"
+    ],
+    "key_points": [
+      {
+        "point": "1876—1878年恩格斯写出《反杜林论》，全面阐述了马克思主义理论体系。",
+        "chunk_id": "marxism_textbook_2023:19",
+        "evidence_quote": "1876—1878年，恩格斯写出了《反杜林论》，全面阐述了马克思主义理"
+      }
+    ]
+  },
+  {
+    "question": "列宁认为资本主义发达国家已经发展到什么阶段，并据此提出了怎样的社会主义革命论断？",
+    "gold_answer": "列宁认为资本主义发达国家已经发展到帝国主义阶段，并提出社会主义革命可能在一国或数国首先发生并取得胜利的论断。",
+    "difficulty": "L2",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:21"
+    ],
+    "key_points": [
+      {
+        "point": "列宁认为资本主义发达国家已经发展到帝国主义阶段。",
+        "chunk_id": "marxism_textbook_2023:21",
+        "evidence_quote": "认为资本主义发达国家已经发展到帝国主义阶段"
+      },
+      {
+        "point": "列宁提出社会主义革命可能在一国或数国首先发生并取得胜利的论断。",
+        "chunk_id": "marxism_textbook_2023:21",
+        "evidence_quote": "提出了社会主义革命可能在一国或数国首先发生并取得胜利的论断。"
+      }
+    ]
+  }
+]

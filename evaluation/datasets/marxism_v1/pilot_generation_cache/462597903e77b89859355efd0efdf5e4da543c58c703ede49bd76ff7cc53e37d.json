@@ -1,0 +1,52 @@
+[
+  {
+    "question": "判断一个事物是新事物还是旧事物，是否取决于其形式的新旧与出现时间的先后？新事物和旧事物分别指什么？",
+    "gold_answer": "不取决于其形式的新旧与出现时间的先后。新事物是指合乎历史前进方向、具有远大前途的东西；旧事物是指丧失历史必然性、日趋灭亡的东西。",
+    "difficulty": "L1",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:80"
+    ],
+    "key_points": [
+      {
+        "point": "判断新事物还是旧事物不取决于形式的新旧与出现时间的先后",
+        "chunk_id": "marxism_textbook_2023:80",
+        "evidence_quote": "判断一个事物是新事物还是旧事 物，并不取决于其形式的新旧与出现时间的先后。"
+      },
+      {
+        "point": "新事物是指合乎历史前进方向、具有远大前途的东西",
+        "chunk_id": "marxism_textbook_2023:80",
+        "evidence_quote": "新事物是指合乎历史前 进方向、具有远大前途的东西"
+      },
+      {
+        "point": "旧事物是指丧失历史必然性、日趋灭亡的东西",
+        "chunk_id": "marxism_textbook_2023:80",
+        "evidence_quote": "旧事物是指丧失历史必然性、日趋灭亡的"
+      }
+    ]
+  },
+  {
+    "question": "运用矛盾的同一性和斗争性辩证关系原理指导实践，需要正确把握和谐对事物发展的作用。和谐是否意味着矛盾的绝对同一？和谐状态在什么情况下才会展现？",
+    "gold_answer": "和谐并不意味着矛盾的绝对同一。和谐是相对的、有条件的，只有在矛盾双方处于平衡、协调、合作的情况下，事物才展现出和谐状态。",
+    "difficulty": "L2",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:85"
+    ],
+    "key_points": [
+      {
+        "point": "和谐并不意味着矛盾的绝对同一",
+        "chunk_id": "marxism_textbook_2023:85",
+        "evidence_quote": "和谐并不意味着矛盾的绝对同一"
+      },
+      {
+        "point": "和谐是相对的、有条件的",
+        "chunk_id": "marxism_textbook_2023:85",
+        "evidence_quote": "和谐 是相对的、有条件的"
+      },
+      {
+        "point": "只有在矛盾双方处于平衡、协调、合作的情况下，事物才展现出和谐状态",
+        "chunk_id": "marxism_textbook_2023:85",
+        "evidence_quote": "只有在矛盾双方处于平衡、协调、合作的情况下, 事物才展现出和谐状态。"
+      }
+    ]
+  }
+]

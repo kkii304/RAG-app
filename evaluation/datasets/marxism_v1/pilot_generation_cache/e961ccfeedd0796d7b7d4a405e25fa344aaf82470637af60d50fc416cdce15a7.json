@@ -1,0 +1,42 @@
+[
+  {
+    "source_seed_id": "seed-01",
+    "question": "马克思主义的基本特征用一句话怎么说？它又具体体现在哪些特性上？"
+  },
+  {
+    "source_seed_id": "seed-01",
+    "question": "马克思主义最核心的特征是什么？人民性、实践性、发展性和革命性之间是什么关系？"
+  },
+  {
+    "source_seed_id": "seed-01",
+    "question": "为什么说马克思主义是科学性和革命性的统一？革命性又体现在哪里？"
+  },
+  {
+    "source_seed_id": "seed-02",
+    "question": "恩格斯是怎么说哲学基本问题的？它包含哪两个方面？"
+  },
+  {
+    "source_seed_id": "seed-02",
+    "question": "哲学的基本问题是什么？恩格斯把它分成了哪两个问题？"
+  },
+  {
+    "source_seed_id": "seed-02",
+    "question": "思维和存在的关系问题为什么是哲学基本问题？它包括哪两层意思？"
+  },
+  {
+    "source_seed_id": "seed-03",
+    "question": "为什么说实践是检验真理的唯一标准？逻辑证明能代替实践吗？"
+  },
+  {
+    "source_seed_id": "seed-03",
+    "question": "检验真理为什么只能靠实践？逻辑证明起什么作用，能不能取代实践？"
+  },
+  {
+    "source_seed_id": "seed-04",
+    "question": "社会基本矛盾在历史发展中主要起哪些作用？"
+  },
+  {
+    "source_seed_id": "seed-04",
+    "question": "社会基本矛盾推动历史发展体现在哪几个方面？生产力和生产关系的矛盾为什么更基本？"
+  }
+]

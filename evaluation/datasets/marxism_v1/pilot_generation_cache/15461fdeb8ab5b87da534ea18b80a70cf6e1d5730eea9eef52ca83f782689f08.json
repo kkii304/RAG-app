@@ -1,0 +1,42 @@
+[
+  {
+    "question": "系统思维以什么为前提，并遵循哪些基本内容作为思维原则？",
+    "gold_answer": "系统思维以确认事物的普遍有机联系为前提，遵循以整体性、结构性、层次性和开放性等为基本内容的思维原则。",
+    "difficulty": "L1",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:121"
+    ],
+    "key_points": [
+      {
+        "point": "系统思维以确认事物的普遍有机联系为前提",
+        "chunk_id": "marxism_textbook_2023:121",
+        "evidence_quote": "系统思维则以确\n认事物的普遍有机联系为前提"
+      },
+      {
+        "point": "系统思维遵循以整体性、结构性、层次性和开放性等为基本内容的思维原则",
+        "chunk_id": "marxism_textbook_2023:121",
+        "evidence_quote": "遵循以整体性、结构性、层次性和开放性等为基本内容的思\n维原则"
+      }
+    ]
+  },
+  {
+    "question": "创新思维能力是对什么思维的突破，其具体表现是什么？",
+    "gold_answer": "创新思维能力是对常规思维的突破，表现为破除迷信，超越陈规，善于因时制宜、知难而进、开拓创新。",
+    "difficulty": "L1",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:126"
+    ],
+    "key_points": [
+      {
+        "point": "创新思维能力是对常规思维的突破",
+        "chunk_id": "marxism_textbook_2023:126",
+        "evidence_quote": "创新思维能力是对常规思维的突破"
+      },
+      {
+        "point": "创新思维能力表现为破除迷信，超越陈规，善于因时制宜、知难而进、开拓创新",
+        "chunk_id": "marxism_textbook_2023:126",
+        "evidence_quote": "是破除迷信，超越陈规，善于因 \n时制宜、知难而进、开拓创新的能力。"
+      }
+    ]
+  }
+]

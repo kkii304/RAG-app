@@ -1,0 +1,42 @@
+[
+  {
+    "question": "根据教材，商品经济得以产生的社会历史条件有哪两个？",
+    "gold_answer": "商品经济得以产生的社会历史条件有两个：一是存在社会分工，二是生产资料和劳动产品属于不同的所有者。",
+    "difficulty": "L1",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:337"
+    ],
+    "key_points": [
+      {
+        "point": "商品经济产生的第一个条件是存在社会分工",
+        "chunk_id": "marxism_textbook_2023:337",
+        "evidence_quote": "商品经济得以产生的社会历史条件有两个：一是存在社会分"
+      },
+      {
+        "point": "商品经济产生的第二个条件是生产资料和劳动产品属于不同的所有者",
+        "chunk_id": "marxism_textbook_2023:337",
+        "evidence_quote": "工，二是生产资料和劳动产品属于不同的所有者。"
+      }
+    ]
+  },
+  {
+    "question": "什么是简单劳动？什么是复杂劳动？",
+    "gold_answer": "简单劳动是指不需要经过专门训练和培养的一般劳动者都能从事的劳动。复杂劳动是指需要经过专门训练和培养，具有一定文化知识和技术专长的劳动者所从事的劳动。",
+    "difficulty": "L1",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:343"
+    ],
+    "key_points": [
+      {
+        "point": "简单劳动的定义",
+        "chunk_id": "marxism_textbook_2023:343",
+        "evidence_quote": "简单劳动是指不需要经过专门训练和培养的一般劳动者都能从事的劳动。"
+      },
+      {
+        "point": "复杂劳动的定义",
+        "chunk_id": "marxism_textbook_2023:343",
+        "evidence_quote": "复杂劳动是指需要经过专门训练和培养，具有一定文化知识和技术专长的劳动者所从事的劳动。"
+      }
+    ]
+  }
+]

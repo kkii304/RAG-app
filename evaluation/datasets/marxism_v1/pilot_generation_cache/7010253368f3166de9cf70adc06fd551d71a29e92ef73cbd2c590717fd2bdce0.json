@@ -1,0 +1,17 @@
+[
+  {
+    "question": "根据教材，底线思维能力体现了对事物量变引起质变的什么方面的深刻认识和自觉把握？",
+    "gold_answer": "底线思维能力体现了对事物量变引起质变的“度”的深刻认识和自觉把握。",
+    "difficulty": "L1",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:125"
+    ],
+    "key_points": [
+      {
+        "point": "底线思维能力体现对事物量变引起质变的“度”的深刻认识和自觉把握",
+        "chunk_id": "marxism_textbook_2023:125",
+        "evidence_quote": "底线思维能力体现了我们对事物量变引起质变的“度”的深刻认识和"
+      }
+    ]
+  }
+]

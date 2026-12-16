@@ -1,0 +1,44 @@
+[
+  {
+    "question": "在新民主主义革命时期，以毛泽东同志为主要代表的中国共产党人创立了什么理论，这一理论为哪一历史阶段指明了正确方向？",
+    "gold_answer": "创立了毛泽东思想，为夺取新民主主义革命胜利指明了正确方向。",
+    "difficulty": "L2",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:24",
+      "marxism_textbook_2023:26"
+    ],
+    "key_points": [
+      {
+        "point": "在新民主主义革命时期，以毛泽东同志为主要代表的中国共产党人创立了毛泽东思想。",
+        "chunk_id": "marxism_textbook_2023:24",
+        "evidence_quote": "创立了毛泽东思想，为夺取新民主主"
+      },
+      {
+        "point": "中国特色社会主义理论体系实现了马克思主义中国化时代化新的飞跃。",
+        "chunk_id": "marxism_textbook_2023:26",
+        "evidence_quote": "形成中国特色社会主义理"
+      }
+    ]
+  },
+  {
+    "question": "习近平新时代中国特色社会主义思想被定位为当代中国马克思主义、21世纪马克思主义，它是对哪些理论的继承和发展？",
+    "gold_answer": "习近平新时代中国特色社会主义思想是对马克思列宁主义、毛泽东思想、邓小平理论、“三个代表”重要思想、科学发展观的继承和发展。",
+    "difficulty": "L2",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:28",
+      "marxism_textbook_2023:33"
+    ],
+    "key_points": [
+      {
+        "point": "习近平新时代中国特色社会主义思想是对马克思列宁主义、毛泽东思想、邓小平理论、“三个代表”重要思想、科学发展观的继承和发展。",
+        "chunk_id": "marxism_textbook_2023:28",
+        "evidence_quote": "习近平新时代中国特色社会主义思想是对马克思列宁主义、毛泽东"
+      },
+      {
+        "point": "马克思主义的基本特征概括为科学性与革命性的统一。",
+        "chunk_id": "marxism_textbook_2023:33",
+        "evidence_quote": "马克思主义的基本特征，如果用一句话来概括就是科学性与革命性的"
+      }
+    ]
+  }
+]

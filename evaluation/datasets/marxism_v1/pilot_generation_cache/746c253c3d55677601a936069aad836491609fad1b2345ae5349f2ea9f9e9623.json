@@ -1,0 +1,37 @@
+[
+  {
+    "question": "科学社会主义基本原则为什么需要紧跟时代和实践的发展而不断丰富和发展？",
+    "gold_answer": "因为理论来源于实践，又随着实践的发展而发展；科学社会主义基本原则不是一成不变的教条，而是随着社会主义实践而不断丰富和发展的学说。",
+    "difficulty": "L2",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:562"
+    ],
+    "key_points": [
+      {
+        "point": "理论来源于实践，又随着实践的发展而发展。",
+        "chunk_id": "marxism_textbook_2023:562",
+        "evidence_quote": "理论来源于实践，又随着实践的发展而发"
+      },
+      {
+        "point": "科学社会主义基本原则不是一成不变的教条，而是随着社会主义实践而不断丰富和发展的学说。",
+        "chunk_id": "marxism_textbook_2023:562",
+        "evidence_quote": "科学社会主义基本原则不是一成不变的教条，而是随着社会主义实"
+      }
+    ]
+  },
+  {
+    "question": "中国特色社会主义为什么是社会主义而不是别的什么主义？",
+    "gold_answer": "因为中国特色社会主义始终坚持科学社会主义基本原则。",
+    "difficulty": "L1",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:562"
+    ],
+    "key_points": [
+      {
+        "point": "中国特色社会主义之所以是社会主义而不是别的什么主义，是因为它始终坚持科学社会主义基本原则。",
+        "chunk_id": "marxism_textbook_2023:562",
+        "evidence_quote": "中国特色社会主义之所以是社会主义而不是别的什么主义，就是因为中国特色社会主义始终坚"
+      }
+    ]
+  }
+]

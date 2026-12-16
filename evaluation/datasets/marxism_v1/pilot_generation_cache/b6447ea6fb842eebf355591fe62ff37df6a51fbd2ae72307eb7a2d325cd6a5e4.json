@@ -1,0 +1,32 @@
+[
+  {
+    "question": "推进社会主义实践发展必须有开拓奋进的精神状态，在建设时期需要有什么样的精神状态？",
+    "gold_answer": "在建设时期，就要有高度的建设精神（即高度的建设热情和积极性），以开拓奋进的精神状态推进社会主义实践发展。",
+    "difficulty": "L2",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:585"
+    ],
+    "key_points": [
+      {
+        "point": "推进社会主义实践发展必须有开拓奋进的精神状态，在建设时期要有高度的建设精神。",
+        "chunk_id": "marxism_textbook_2023:585",
+        "evidence_quote": "在建设时期，就要有高度的建设"
+      }
+    ]
+  },
+  {
+    "question": "我们党勇于进行理论探索和创新，深化对“三大规律”的认识，取得的重大理论创新成果集中体现为什么？",
+    "gold_answer": "集中体现为新时代中国特色社会主义思想。",
+    "difficulty": "L1",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:591"
+    ],
+    "key_points": [
+      {
+        "point": "重大理论创新成果集中体现为新时代中国特色社会主义思想。",
+        "chunk_id": "marxism_textbook_2023:591",
+        "evidence_quote": "取得重 大理论创新成果，集中体现为新时代中国特色社会主义思想。"
+      }
+    ]
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "question": "垄断资本向世界范围扩展的主要经济动因有哪些？",
+    "gold_answer": "垄断资本向世界范围扩展的主要经济动因包括：将国内过剩的资本输出，以便在国外谋求高额利润；将部分非要害的技术转移到国外，以取得在别国的垄断优势，攫取高额垄断利润；争夺商品销售市场；确保原材料和能源的可靠来源。",
+    "difficulty": "L2",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:454"
+    ],
+    "key_points": [
+      {
+        "point": "将国内过剩的资本输出，以便在国外谋求高额利润",
+        "chunk_id": "marxism_textbook_2023:454",
+        "evidence_quote": "将国内过剩的资 \n本输出，以便在国外谋求高额利润"
+      },
+      {
+        "point": "将部分非要害的技术转移到国外，以取得在别国的垄断优势，攫取高额垄断利润",
+        "chunk_id": "marxism_textbook_2023:454",
+        "evidence_quote": "将部分非要害的技术转移到国 \n外，以取得在别国的垄断优势，攫取高额垄断利润"
+      },
+      {
+        "point": "争夺商品销售市场",
+        "chunk_id": "marxism_textbook_2023:454",
+        "evidence_quote": "争夺商品销售 \n市场"
+      },
+      {
+        "point": "确保原材料和能源的可靠来源",
+        "chunk_id": "marxism_textbook_2023:454",
+        "evidence_quote": "确保原材料和能源的可靠来源"
+      }
+    ]
+  },
+  {
+    "question": "早期国际垄断同盟的主要形式是什么？其作用方式是什么？",
+    "gold_answer": "早期国际垄断同盟主要是国际卡特尔，即若干垄断资本主义国家生产或经营某种产品的垄断组织，通过订立国际卡特尔协议，垄断和瓜分这种产品的世界市场，规定垄断价格，谋求垄断利润。",
+    "difficulty": "L2",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:458"
+    ],
+    "key_points": [
+      {
+        "point": "早期国际垄断同盟主要是国际卡特尔",
+        "chunk_id": "marxism_textbook_2023:458",
+        "evidence_quote": "早期的国际垄断同盟主要是国际卡特 \n尔"
+      },
+      {
+        "point": "国际卡特尔通过订立协议垄断和瓜分世界市场、规定垄断价格、谋求垄断利润",
+        "chunk_id": "marxism_textbook_2023:458",
+        "evidence_quote": "通过订立 \n国际卡特尔协议，垄断和瓜分这种产品的世界市场，规定垄断价格，谋求 \n垄断利润"
+      }
+    ]
+  }
+]

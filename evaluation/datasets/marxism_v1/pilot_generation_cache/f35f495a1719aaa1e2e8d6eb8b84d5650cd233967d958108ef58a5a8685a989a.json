@@ -1,0 +1,17 @@
+[
+  {
+    "question": "在对待社会历史发展及其规律问题上，两种根本对立的观点是什么？",
+    "gold_answer": "两种根本对立的观点是唯物史观和唯心史观。",
+    "difficulty": "L1",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:229"
+    ],
+    "key_points": [
+      {
+        "point": "对待社会历史发展及其规律问题存在两种根本对立的观点：唯物史观和唯心史观。",
+        "chunk_id": "marxism_textbook_2023:229",
+        "evidence_quote": "在对待社会历史发展及其规律问题上，有两种根本对立的观点：一 \n种是唯物史观，另一种是唯心史观。"
+      }
+    ]
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "question": "第二次世界大战结束后，资产阶级在吸取和总结社会主义国家经验的基础上对资本主义制度进行改良，具体采取了哪些措施？",
+    "gold_answer": "资产阶级对资本主义制度进行改良的措施包括：重视国家对经济的干预，实行一定的计划化管理；重视职工参与管理，实行经济民主等。",
+    "difficulty": "L1",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:483"
+    ],
+    "key_points": [
+      {
+        "point": "重视国家对经济的干预，实行一定的计划化管理",
+        "chunk_id": "marxism_textbook_2023:483",
+        "evidence_quote": "重视国家对经济的干预，实行一定的计划化管理；重视职工参与管"
+      },
+      {
+        "point": "重视职工参与管理，实行经济民主",
+        "chunk_id": "marxism_textbook_2023:483",
+        "evidence_quote": "重视职工参与管理，实行经济民主等。"
+      }
+    ]
+  },
+  {
+    "question": "进入21世纪以来，资本主义呈现出的新变化新特征中，第一项特征是什么？",
+    "gold_answer": "第一项特征是科技创新加速资本主义生产方式变化。",
+    "difficulty": "L1",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:487"
+    ],
+    "key_points": [
+      {
+        "point": "第一项新特征是科技创新加速资本主义生产方式变化",
+        "chunk_id": "marxism_textbook_2023:487",
+        "evidence_quote": "第一，科技创新加速资本主义生产方式变化。"
+      }
+    ]
+  }
+]

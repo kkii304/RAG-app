@@ -1,0 +1,20 @@
+{
+  "dataset": "business_smoke_v1",
+  "dataset_dir": "D:\\知识库项目\\evaluation\\datasets\\business_smoke_v1",
+  "commit": "b73f1e6a3e09bd6a1c59139a6da57c1afcf24757",
+  "variant": "current",
+  "requested_embedding_backend": "configured",
+  "effective_embedding_backend": "local:BAAI/bge-small-zh-v1.5:e21e4a97",
+  "top_k": 8,
+  "chunk_count": 657,
+  "chunk_seconds": 36.953,
+  "document_count": 1,
+  "query_count": 9,
+  "query_rewrite_enabled": true,
+  "query_prf_enabled": true,
+  "query_coverage_fusion_enabled": true,
+  "reranker": "none",
+  "llm_configured": true,
+  "llm_model": "deepseek-chat",
+  "workspace_id": "4d51dd35-0c0b-40b2-8d14-fcb31c67597e"
+}

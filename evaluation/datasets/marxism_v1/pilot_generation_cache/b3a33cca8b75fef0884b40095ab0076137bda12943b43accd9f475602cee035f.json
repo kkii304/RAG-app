@@ -1,0 +1,17 @@
+[
+  {
+    "question": "根据该教材后记，2018年由谁主持修订？",
+    "gold_answer": "2018年由刘建军主持修订。",
+    "difficulty": "L1",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:652"
+    ],
+    "key_points": [
+      {
+        "point": "2018年由刘建军主持修订",
+        "chunk_id": "marxism_textbook_2023:652",
+        "evidence_quote": "2018年，由刘建军主持修订"
+      }
+    ]
+  }
+]

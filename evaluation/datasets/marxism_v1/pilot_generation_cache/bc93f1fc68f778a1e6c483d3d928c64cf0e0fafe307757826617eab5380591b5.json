@@ -1,0 +1,22 @@
+[
+  {
+    "question": "根据教材，实践创新为理论创新提供了什么？",
+    "gold_answer": "实践创新为理论创新提供不竭的动力源泉。时代变化和实践发展是理论创新的源头活水，当代中国正在经历的实践创新给理论创新提供了强大动力和广阔空间。",
+    "difficulty": "L1",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:223"
+    ],
+    "key_points": [
+      {
+        "point": "实践创新为理论创新提供不竭的动力源泉",
+        "chunk_id": "marxism_textbook_2023:223",
+        "evidence_quote": "实践创新为理论创新提供不竭的动力源泉。"
+      },
+      {
+        "point": "时代变化和实践发展是理论创新的源头活水",
+        "chunk_id": "marxism_textbook_2023:223",
+        "evidence_quote": "时代变化和实践发展是理论创新的源头活水"
+      }
+    ]
+  }
+]

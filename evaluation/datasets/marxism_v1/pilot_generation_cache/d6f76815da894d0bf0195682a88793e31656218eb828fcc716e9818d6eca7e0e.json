@@ -1,0 +1,37 @@
+[
+  {
+    "question": "在利润率平均化过程中形成的、按照平均利润率计算和获得的利润叫什么？",
+    "gold_answer": "叫作平均利润。",
+    "difficulty": "L1",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:404"
+    ],
+    "key_points": [
+      {
+        "point": "按照平均利润率计算和获得的利润叫作平均利润。",
+        "chunk_id": "marxism_textbook_2023:404",
+        "evidence_quote": "按照平均利润率计算和获得的\n利润，叫作平均利润。"
+      }
+    ]
+  },
+  {
+    "question": "资本主义历史上最严重的经济危机是哪一次？它使垄断资本主义发展到了什么阶段？",
+    "gold_answer": "1929—1933年爆发的经济危机是资本主义历史上最严重的危机；这次大危机使垄断资本主义从私人垄断发展到国家垄断阶段。",
+    "difficulty": "L2",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:411"
+    ],
+    "key_points": [
+      {
+        "point": "1929—1933年爆发的经济危机是资本主义历史上最严重的危机。",
+        "chunk_id": "marxism_textbook_2023:411",
+        "evidence_quote": "1929—1933\n年爆发的经济危机，是资本主义历史上最严重的危机"
+      },
+      {
+        "point": "这次大危机使垄断资本主义从私人垄断发展到国家垄断阶段。",
+        "chunk_id": "marxism_textbook_2023:411",
+        "evidence_quote": "这次大危机也使垄断资本主义从私人垄断发\n展到国家垄断阶段。"
+      }
+    ]
+  }
+]

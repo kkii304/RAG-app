@@ -1,0 +1,42 @@
+[
+  {
+    "question": "马克思和恩格斯分别出生于哪一年、哪个城市？",
+    "gold_answer": "马克思于1818年5月5日出生在特利尔城；恩格斯于1820年11月28日出生在巴门市。",
+    "difficulty": "L1",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:16"
+    ],
+    "key_points": [
+      {
+        "point": "马克思于1818年5月5日出生在特利尔城",
+        "chunk_id": "marxism_textbook_2023:16",
+        "evidence_quote": "马克思于1818年5月5日出生在特利"
+      },
+      {
+        "point": "恩格斯于1820年11月28日出生在巴门市",
+        "chunk_id": "marxism_textbook_2023:16",
+        "evidence_quote": "恩格斯于1820年11月28日出生在巴门市的一个工厂主家庭。"
+      }
+    ]
+  },
+  {
+    "question": "马克思和恩格斯发表在《德法年鉴》上的论文表明他们完成了怎样的转变？",
+    "gold_answer": "1844年2月，马克思、恩格斯发表在《德法年鉴》上的论文表明，他们完成了从唯心主义向唯物主义、从革命民主主义向共产主义的转变，为创立马克思主义奠定了思想前提。",
+    "difficulty": "L2",
+    "source_chunk_ids": [
+      "marxism_textbook_2023:16"
+    ],
+    "key_points": [
+      {
+        "point": "1844年2月发表在《德法年鉴》上的论文表明他们完成了从唯心主义向唯物主义、从革命民主主义向共产主义的转变",
+        "chunk_id": "marxism_textbook_2023:16",
+        "evidence_quote": "1844年2月，马克思、恩格斯发表在《德法年鉴》上的论文表明，他们完成了从唯心主"
+      },
+      {
+        "point": "这一转变为创立马克思主义奠定了思想前提",
+        "chunk_id": "marxism_textbook_2023:16",
+        "evidence_quote": "义向唯物主义、从革命民主主义向共产主义的转变，为创立马克思主义奠"
+      }
+    ]
+  }
+]
