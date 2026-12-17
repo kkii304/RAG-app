@@ -15,6 +15,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from evaluation.scripts.evaluate_b_retrieval import load_jsonl, metrics, required_chunks  # noqa: E402
+from evaluation.scripts.retrieval_metrics_dual import dual_report  # noqa: E402
 
 DATA = ROOT / "evaluation/datasets/marxism_v3"
 RUN = ROOT / "evaluation/results/gold_v3_b_150"
@@ -50,6 +51,24 @@ def main():
                       if k in ("query_count", "full_evidence_recall_at_20", "hit_at_20", "ndcg_at_20", "mrr_at_20")},
                      ensure_ascii=False, indent=2))
     print("answerable", report["answerable_evaluated"], "/", report["answerable_expected"], "missing", missing)
+
+    # 双口径：strict chunk_id + parent_unit 等价（父块单元快照存在时）
+    snap_path = DATA / "parent_unit_snapshot.json"
+    if snap_path.exists():
+        parent_unit = json.load(open(snap_path, encoding="utf-8"))
+        gold_map = {r["id"]: r for r in load_jsonl(DATA / "gold_v3.jsonl")}
+        out_map = {r["id"]: r for r in load_jsonl(RUN / "rag_outputs.jsonl")}
+        dual = dual_report(gold_map, out_map, parent_unit,
+                           note="v3 双口径；strict=chunk_id 严格匹配；parent_unit=required chunk 与检索块同属一个父块单元（context_expand_parent 实际送进 LLM 的语义单元）")
+        (RUN / "retrieval_metrics_dual.json").write_text(
+            json.dumps(dual, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        o = dual["overall"]
+        print("DUAL overall: strict FER@20", o["full_evidence_recall_at_20"],
+              "| parent FER@20", o["parent_full_evidence_recall_at_20"],
+              "| parent soft@20", o["parent_required_evidence_recall_at_20"])
+        print("wrote", RUN / "retrieval_metrics_dual.json")
+    else:
+        print("SKIP dual: parent_unit_snapshot.json 不存在，先运行 build_parent_snapshot.py")
 
 
 if __name__ == "__main__":

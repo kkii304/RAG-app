@@ -64,7 +64,16 @@ v3 出题口径（针对 v2 的缺陷重建）：完整自然问句、概括性/
 | MRR@20 | — | — | **0.398** |
 | nDCG@20 | 0.7922 | 0.2405 | **0.3711** |
 
-解读：v3 相对 v1 下降，主因是**语料与题型同时变难**——从单本文档的事实问答，变成 10 篇论文间的概括/对比/多跳。Hit@20 仍有 0.8667（大体能找到相关内容），但 FullEvidenceRecall@20 仅 0.2533，说明**全部必需证据的召回仍是主要短板**，与 v1 阶段"检索不全导致生成错误"的发现一致。v2 数字仅供存档，不参与结论。
+**双口径补充（2026-12-17）**：上表 FER 为 strict（chunk_id 严格匹配）。生产开启 `context_expand_parent`，检索块的父块文本会完整进 LLM，故新增 parent_unit 口径（required chunk 与检索块同属一个父块单元即视为证据送达，确定性判定）：
+
+| FER@20 | v3 整体 | 单文档 | 多跳 |
+|---|---:|---:|---:|
+| strict | 0.2533 | 0.6000 | 0.0800 |
+| parent_unit | **0.3867** | 0.7200 | 0.2200 |
+
+strict 与 parent 的差距说明 chunk_id 指标低估了真实证据覆盖（多跳题尤甚 0.08→0.22），也是答案正确率 0.64 远高于 strict FER 0.25 的原因。详见 `retrieval_metrics_dual.json` 与 `opt_p0_k_sweep/EXPERIMENT_REPORT.md`。跨轮对照须用同口径。
+
+解读：v3 相对 v1 下降，主因是**语料与题型同时变难**——从单本文档的事实问答，变成 10 篇论文间的概括/对比/多跳。Hit@20 仍有 0.8667（大体能找到相关内容）。v2 数字仅供存档，不参与结论。
 
 ### 4.2 答案质量（C 会话内语义复核）
 
@@ -136,7 +145,8 @@ python evaluation/scripts/run_b_eval.py \
 下游按序：
 
 ```bash
-python evaluation/scripts/v3_evaluate_retrieval.py        # 检索指标
+python evaluation/scripts/build_parent_snapshot.py        # 父块单元快照（首次/索引变更后）
+python evaluation/scripts/v3_evaluate_retrieval.py        # 检索指标（strict + parent_unit 双口径）
 python evaluation/scripts/v3_prepare_c.py                 # 盲评包 + 冻结校验
 python evaluation/scripts/v3_c_judge_v2.py                # 字面判定（基线）
 python evaluation/scripts/v3_c_review_150.py              # 会话内语义复核

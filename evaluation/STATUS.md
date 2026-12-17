@@ -163,3 +163,20 @@ B 交付清单和哈希：
 
 最终结果见 `evaluation/results/ROUND3_SUMMARY.md`。注意：v1/v2/v3 的 C 口径不同，
 答案质量绝对分不可直接比，检索指标干净可比。
+
+## P0 优化实验与双口径评测（2026-12-17）
+
+按用户"开始"执行优化，先做离线诊断（零 API，复用冻结 query_plan），6 组实验结论推翻原方案：
+加 K / 词面重排 / 多跳分解收益均 ≤+6pt；rerank 权重缺失+HuggingFace 502 不可用。
+决定性发现：62% 的"未召回"是同文档不同块的标注错配，父块口径能把 FER@20 从 0.25 提到 0.39。
+详见 `evaluation/results/opt_p0_k_sweep/EXPERIMENT_REPORT.md`。
+
+**已落地（用户选"做第一个"）：双口径检索评测**
+- 新增 `retrieval_metrics_dual.py`（父块单元等价口径，确定性无模糊匹配）、`build_parent_snapshot.py`、
+  `parent_text_snapshot.json` + `parent_unit_snapshot.json`（348 chunk→127 父块单元）。
+- `v3_evaluate_retrieval.py` 现同时输出 strict 与 parent_unit 两套指标；strict 逐项与原报告一致（已校验）。
+- 结果 `gold_v3_b_150/retrieval_metrics_dual.json`：FER@20 strict 0.2533 / parent_unit **0.3867**（软 0.68）；
+  单文档 0.60→0.72、多跳 0.08→0.22。ROUND3_SUMMARY.md / DELIVERY.md 已同步。
+- 未改生产检索逻辑、未动冻结产物；父块快照与 dual 结果为新增文件。
+
+后续优化（未做）：按小标题切块、字间空格清洗、rerank（需先解决权重）。
