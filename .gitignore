@@ -5,6 +5,7 @@
 .server-credentials
 .ssh/
 .venv/
+.model_cache/
 __pycache__/
 *.py[cod]
 .pytest_cache/

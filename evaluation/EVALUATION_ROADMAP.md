@@ -87,23 +87,30 @@ v3 出题口径：完整自然问句、概括性/对比性、依据小标题、�
 
 ### P0 — 立即可做、零外部 API
 
-1. **把双口径 FER 设为默认主指标，回填所有历史报告**
-   - 现状：dual 结果已产出，但 `ROUND3_SUMMARY.md`/`DELIVERY.md` 只是附了一段说明。
-   - 动作：在 `v3_evaluate_retrieval.py` 输出里把 parent_unit 作为主列，strict 作为对照列；重跑一次汇总，确保口径一致。
-   - 验收：所有对外报告同时给出 strict / parent_unit，跨轮对照只用同口径。
+1. **把双口径 FER 设为默认主指标，回填所有历史报告** ✅ 完成（2026-12-17）
+   - 已落地：`v3_evaluate_retrieval.py` 同时输出 strict 与 parent_unit 两套指标（strict 逐项与原报告一致，已校验）；
+     `ROUND3_SUMMARY.md`/`DELIVERY.md`/`STATUS.md` 均已同步双口径，主指标为 parent_unit FER@20=0.3867。
+   - 验收通过：所有对外报告同时给出 strict / parent_unit，跨轮对照只用同口径。
 
-2. **针对"真召回失败"的定向诊断与评测**
-   - 现状：62% 缺口是同文档不同块（已由 parent 口径覆盖）；剩余 **32.6%（30/92 块）是文档都没检索到**——这是唯一真实的召回硬缺口。
-   - 动作：把这 30 块单独成集，逐题看是"文档相关但没进 top20"还是"BM25/dense 都判不相关"，量化上限。
-   - 验收：给出这 30 块的可挽回数（理想检索下能被召回多少）；若上限很低则证明检索已接近该语料的天花板，否则锁定具体失败模式。
+2. **针对"真召回失败"的定向诊断与评测** ✅ 完成（2026-12-17）
+   - 脚本 `opt_p0_doc_miss_diagnose.py`（零 API，复用冻结 query_plan，本地 bge+BM25+RRF 全量排名）。
+   - 结果 `results/opt_p0_doc_miss/{doc_miss_diagnosis.json,DIAGNOSIS_REPORT.md}`。
+   - **结论：不存在"检索判不相关"的硬失败**。dense 30/30、BM25 28/30 有分；严格两路单路都掉出 top100 仅 7/30。
+   - **失败模式锁定为融合与截断，不是召回能力**：块级理想 top20 内仅 1/30、top100 内 15/30；
+     但文档级(parent_unit)理想 top20 内 17/30、top100 内 **29/30** ——绝大多数缺口是同文档不同块/覆盖融合挤压。
+   - 与已有实验自洽：加 K 到 100 只 +1.3pt（最终仍截 top20），rerank 权重仍阻塞；真正杠杆是 parent_unit 口径（已落地），
+     理论上限文档级 top20 可召回 17/30。**据此不再触发新的检索调参实验，边际收益转入 P1 答案质量优化。**
 
 ### P1 — 需要外部依赖或额外投入
 
-3. **语义 rerank（阻塞：模型权重）**
-   - 现状：`retrieval_rerank_backend=none`；`bge-reranker-base` / `multilingual-reranker-small` 本地只有 config、缺权重；HuggingFace 走代理返回 502。
-   - 前置：先解决权重获取（换网络 / modelscope 源 / 手动放置权重文件）。
-   - 动作：在拿到权重后，用**固定证据锚点 A/B**（`opt_p1_fixed_evidence_ab.py` 的框架）在新口径下重估收益——不要再用词面代理下结论。
-   - 验收：parent_unit FER@20 与 nDCG@20 同时提升且单文档题不回退；记录 p95 延迟与调用成本。
+3. **语义 rerank** ✅ 评估完成（2026-12-17），结论：**不设为默认，保留为可选**
+   - 阻塞已解除：modelscope 下载 `bge-reranker-base` 权重（SHA 校验通过），HF 直连/代理证书失败不可用；本地加载成功。
+   - pool=20 干净 A/B（生产配置，75 题）：parent FER@20 0.3867→0.3867（不变）、nDCG@20 0.4485→0.4928、
+     单文档不回退 → **未通过验收**（FER 零变化，因 rerank 输入集=输出集，重排不改集合）。p95 延迟 12.6s(CPU)。
+   - 放大池分析：pool=100 理论上界 0.8133、33/75 题有空间；33 题真实 cross-encoder 救回 6 题，
+     折算全集约 +8pt parent FER@20，但需改 2 项生产配置 + 未分离扩池效应 + GPU 缺失。
+   - **决策**：当前配置下性价比低，不落地为默认；未来上 GPU 且扩池后可做三臂严格 A/B 再定。边际收益转向 P1-4。
+   - 详见 `results/opt_p1_rerank/RERANK_DECISION.md`。
 
 4. **答案质量针对性优化与复评**
    - 现状：跨文档题 45/72，是答案质量最大短板；4 题可答题误拒答、1 题空白无据作答。
@@ -150,5 +157,7 @@ v3 出题口径：完整自然问句、概括性/对比性、依据小标题、�
 | 优化方案（含实测修订） | `evaluation/RAG_OPTIMIZATION_PLAN.md` |
 | 固定锚点 A/B 脚本 | `evaluation/scripts/opt_p1_fixed_evidence_ab.py` |
 | 双口径评测 | `evaluation/scripts/retrieval_metrics_dual.py`、`v3_evaluate_retrieval.py` |
+| P0-2 文档级硬缺口诊断 | `evaluation/scripts/opt_p0_doc_miss_diagnose.py`、`results/opt_p0_doc_miss/DIAGNOSIS_REPORT.md` |
+| P1 rerank 评估与决策 | `evaluation/results/opt_p1_rerank/RERANK_DECISION.md`、`scripts/opt_p1_rerank_ab.py` |
 | 人工校准 rubric | `evaluation/configs/scoring_rubric_v3.md` |
 | 一致性结论 | `evaluation/results/c_in_session_judge_v3/human_calibration/inter_rater_agreement_v3.json` |

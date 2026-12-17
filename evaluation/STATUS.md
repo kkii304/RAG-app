@@ -188,3 +188,38 @@ B 交付清单和哈希：
 - 报告 `results/opt_p1_chunk_clean/EXPERIMENT_REPORT.md`；方案第 7 节行动 2/3 已删除。
 - 结论：两次实验一致证明 v3 低召回是评测口径问题（已修），非检索管线问题；不再全局调切块/清洗/排序。
 后续剩余：rerank（需先解决 cross-encoder 权重）；针对 32.6%「文档未召回」硬缺口的定向召回。
+
+## P0-2 文档级硬缺口定向诊断（2026-12-17，路线图 P0 收尾）
+
+按 `EVALUATION_ROADMAP.md` P0-2 执行：把 evidence_mismatch 中 30 个「文档都没检索到」的必需块单独成集，
+复用冻结 query_plan，零 API（本地 bge-small-zh-v1.5 + BM25 + RRF 全量排名）量化理想检索上限。
+脚本 `scripts/opt_p0_doc_miss_diagnose.py`；结果 `results/opt_p0_doc_miss/`（JSON + DIAGNOSIS_REPORT.md）。
+
+| 维度 | 结果 |
+|---|---|
+| dense 有分 / BM25 有分 | 30/30 / 28/30 |
+| 块级理想 top20 内 / top100 内 | 1/30 / 15/30 |
+| 文档级(parent_unit) 理想 top20 内 / top100 内 | 17/30 / **29/30** |
+| 两路单路都掉出 top100（天花板候选） | 7/30 |
+| 分档 | A top20=1 / B 21–100=14 / C 单路可用=8 / D 两路深=7 |
+
+**结论**：不存在「检索判不相关」的硬失败；失败模式是**融合与截断**，不是召回能力。
+绝大多数缺口在文档级可召回（top100 内 29/30），与 P0 父块口径结论一致；与「加 K 到 100 仅 +1.3pt、
+最终仍截 top20」自洽。据此**不再触发新的检索调参实验**，把已落地的 parent_unit 双口径作为对外主指标，
+边际收益转入 P1 答案质量优化。至此路线图 P0（双口径默认化 + 硬缺口诊断）全部完成；
+剩余 P1（rerank 需权重 / 答案质量优化）、P2（第二评审 / 跨语言 / 扩样本）按前置条件推进。
+
+## P1-3 语义 rerank 评估（2026-12-17，权重阻塞解除 + 评估完成）
+
+- **权重阻塞解除**：HF 直连/代理证书失败；从 modelscope 下载 `bge-reranker-base` 到
+  `.model_cache/bge-reranker-base/`，SHA256 与官方一致，本地 `CrossEncoder(local_files_only=True)` 加载/打分成功。
+- **pool=20 干净 A/B**（生产配置，75 题，`scripts/opt_p1_rerank_ab.py`）：唯一变量=cross-encoder 重排。
+  parent FER@20 0.3867→0.3867（不变）、strict FER 0.2533→0.2533（不变）、nDCG@20 0.4485→0.4928(+0.0443)、
+  多跳 nDCG +0.0631、单文档不回退。召回集合 flip gain/loss 均为 0。
+  **验收未通过**（FER 必须同时提升）：因 rerank 输入集=输出集(pool=20=top20)，重排不改集合。p95 延迟 12.6s(CPU)。
+- **放大池价值**（`opt_p1_rerank_ceiling.py` + `opt_p1_rerank_headroom.py`）：pool=100 理论上界 parent FER 0.8133、
+  33/75 题有空间；33 题真实 cross-encoder 救回 6 题，折算全集约 +8pt（0.3733→0.4533），
+  但需改 2 项生产配置、扩池效应未分离、无 GPU（pool=40 打分 355s/33 题）。
+- **决策**：不设为生产默认（当前配置性价比低、延迟高）；保留为可选优化，未来上 GPU + 扩池后做三臂严格 A/B 再定；
+  边际收益转向 P1-4 答案质量优化。详见 `results/opt_p1_rerank/RERANK_DECISION.md`。
+- 冻结产物与生产默认配置均未改；权重/脚本/结果为新增。
