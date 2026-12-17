@@ -1,0 +1,149 @@
+{
+  "meta": {
+    "note": "candidate_pool=100（cand=40 上限），按 required chunk 位置分桶；零 API 复用冻结 query_plan",
+    "total_required_chunks": 186,
+    "questions": 75
+  },
+  "buckets": {
+    "in_top20": 94,
+    "rank_21_50": 41,
+    "rank_51_100": 19,
+    "not_in_pool": 32
+  },
+  "bucket_rates": {
+    "in_top20": 0.5054,
+    "rank_21_50": 0.2204,
+    "rank_51_100": 0.1022,
+    "not_in_pool": 0.172
+  },
+  "not_in_pool_examples": [
+    {
+      "qid": "gold3-s005",
+      "task_type": "single_doc_fact",
+      "chunk": "paper_01:1",
+      "question": "青年马克思从国家批判转向市民社会批判，经历了哪些关键文本节点？"
+    },
+    {
+      "qid": "gold3-m002",
+      "task_type": "multihop",
+      "chunk": "paper_02:2",
+      "question": "“作为经济社会的市民社会”与“作为政治社会的市民社会”两种谱系有何区别？"
+    },
+    {
+      "qid": "gold3-m006",
+      "task_type": "multihop",
+      "chunk": "paper_05:9",
+      "question": "市民社会中的“异化／交往异化”问题在各文献中被如何解释，出路有何不同？"
+    },
+    {
+      "qid": "gold3-m006",
+      "task_type": "multihop",
+      "chunk": "paper_09:22",
+      "question": "市民社会中的“异化／交往异化”问题在各文献中被如何解释，出路有何不同？"
+    },
+    {
+      "qid": "gold3-m007",
+      "task_type": "multihop",
+      "chunk": "paper_03:0",
+      "question": "“无产阶级”为何被提出为超越市民社会的现实力量，各文献的论证路径有何差异？"
+    },
+    {
+      "qid": "gold3-m009",
+      "task_type": "multihop",
+      "chunk": "paper_10:0",
+      "question": "黑格尔的市民社会结构环节与马克思的批判重构之间是什么关系？"
+    },
+    {
+      "qid": "gold3-m011",
+      "task_type": "multihop",
+      "chunk": "paper_10:0",
+      "question": "关于市民社会概念的历史分期，不同文献给出了哪些划分，彼此如何对应？"
+    },
+    {
+      "qid": "gold3-m013",
+      "task_type": "multihop",
+      "chunk": "paper_09:32",
+      "question": "普选制在市民社会上升为政治存在的过程中起什么作用，不同文献如何论述？"
+    }
+  ],
+  "deep_rank_examples": [
+    {
+      "qid": "gold3-s002",
+      "task_type": "single_doc_fact",
+      "chunk": "paper_10:13",
+      "pos": 34,
+      "question": "黑格尔的市民社会体系由哪三个环节构成，各自的功能是什么？"
+    },
+    {
+      "qid": "gold3-s003",
+      "task_type": "single_doc_fact",
+      "chunk": "paper_01:21",
+      "pos": 29,
+      "question": "《德意志意识形态》中市民社会的“二重性”体现在哪些方面？"
+    },
+    {
+      "qid": "gold3-s005",
+      "task_type": "single_doc_fact",
+      "chunk": "paper_03:1",
+      "pos": 30,
+      "question": "青年马克思从国家批判转向市民社会批判，经历了哪些关键文本节点？"
+    },
+    {
+      "qid": "gold3-s005",
+      "task_type": "single_doc_fact",
+      "chunk": "paper_06:7",
+      "pos": 25,
+      "question": "青年马克思从国家批判转向市民社会批判，经历了哪些关键文本节点？"
+    },
+    {
+      "qid": "gold3-s010",
+      "task_type": "single_doc_fact",
+      "chunk": "paper_02:5",
+      "pos": 46,
+      "question": "黑格尔关于国家与市民社会关系的核心命题是什么？"
+    },
+    {
+      "qid": "gold3-m001",
+      "task_type": "multihop",
+      "chunk": "paper_02:23",
+      "pos": 42,
+      "question": "马克思与黑格尔在“市民社会与国家关系”上的根本分歧是什么？"
+    },
+    {
+      "qid": "gold3-m001",
+      "task_type": "multihop",
+      "chunk": "paper_04:0",
+      "pos": 35,
+      "question": "马克思与黑格尔在“市民社会与国家关系”上的根本分歧是什么？"
+    },
+    {
+      "qid": "gold3-m003",
+      "task_type": "multihop",
+      "chunk": "paper_06:16",
+      "pos": 65,
+      "question": "马克思对黑格尔市民社会理论的“批判”与“超越”分别体现在哪些方面？"
+    }
+  ],
+  "by_task_type": {
+    "single_doc_fact": {
+      "questions": 25,
+      "req": 44,
+      "buckets": {
+        "in_top20": 29,
+        "rank_21_50": 12,
+        "rank_51_100": 2,
+        "not_in_pool": 1
+      }
+    },
+    "multihop": {
+      "questions": 50,
+      "req": 142,
+      "buckets": {
+        "in_top20": 65,
+        "rank_21_50": 29,
+        "rank_51_100": 17,
+        "not_in_pool": 31
+      }
+    }
+  }
+}
