@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "note": "臂A用答案要点（上界，仅判断是否值得做）；臂B仅问题规则分解（生产可行）；复用冻结query_plan",
+    "k": 20
+  },
+  "arms": {
+    "baseline": {
+      "multihop_n": 50,
+      "FER@20": 0.08
+    },
+    "armB_question_decompose": {
+      "multihop_n": 50,
+      "FER@20": 0.1
+    },
+    "armA_gold_points_upper": {
+      "multihop_n": 50,
+      "FER@20": 0.14
+    }
+  }
+}

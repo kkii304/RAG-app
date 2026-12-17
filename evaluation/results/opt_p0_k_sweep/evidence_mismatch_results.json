@@ -1,0 +1,168 @@
+{
+  "meta": {
+    "note": "对 FER@20 未召回的 required chunk 做文本级匹配，区分真检索失败与标注/切块错配",
+    "total_missing_required_chunks": 92
+  },
+  "classes": {
+    "same_doc_no_text": 57,
+    "fuzzy_overlap_same_doc": 5,
+    "doc_not_retrieved": 30
+  },
+  "rates": {
+    "same_doc_no_text": 0.6196,
+    "fuzzy_overlap_same_doc": 0.0543,
+    "doc_not_retrieved": 0.3261
+  },
+  "examples": [
+    {
+      "qid": "gold3-s002",
+      "chunk": "paper_10:13",
+      "class": "same_doc_no_text",
+      "question": "黑格尔的市民社会体系由哪三个环节构成，各自的功能是什么？"
+    },
+    {
+      "qid": "gold3-s003",
+      "chunk": "paper_01:21",
+      "class": "fuzzy_overlap_same_doc",
+      "question": "《德意志意识形态》中市民社会的“二重性”体现在哪些方面？"
+    },
+    {
+      "qid": "gold3-s005",
+      "chunk": "paper_03:1",
+      "class": "same_doc_no_text",
+      "question": "青年马克思从国家批判转向市民社会批判，经历了哪些关键文本节点？"
+    },
+    {
+      "qid": "gold3-s005",
+      "chunk": "paper_06:7",
+      "class": "same_doc_no_text",
+      "question": "青年马克思从国家批判转向市民社会批判，经历了哪些关键文本节点？"
+    },
+    {
+      "qid": "gold3-s005",
+      "chunk": "paper_01:1",
+      "class": "doc_not_retrieved",
+      "question": "青年马克思从国家批判转向市民社会批判，经历了哪些关键文本节点？"
+    },
+    {
+      "qid": "gold3-s010",
+      "chunk": "paper_02:5",
+      "class": "fuzzy_overlap_same_doc",
+      "question": "黑格尔关于国家与市民社会关系的核心命题是什么？"
+    },
+    {
+      "qid": "gold3-m001",
+      "chunk": "paper_02:23",
+      "class": "same_doc_no_text",
+      "question": "马克思与黑格尔在“市民社会与国家关系”上的根本分歧是什么？"
+    },
+    {
+      "qid": "gold3-m001",
+      "chunk": "paper_04:0",
+      "class": "same_doc_no_text",
+      "question": "马克思与黑格尔在“市民社会与国家关系”上的根本分歧是什么？"
+    },
+    {
+      "qid": "gold3-m002",
+      "chunk": "paper_02:2",
+      "class": "same_doc_no_text",
+      "question": "“作为经济社会的市民社会”与“作为政治社会的市民社会”两种谱系有何区别？"
+    },
+    {
+      "qid": "gold3-m003",
+      "chunk": "paper_06:16",
+      "class": "same_doc_no_text",
+      "question": "马克思对黑格尔市民社会理论的“批判”与“超越”分别体现在哪些方面？"
+    },
+    {
+      "qid": "gold3-m004",
+      "chunk": "paper_03:1",
+      "class": "same_doc_no_text",
+      "question": "青年马克思从国家批判走向市民社会批判的转折是怎样发生的，有哪些关键文本节点？"
+    },
+    {
+      "qid": "gold3-m004",
+      "chunk": "paper_02:32",
+      "class": "same_doc_no_text",
+      "question": "青年马克思从国家批判走向市民社会批判的转折是怎样发生的，有哪些关键文本节点？"
+    },
+    {
+      "qid": "gold3-m006",
+      "chunk": "paper_05:9",
+      "class": "doc_not_retrieved",
+      "question": "市民社会中的“异化／交往异化”问题在各文献中被如何解释，出路有何不同？"
+    },
+    {
+      "qid": "gold3-m006",
+      "chunk": "paper_09:22",
+      "class": "doc_not_retrieved",
+      "question": "市民社会中的“异化／交往异化”问题在各文献中被如何解释，出路有何不同？"
+    },
+    {
+      "qid": "gold3-m007",
+      "chunk": "paper_03:0",
+      "class": "fuzzy_overlap_same_doc",
+      "question": "“无产阶级”为何被提出为超越市民社会的现实力量，各文献的论证路径有何差异？"
+    },
+    {
+      "qid": "gold3-m008",
+      "chunk": "paper_01:5",
+      "class": "same_doc_no_text",
+      "question": "“三重规定”“三个原理”与“狭义／广义双重内涵”分别指什么，彼此能否互相印证？"
+    },
+    {
+      "qid": "gold3-m008",
+      "chunk": "paper_02:5",
+      "class": "same_doc_no_text",
+      "question": "“三重规定”“三个原理”与“狭义／广义双重内涵”分别指什么，彼此能否互相印证？"
+    },
+    {
+      "qid": "gold3-m009",
+      "chunk": "paper_10:0",
+      "class": "doc_not_retrieved",
+      "question": "黑格尔的市民社会结构环节与马克思的批判重构之间是什么关系？"
+    },
+    {
+      "qid": "gold3-m009",
+      "chunk": "paper_08:7",
+      "class": "same_doc_no_text",
+      "question": "黑格尔的市民社会结构环节与马克思的批判重构之间是什么关系？"
+    },
+    {
+      "qid": "gold3-m010",
+      "chunk": "paper_05:9",
+      "class": "same_doc_no_text",
+      "question": "劳动在黑格尔与马克思的市民社会理论中分别处于什么地位？"
+    },
+    {
+      "qid": "gold3-m010",
+      "chunk": "paper_08:3",
+      "class": "same_doc_no_text",
+      "question": "劳动在黑格尔与马克思的市民社会理论中分别处于什么地位？"
+    },
+    {
+      "qid": "gold3-m010",
+      "chunk": "paper_05:0",
+      "class": "same_doc_no_text",
+      "question": "劳动在黑格尔与马克思的市民社会理论中分别处于什么地位？"
+    },
+    {
+      "qid": "gold3-m011",
+      "chunk": "paper_08:7",
+      "class": "same_doc_no_text",
+      "question": "关于市民社会概念的历史分期，不同文献给出了哪些划分，彼此如何对应？"
+    },
+    {
+      "qid": "gold3-m011",
+      "chunk": "paper_10:0",
+      "class": "doc_not_retrieved",
+      "question": "关于市民社会概念的历史分期，不同文献给出了哪些划分，彼此如何对应？"
+    },
+    {
+      "qid": "gold3-m012",
+      "chunk": "paper_10:13",
+      "class": "same_doc_no_text",
+      "question": "司法、警察与同业公会在黑格尔和后续批判者那里分别被如何看待？"
+    }
+  ]
+}
