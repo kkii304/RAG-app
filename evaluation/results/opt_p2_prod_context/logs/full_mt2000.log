@@ -1,0 +1,82 @@
+selection full n 150 model deepseek-chat budget_base 12000 item 3000 expand True max_tokens 2000 temperature 0.1 out_root D:\知识库项目-p2\evaluation\results\opt_p2_prod_context\full_mt2000
+gen A gold3-s001 single_doc_fact chars 2696 finish stop ms 7026.8 
+gen A gold3-s002 single_doc_fact chars 1477 finish stop ms 4243.3 
+gen A gold3-s003 single_doc_fact chars 2344 finish stop ms 5586.9 
+gen A gold3-s004 single_doc_fact chars 2527 finish stop ms 5476.0 
+gen A gold3-s005 single_doc_fact chars 1889 finish stop ms 5288.5 
+gen A gold3-s006 single_doc_fact chars 1514 finish stop ms 3657.1 
+gen A gold3-s007 single_doc_fact chars 1183 finish stop ms 3276.3 
+gen A gold3-s008 single_doc_fact chars 1189 finish stop ms 3548.1 
+gen A gold3-s009 single_doc_fact chars 1784 finish stop ms 4355.0 
+gen A gold3-s010 single_doc_fact chars 1265 finish stop ms 4266.2 
+gen A gold3-m001 multihop chars 1754 finish stop ms 4652.7 
+gen A gold3-m002 multihop chars 1372 finish stop ms 3398.1 
+gen A gold3-m003 multihop chars 2330 finish stop ms 5594.2 
+gen A gold3-m004 multihop chars 1965 finish stop ms 5342.1 
+gen A gold3-m005 multihop chars 3527 finish stop ms 8616.1 
+gen A gold3-m006 multihop chars 3421 finish length ms 7963.7 
+gen A gold3-m007 multihop chars 3510 finish length ms 8633.2 
+gen A gold3-m008 multihop chars 2256 finish stop ms 6138.4 
+gen A gold3-m009 multihop chars 3270 finish stop ms 8302.9 
+gen A gold3-m010 multihop chars 2028 finish stop ms 5404.6 
+gen A gold3-m011 multihop chars 2859 finish stop ms 8390.6 
+gen A gold3-m012 multihop chars 2622 finish stop ms 6368.9 
+gen A gold3-m013 multihop chars 1516 finish stop ms 4268.5 
+gen A gold3-m014 multihop chars 1970 finish stop ms 5193.8 
+gen A gold3-m015 multihop chars 2019 finish stop ms 4803.4 
+gen A gold3-m016 multihop chars 3576 finish length ms 8624.4 
+gen A gold3-m017 multihop chars 2309 finish stop ms 5925.5 
+gen A gold3-m018 multihop chars 3558 finish length ms 7429.3 
+gen A gold3-m019 multihop chars 2776 finish stop ms 7759.6 
+gen A gold3-m020 multihop chars 3525 finish stop ms 8631.8 
+gen A gold3-n001 no_answer chars 1029 finish stop ms 3149.6 
+gen A gold3-n002 no_answer chars 218 finish stop ms 1243.4 
+gen A gold3-n003 no_answer chars 374 finish stop ms 1834.6 
+gen A gold3-n004 no_answer chars 1039 finish stop ms 3311.7 
+gen A gold3-n005 no_answer chars 172 finish stop ms 884.8 
+gen A gold3-n006 no_answer chars 721 finish stop ms 2205.7 
+gen A gold3-n007 no_answer chars 825 finish stop ms 2743.6 
+gen A gold3-n008 no_answer chars 660 finish stop ms 2108.3 
+gen A gold3-n009 no_answer chars 519 finish stop ms 1917.9 
+gen A gold3-n010 no_answer chars 395 finish stop ms 2997.0 
+gen A gold3-n011 no_answer chars 271 finish stop ms 1120.5 
+gen A gold3-n012 no_answer chars 419 finish stop ms 1824.4 
+gen A gold3-n013 no_answer chars 822 finish stop ms 2653.7 
+gen A gold3-n014 no_answer chars 312 finish stop ms 1185.8 
+gen A gold3-n015 no_answer chars 486 finish stop ms 2003.4 
+gen A gold3-n016 no_answer chars 280 finish stop ms 1384.9 
+gen A gold3-n017 no_answer chars 889 finish stop ms 2789.6 
+gen A gold3-n018 no_answer chars 666 finish stop ms 2135.4 
+gen A gold3-n019 no_answer chars 496 finish stop ms 1615.1 
+gen A gold3-n020 no_answer chars 977 finish stop ms 2870.6 
+gen A gold3-s011 single_doc_fact chars 3515 finish length ms 7628.3 
+gen A gold3-s012 single_doc_fact chars 2131 finish stop ms 5551.3 
+gen A gold3-s013 single_doc_fact chars 2601 finish stop ms 5760.9 
+gen A gold3-s014 single_doc_fact chars 2437 finish stop ms 5461.5 
+gen A gold3-s015 single_doc_fact chars 1990 finish stop ms 4557.8 
+gen A gold3-s016 single_doc_fact chars 1939 finish stop ms 4708.8 
+gen A gold3-s017 single_doc_fact chars 1805 finish stop ms 4611.2 
+gen A gold3-s018 single_doc_fact chars 841 finish stop ms 2828.5 
+gen A gold3-s019 single_doc_fact chars 1326 finish stop ms 3346.6 
+gen A gold3-s020 single_doc_fact chars 2107 finish stop ms 5367.6 
+gen A gold3-s021 single_doc_fact chars 1431 finish stop ms 3732.5 
+gen A gold3-s022 single_doc_fact chars 2361 finish stop ms 5586.3 
+gen A gold3-s023 single_doc_fact chars 1498 finish stop ms 3973.2 
+gen A gold3-s024 single_doc_fact chars 2284 finish stop ms 5356.0 
+gen A gold3-s025 single_doc_fact chars 1871 finish stop ms 4887.4 
+gen A gold3-m021 multihop chars 3539 finish length ms 9754.5 
+gen A gold3-m022 multihop chars 3522 finish length ms 9220.4 
+gen A gold3-m023 multihop chars 2321 finish stop ms 5961.8 
+gen A gold3-m024 multihop chars 2281 finish stop ms 6776.5 
+gen A gold3-m025 multihop chars 2301 finish stop ms 5758.2 
+gen A gold3-m026 multihop chars 1477 finish stop ms 4505.2 
+gen A gold3-m027 multihop chars 0 finish None ms 593.4 ERR LlmUnavailable: 模型服务返回错误 402: {"error":{"message":"Insufficient Balance (request_id: 3b6f5e55-0b5c-4510-8858-14b21a83f28
+gen A gold3-m028 multihop chars 0 finish None ms 549.1 ERR LlmUnavailable: 模型服务返回错误 402: {"error":{"message":"Insufficient Balance (request_id: de0ea51d-abf2-4fef-9128-64a61e1119c
+gen A gold3-m029 multihop chars 0 finish None ms 538.2 ERR LlmUnavailable: 模型服务返回错误 402: {"error":{"message":"Insufficient Balance (request_id: 0da2c99a-f802-436d-9502-b96aa558cb0
+stop arm A after 3 consecutive errors
+done A n 71 errors 3
+gen B gold3-s001 single_doc_fact chars 0 finish None ms 616.4 ERR LlmUnavailable: 模型服务返回错误 402: {"error":{"message":"Insufficient Balance (request_id: bd1a6164-3118-4ed9-ab4b-f112cb1a14f
+gen B gold3-s002 single_doc_fact chars 0 finish None ms 582.8 ERR LlmUnavailable: 模型服务返回错误 402: {"error":{"message":"Insufficient Balance (request_id: 1206fb63-e8a9-4082-b785-7446037d506
+gen B gold3-s003 single_doc_fact chars 0 finish None ms 836.5 ERR LlmUnavailable: 模型服务返回错误 402: {"error":{"message":"Insufficient Balance (request_id: a9d3d6a2-d0fe-46ce-8816-ca01f62a41c
+stop arm B after 3 consecutive errors
+done B n 0 errors 3

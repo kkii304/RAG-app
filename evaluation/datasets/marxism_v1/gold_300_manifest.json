@@ -1,0 +1,36 @@
+{
+  "created_at": "2026-12-13T11:00:38.760890+00:00",
+  "workspace_id": "4d51dd35-0c0b-40b2-8d14-fcb31c67597e",
+  "model": "deepseek-chat",
+  "temperature": 0.1,
+  "index_version": "recursive_v3_700_100_8fd5e396f8cbb247",
+  "query_count": 300,
+  "task_types": {
+    "multihop": 120,
+    "no_answer": 60,
+    "single_doc_fact": 120
+  },
+  "splits": {
+    "adversarial": 60,
+    "dev": 120,
+    "test": 120
+  },
+  "chapters": {
+    "导论": 25,
+    "导论+第一章": 8,
+    "第一章": 25,
+    "第一章+第二章": 8,
+    "第七章": 25,
+    "第三章": 25,
+    "第三章+第六章": 8,
+    "第二章": 25,
+    "第五章": 25,
+    "第六章": 25,
+    "第六章+第七章": 8,
+    "第四章": 25,
+    "第四章+第五章": 8,
+    "跨章节/边界": 60
+  },
+  "pilot_evidence_excluded": 60,
+  "review_status": "pending_human_review"
+}

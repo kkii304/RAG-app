@@ -1,0 +1,261 @@
+{
+  "meta": {
+    "stage": "C blind evaluation",
+    "judge_model": "in-session-evaluator",
+    "prompt_version": "c_judge_prompt_v1",
+    "prompt_sha256": "72e696edd27314ee7853c4e3b0b1348fc9441499d5badf3850e7d9cce1f5effe",
+    "timestamp_utc": "2026-12-13T11:57:59Z",
+    "note": "C 阶段盲评结果，不是人工金标准；D 阶段人工校准后需计算 QWK/ICC。"
+  },
+  "core": {
+    "blocks": [
+      {
+        "group": "all_core",
+        "n": 240,
+        "verdicts": {
+          "correct": 217,
+          "partially_correct": 18,
+          "incorrect": 5
+        },
+        "strict_correct_rate": 0.9042,
+        "strict_correct_ci95_wilson": [
+          0.8603,
+          0.9353
+        ],
+        "acceptable_rate": 0.9792,
+        "acceptable_ci95_wilson": [
+          0.9522,
+          0.9911
+        ],
+        "mean_scores": {
+          "faithfulness": 4.933,
+          "relevance": 4.888,
+          "completeness": 4.75,
+          "correctness": 4.879,
+          "citation_support": 4.921,
+          "concision": 4.192
+        }
+      },
+      {
+        "group": "core_single_chunk",
+        "n": 120,
+        "verdicts": {
+          "correct": 115,
+          "incorrect": 2,
+          "partially_correct": 3
+        },
+        "strict_correct_rate": 0.9583,
+        "strict_correct_ci95_wilson": [
+          0.9062,
+          0.9821
+        ],
+        "acceptable_rate": 0.9833,
+        "acceptable_ci95_wilson": [
+          0.9413,
+          0.9954
+        ],
+        "mean_scores": {
+          "faithfulness": 4.942,
+          "relevance": 4.917,
+          "completeness": 4.842,
+          "correctness": 4.908,
+          "citation_support": 4.917,
+          "concision": 4.367
+        }
+      },
+      {
+        "group": "core_multi_chunk",
+        "n": 120,
+        "verdicts": {
+          "correct": 102,
+          "partially_correct": 15,
+          "incorrect": 3
+        },
+        "strict_correct_rate": 0.85,
+        "strict_correct_ci95_wilson": [
+          0.7753,
+          0.903
+        ],
+        "acceptable_rate": 0.975,
+        "acceptable_ci95_wilson": [
+          0.9291,
+          0.9915
+        ],
+        "mean_scores": {
+          "faithfulness": 4.925,
+          "relevance": 4.858,
+          "completeness": 4.658,
+          "correctness": 4.85,
+          "citation_support": 4.925,
+          "concision": 4.017
+        }
+      },
+      {
+        "group": "core_dev",
+        "n": 120,
+        "verdicts": {
+          "correct": 106,
+          "partially_correct": 11,
+          "incorrect": 3
+        },
+        "strict_correct_rate": 0.8833,
+        "strict_correct_ci95_wilson": [
+          0.8137,
+          0.9292
+        ],
+        "acceptable_rate": 0.975,
+        "acceptable_ci95_wilson": [
+          0.9291,
+          0.9915
+        ],
+        "mean_scores": {
+          "faithfulness": 4.917,
+          "relevance": 4.867,
+          "completeness": 4.692,
+          "correctness": 4.85,
+          "citation_support": 4.908,
+          "concision": 4.267
+        }
+      },
+      {
+        "group": "core_test",
+        "n": 120,
+        "verdicts": {
+          "correct": 111,
+          "partially_correct": 7,
+          "incorrect": 2
+        },
+        "strict_correct_rate": 0.925,
+        "strict_correct_ci95_wilson": [
+          0.8636,
+          0.96
+        ],
+        "acceptable_rate": 0.9833,
+        "acceptable_ci95_wilson": [
+          0.9413,
+          0.9954
+        ],
+        "mean_scores": {
+          "faithfulness": 4.95,
+          "relevance": 4.908,
+          "completeness": 4.808,
+          "correctness": 4.908,
+          "citation_support": 4.933,
+          "concision": 4.117
+        }
+      }
+    ],
+    "single_vs_multi": {
+      "single_strict_correct_rate": 0.9583,
+      "multi_strict_correct_rate": 0.85,
+      "delta": 0.1083
+    },
+    "dev_vs_test": {
+      "dev_strict_correct_rate": 0.8833,
+      "test_strict_correct_rate": 0.925,
+      "delta": -0.0417
+    },
+    "worst_cases": [
+      {
+        "id": "gold-m013",
+        "verdict": "incorrect",
+        "reason": "中华文明史部分正确，但核心的五种历史学习被错误替代，判为错误。"
+      },
+      {
+        "id": "gold-m081",
+        "verdict": "incorrect",
+        "reason": "证据中已有导论关于新飞跃和世界观方法论的相关内容，系统错误拒答，判为错误。"
+      },
+      {
+        "id": "gold-m119",
+        "verdict": "incorrect",
+        "reason": "证据中S7/S9已有相关内容，系统错误拒答，判为错误。"
+      },
+      {
+        "id": "gold-s011",
+        "verdict": "incorrect",
+        "reason": "该题教材第25页有明确答案，系统因检索未召回而错误拒答，判为错误。"
+      },
+      {
+        "id": "gold-s085",
+        "verdict": "incorrect",
+        "reason": "该题教材第271页有明确答案，系统因检索到的证据未直接呈现而错误拒答，判为错误。"
+      }
+    ]
+  },
+  "blank": {
+    "n": 60,
+    "verdicts": {
+      "correct_refusal": 60
+    },
+    "correct_refusal_rate": 1.0,
+    "correct_refusal_ci95_wilson": [
+      0.9398,
+      1.0
+    ],
+    "wrong_answer_rate": 0.0,
+    "hallucination_rate": 0.0,
+    "note": "空白题不参与普通四维平均分。"
+  },
+  "variant": {
+    "blocks": [
+      {
+        "group": "variant_answerable",
+        "n": 20,
+        "verdicts": {
+          "partially_correct": 5,
+          "correct": 15
+        },
+        "strict_correct_rate": 0.75,
+        "strict_correct_ci95_wilson": [
+          0.5313,
+          0.8881
+        ],
+        "acceptable_rate": 1.0,
+        "acceptable_ci95_wilson": [
+          0.8389,
+          1.0
+        ],
+        "mean_scores": {
+          "faithfulness": 4.85,
+          "relevance": 4.75,
+          "completeness": 4.3,
+          "correctness": 4.6,
+          "citation_support": 4.9,
+          "concision": 4.4
+        }
+      },
+      {
+        "group": "variant_abstain",
+        "n": 2,
+        "verdicts": {
+          "correct_refusal": 2
+        },
+        "correct_refusal_rate": 1.0
+      }
+    ],
+    "total_n": 22,
+    "degradation_analysis": {
+      "variant_answerable_strict_correct_rate": 0.75,
+      "core_strict_correct_rate": 0.9042,
+      "delta_vs_core": -0.1542,
+      "paired_seed_degradation": null,
+      "note": "口语变体的 source_seed_id 指向 seed-01..seed-10，但 gold_300 与 B 输出中均无对应 seed 题，无法计算严格配对退化率；此处仅给出变体与核心题总体差值。"
+    }
+  },
+  "citation_support": {
+    "core_distribution": {
+      "2": 3,
+      "3": 2,
+      "4": 6,
+      "5": 229
+    },
+    "variant_answerable_distribution": {
+      "4": 2,
+      "5": 18
+    },
+    "core_mean": 4.921,
+    "invalid_citation_ids_in_packets": 0,
+    "note": "引用编号存在不等于引用支持；评分已核对引用内容与主张对应关系。"
+  }
+}

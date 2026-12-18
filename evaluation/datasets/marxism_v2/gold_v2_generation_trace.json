@@ -1,0 +1,26 @@
+{
+  "created_at": "2026-12-16T10:46:22.397809+00:00",
+  "generator": "in-session-evaluator (deterministic rules, zero API)",
+  "seed": 20261216,
+  "chunk_count": 348,
+  "evidence_sentence_pool": 522,
+  "index_version": "recursive_v3_700_100_8fd5e396f8cbb247",
+  "allowed_document_ids": [
+    "paper_01",
+    "paper_02",
+    "paper_03",
+    "paper_04",
+    "paper_05",
+    "paper_06",
+    "paper_07",
+    "paper_08",
+    "paper_09",
+    "paper_10"
+  ],
+  "design_notes": [
+    "evidence_text 取真实 chunk 中的完整句（去除 PDF 字间排版空格后仍与 chunk 原文一致）",
+    "跨文档多跳/消歧题两条证据强制来自不同 document_id",
+    "空白题为近邻概念难空白题，已做词面泄漏核查",
+    "所有题 allowed_document_ids 均为全部 10 篇，最大化近邻干扰"
+  ]
+}

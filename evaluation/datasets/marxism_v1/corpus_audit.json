@@ -1,0 +1,100 @@
+{
+  "pdf": "D:\\评测文档\\知识源_马原书.pdf",
+  "pdf_sha256": "6738756d26d80dda332af6ed45eff4dd568b7eea147ae4f6a71227dd774c2142",
+  "page_count": 364,
+  "metadata": {
+    "/CreationDate": "D:20230208071811Z",
+    "/Creator": "ABBYY FineReader 15",
+    "/ModDate": "D:20230208152730+08'00'",
+    "/Producer": "ABBYY FineReader PDF 15"
+  },
+  "page_status_counts": {
+    "empty": 1,
+    "ok": 359,
+    "short": 4
+  },
+  "empty_pages": [
+    5
+  ],
+  "verified_blank_pages": [
+    5
+  ],
+  "unverified_empty_pages": [],
+  "short_pages": [
+    1,
+    2,
+    362,
+    364
+  ],
+  "pages_with_printed_number": 353,
+  "printed_page_mapping": {
+    "body_start_pdf_page": 10,
+    "body_end_pdf_page": 362,
+    "printed_page_offset": 9,
+    "body_pages_mapped": 353
+  },
+  "duplicate_text_groups": [],
+  "sampled_pages": [
+    1,
+    5,
+    10,
+    19,
+    35,
+    36,
+    39,
+    40,
+    41,
+    91,
+    161,
+    162,
+    182,
+    247,
+    248,
+    255,
+    273,
+    335,
+    336,
+    364
+  ],
+  "ocr": {
+    "sample_count": 20,
+    "error_count": 0,
+    "errors": [],
+    "cer_avg": 0.0324,
+    "cer_max": 0.3448,
+    "body_sample_count": 17,
+    "body_cer_avg": 0.0078,
+    "body_cer_max": 0.0196,
+    "sequence_similarity_avg": 0.9784,
+    "sequence_similarity_min": 0.7917,
+    "ocr_backend": "auto",
+    "ocr_language": "user_profile"
+  },
+  "chunking": {
+    "strategy": "recursive_v3",
+    "chunk_size": 700,
+    "chunk_overlap": 100,
+    "config_hash": "8fd5e396f8cbb247",
+    "index_version": "recursive_v3_700_100_8fd5e396f8cbb247",
+    "parse_unit_count": 363,
+    "chunk_count": 657,
+    "pages_with_chunks": 363,
+    "pages_without_chunks": [],
+    "parse_warnings": [
+      "第 5 页未提取到文本，可能是扫描页"
+    ]
+  },
+  "gates": {
+    "all_empty_pages_verified": true,
+    "all_content_pages_have_chunks": true,
+    "body_ocr_average_cer_at_most_0_03": true,
+    "body_ocr_max_cer_at_most_0_08": true,
+    "no_exact_duplicate_pages": true,
+    "body_printed_page_mapping_complete": true
+  },
+  "gate_passed": true,
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.15.2"
+  }
+}

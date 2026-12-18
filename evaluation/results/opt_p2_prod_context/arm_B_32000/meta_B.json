@@ -1,0 +1,18 @@
+{
+  "note": "P2 步骤1 送模上下文预算 A/B：冻结检索 + 真实 build_llm_context + 生产 SYSTEM_PROMPT/消息格式，仅改 context_max_chars",
+  "arm": "B",
+  "arm_name": "prod_32000",
+  "budget": 32000,
+  "item_budget": 3000,
+  "expand_parent": true,
+  "model": "deepseek-chat",
+  "temperature": 0.1,
+  "max_tokens": 900,
+  "prompt": "app.llm.SYSTEM_PROMPT",
+  "prompt_sha256": "773872dff10321fd903bc9c9e57ebe6471cb92105dc0aeeee9968ea45f53db76",
+  "message_format": "production build_payload: <source id=... file=... location=...> + <question>",
+  "dataset": "marxism_v3 frozen rag_outputs (generation-only re-run)",
+  "n_requested": 48,
+  "n_done": 48,
+  "errors": []
+}

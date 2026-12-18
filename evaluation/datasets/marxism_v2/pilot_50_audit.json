@@ -1,0 +1,9 @@
+{
+  "count": 50,
+  "method": "A（会话内智能体）确定性构造，零 API；未启用 generate_pilot_50.py",
+  "rubric_calibration": "acceptable_answers 允许等价表述；rubric 沿用 scoring_rubric_v1.md",
+  "review_status": "auto_validated_pending_human_review",
+  "task_types": {
+    "single_doc_fact": 50
+  }
+}

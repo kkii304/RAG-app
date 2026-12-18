@@ -1,0 +1,38 @@
+{
+  "design": "同一被测系统（embedding/chunk/top_k/rerank/RRF/生成模型不变），只换题目构造口径；v2 已作废仅存档",
+  "caveat": "v1/v2/v3 的 C 评分口径不同，答案质量绝对分不可直接比较；检索指标为程序客观计算，可直接比较",
+  "retrieval": {
+    "full_evidence_recall_at_20": {
+      "v1": 0.9042,
+      "v2_void": 0.3417,
+      "v3": 0.2533,
+      "delta_v3_vs_v1": -0.6509
+    },
+    "hit_at_20": {
+      "v1": 0.9917,
+      "v2_void": 0.7042,
+      "v3": 0.8667,
+      "delta_v3_vs_v1": -0.125
+    },
+    "ndcg_at_20": {
+      "v1": 0.7922,
+      "v2_void": 0.2405,
+      "v3": 0.3711,
+      "delta_v3_vs_v1": -0.4211
+    }
+  },
+  "answer_quality": {
+    "v1_core_strict_correct_rate": 0.9042,
+    "v2_void_core_strict_correct_rate": 0.1583,
+    "v3_core_correct_rate": 0.64,
+    "v3_blank_correct_refusal_rate": 0.98,
+    "v3_variant_correct_rate": 0.72
+  },
+  "difficulty": {
+    "v3_question_count": 150,
+    "v3_multihop_share": 0.6667,
+    "v3_cross_document_questions": 20,
+    "v3_pilot": false,
+    "v3_scale": "150 (125 core + 25 variants)"
+  }
+}

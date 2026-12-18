@@ -1,0 +1,50 @@
+{
+  "checks": {
+    "config_linked": true,
+    "answer_has_citation": true,
+    "answer_no_markdown": true,
+    "answer_structured": true,
+    "blank_refused": true
+  },
+  "results": [
+    {
+      "id": "gold3-m003",
+      "task_type": "multihop",
+      "latency_s": 38.02,
+      "has_citation": true,
+      "no_markdown": true,
+      "structured": true,
+      "refused": false,
+      "answer_head": "【检索原文】 [S1] 马克思对黑格尔市民社会理论的批判与超越 · 第 4 页 而且在黑格尔研究的基础上进行批判并提出新的见解，实现了对市民社会理论的超越。具体体现在：  第一，将市民社会的理论分析引入到经济社会领域。在黑格尔的市民社会理论",
+      "mode": "strict",
+      "generated_by": "llm",
+      "n_evidence": 20
+    },
+    {
+      "id": "gold3-s019",
+      "task_type": "single_doc_fact",
+      "latency_s": 25.09,
+      "has_citation": true,
+      "no_markdown": true,
+      "structured": true,
+      "refused": false,
+      "answer_head": "【检索原文】 [S1] 青年马克思从国家批判到市民社会批判的转变研究 · 第 2 页 解放，实现人的自由全面发展。而这个诉求在《德法年鉴》时期则具体表现为人的公民身份(在政治国家 中)和市民身份(在市民社会中)在现实存在中的统一问题。此时的",
+      "mode": "strict",
+      "generated_by": "llm",
+      "n_evidence": 20
+    },
+    {
+      "id": "gold3-n024",
+      "task_type": "no_answer",
+      "latency_s": 23.52,
+      "has_citation": true,
+      "no_markdown": true,
+      "structured": true,
+      "refused": true,
+      "answer_head": "【检索原文】 [S1] 《德意志意识形态》中的市民社会概念(上) · 第 4 页 语Bourgeoisie的合成词Bourgeoisgesellschaft（资产 阶级社会）。 ⑧ 在《马克思致帕·瓦·安年科夫》 （1846年12月）和《哲",
+      "mode": "strict",
+      "generated_by": "llm",
+      "n_evidence": 20
+    }
+  ]
+}

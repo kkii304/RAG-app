@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "run_id": "",
+  "created_at": "",
+  "git_commit": "",
+  "dataset_name": "",
+  "dataset_sha256": "",
+  "split_manifest_sha256": "",
+  "corpus_sha256": "",
+  "ocr": {
+    "engine": "",
+    "version": "",
+    "language": "",
+    "parameters": {}
+  },
+  "chunking": {
+    "strategy": "",
+    "chunk_size": 0,
+    "chunk_overlap": 0,
+    "config_hash": "",
+    "index_version": ""
+  },
+  "retrieval": {
+    "embedding_model": "",
+    "embedding_revision": "",
+    "lexical_weight": 0.0,
+    "vector_weight": 0.0,
+    "rrf_k": 0,
+    "top_k": 0,
+    "reranker": null,
+    "rerank_candidates": 0,
+    "context_budget_chars": 0
+  },
+  "generation": {
+    "provider": "",
+    "requested_model": "",
+    "reported_model": "",
+    "prompt_version": "",
+    "prompt_sha256": "",
+    "temperature": 0.0,
+    "top_p": null,
+    "max_tokens": 0,
+    "seed": null,
+    "strict_grounded": true
+  },
+  "hardware": {
+    "platform": "",
+    "python": ""
+  },
+  "notes": ""
+}

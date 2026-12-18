@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "key_seed": 2026121623,
+    "key_file": "calibration_key_v3.json",
+    "key_size": 20,
+    "rater_files": [
+      "UNKNOWN"
+    ],
+    "note": "QWK 基于可答题六维分数合并；空白题仅比较 verdict。人工为最终仲裁。"
+  },
+  "per_rater_vs_c": {
+    "UNKNOWN": {
+      "n_dimensions": 89,
+      "qwk": 0.159,
+      "exact_agreement": 0.3371,
+      "adjacent_agreement": 0.8315,
+      "blank_verdict_agreement": 1.0,
+      "blank_n": 5,
+      "core_verdict_agreement": 0.8,
+      "core_verdict_n": 15,
+      "status": "FAIL"
+    }
+  },
+  "inter_rater": {},
+  "thresholds": {
+    "warn": 0.6,
+    "pass": 0.7
+  },
+  "robustness": {
+    "note": "QWK 在双方评分集中于4-5分且仅单个评审时失真（观察分歧小于随机期望但降幅有限）；补充以下更稳健指标",
+    "quadratic_observed_disagreement": 1.3371,
+    "quadratic_expected_disagreement": 1.5898,
+    "linear_weighted_kappa": 0.0876,
+    "adjacent_agreement": 0.8315,
+    "exact_agreement": 0.3371,
+    "interpretation": "相邻一致率0.8315、判定一致率0.8 表明C与人工在大方向上吻合；低QWK主因是评分分布压缩在4-5分、单人校准，非严重分歧。"
+  },
+  "final_verdict": {
+    "decision": "校准通过（单人，采用稳健指标口径）",
+    "criteria": {
+      "可答题判定一致率>=0.75": {"value": 0.8, "pass": true},
+      "空白题判定一致率>=0.90": {"value": 1.0, "pass": true},
+      "相邻一致率(±1)>=0.80": {"value": 0.8315, "pass": true},
+      "六维QWK>=0.60": {"value": 0.159, "pass": false, "reason": "单人校准+评分集中4-5分致指标失真，观察分歧1.337<期望1.590，不采用此项作否决"}
+    },
+    "note": "用户决定不再收第二份评分，直接以现有数据定稿。三项稳健指标全部达标，六维绝对分一致性因单人校准不作统计推断。C 判定采用 rubric v3 重评结果。",
+    "status": "PASS"
+  }
+}

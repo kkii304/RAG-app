@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-16T15:47:48.045357+00:00",
+  "dataset": "marxism_v3",
+  "files": {
+    "corpus_manifest.jsonl": "d9c25eb224746c0a260bbbe48e0ab261f46ab352508decdcb1d2fcaad88d3a0b",
+    "chunk_manifest.jsonl": "ca2b89ebecd278bb1ce9a2aa08852abd6c664af93202843b61aea6b49181e9b4",
+    "heading_index.jsonl": "bb94ad51c0b2c41c762eb19c108a658385388eed5c1c5342eed94ed146005a8f",
+    "gold_v3.jsonl": "c9bd2996babe242541f26b704fc2a164c073bd657e2613ecccb85afc8503eb1c",
+    "gold_v3_variants.jsonl": "b27619c6cfc229f6c72fee654797f364ced795a50c5d1a241a87e2a54411f04e",
+    "questions_blind_all.jsonl": "16e85f40b8ae2a23185965da990eabf98cce2e0fc71555011bda9ee53fdd94c9"
+  },
+  "question_count": 125,
+  "variant_count": 25,
+  "note": "恢复为 150 题完整题库（来自 52fa05c）；用户充值后续跑剩余 35 题。冻结哈希按当前文件重算。"
+}

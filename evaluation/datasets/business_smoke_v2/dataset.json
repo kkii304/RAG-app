@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "business_smoke_v2",
+  "description": "马克思主义基本原理教材的首轮问答评测集。",
+  "language": "zh-CN",
+  "corpus_manifest": "corpus_manifest.jsonl",
+  "queries": "queries.jsonl",
+  "corpus_root": "../../../../评测文档",
+  "splits": [
+    "dev",
+    "test"
+  ],
+  "confidentiality": "restricted"
+}

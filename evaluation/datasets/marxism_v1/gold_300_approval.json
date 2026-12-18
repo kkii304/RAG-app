@@ -1,0 +1,12 @@
+{
+  "dataset": "marxism_v1",
+  "phase": "gold_300",
+  "query_count": 300,
+  "variant_count": 22,
+  "approved_at": "2026-12-13",
+  "approved_by": "business_owner_via_chat",
+  "gold_sha256": "c1efd2dc3459158b1723213b1771d243e6d670af55e7d020e1a2a605490a7ffb",
+  "variants_sha256": "a35755ec1d21026054cf66a648af7e3815f3162b0c98d8dae0f7c82531db91bf",
+  "split_changed_rows": 30,
+  "evidence_leakage_count": 0
+}

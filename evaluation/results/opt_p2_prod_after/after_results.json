@@ -1,0 +1,3371 @@
+{
+  "meta": {
+    "note": "P2 步骤3 产品级前后对比：before=冻结 v3 B（评测提示词/temp0/mt900/预算12000/PRF开），after=当前生产（no_prf 重放/32000/生产提示词/temp0.1/mt2000）；多变量合并对比，不做单变量归因",
+    "method": "R1/R2 随机隐藏版本后按 rubric_v3 逐要点盲判（同一协议重判 before）；空白题按关键词机械判定拒答",
+    "published_v3_reference": {
+      "core_correct_rate": 0.64,
+      "blank_correct_refusal": 0.98,
+      "variant_correct_rate": 0.72,
+      "note": "v3 语义判定口径，仅作参照；本表 before 为同协议重判值"
+    },
+    "after_config": {
+      "budget": 32000,
+      "max_tokens": 2000,
+      "temperature": 0.1,
+      "prompt_sha256": "773872dff10321fd903bc9c9e57ebe6471cb92105dc0aeeee9968ea45f53db76",
+      "query_prf_enabled": false,
+      "retrieval": "frozen query_plan minus PRF, local replay (zero API), rerank=none, coverage fusion on"
+    },
+    "after_finish_reason_counts": {
+      "stop": 136,
+      "length": 14
+    }
+  },
+  "per_question": [
+    {
+      "id": "gold3-m001",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "dev",
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m002",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "test",
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m003",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "dev",
+      "after": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial"
+        ]
+      },
+      "before": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m004",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "test",
+      "after": {
+        "coverage": 0.6667,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "hit",
+          "miss"
+        ]
+      },
+      "before": {
+        "coverage": 0.6667,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "hit",
+          "miss"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m005",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "dev",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 0.25,
+        "verdict": "incorrect",
+        "points": [
+          "miss",
+          "partial"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m006",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "test",
+      "before": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "miss",
+          "partial"
+        ]
+      },
+      "after": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial",
+          "miss"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m007",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "dev",
+      "before": {
+        "coverage": 0.8333,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "hit",
+          "partial"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m008",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "test",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit",
+          "miss"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m009",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "dev",
+      "before": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m010",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "test",
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m011",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "dev",
+      "after": {
+        "coverage": 0.6667,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "hit",
+          "miss"
+        ]
+      },
+      "before": {
+        "coverage": 0.0,
+        "verdict": "incorrect",
+        "points": [
+          "miss",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m012",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "test",
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m013",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "dev",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m014",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "test",
+      "before": {
+        "coverage": 0.8333,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "hit",
+          "partial"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m015",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "dev",
+      "before": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "miss"
+        ]
+      },
+      "after": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "miss"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m016",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "test",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "miss"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m017",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "dev",
+      "before": {
+        "coverage": 0.8333,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m018",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "test",
+      "before": {
+        "coverage": 0.6667,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "partial",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m019",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "dev",
+      "before": {
+        "coverage": 0.8333,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m020",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "test",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m021",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "dev",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m022",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "test",
+      "before": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m023",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "dev",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m024",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "test",
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m025",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "dev",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m026",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "test",
+      "after": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "partial"
+        ]
+      },
+      "before": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "partial"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m027",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "dev",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m028",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "test",
+      "before": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m029",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "dev",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m030",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "test",
+      "after": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial",
+          "miss"
+        ]
+      },
+      "before": {
+        "coverage": 0.3333,
+        "verdict": "incorrect",
+        "points": [
+          "hit",
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m031",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "dev",
+      "before": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "partial"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m032",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "test",
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m033",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "dev",
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m034",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "test",
+      "after": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "partial"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m035",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "dev",
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m036",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "test",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m037",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "dev",
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m038",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "test",
+      "before": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m039",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "dev",
+      "before": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m040",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "test",
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m041",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "dev",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m042",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "test",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m043",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "dev",
+      "after": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "miss"
+        ]
+      },
+      "before": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "miss"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m044",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "test",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m045",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "dev",
+      "after": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial"
+        ]
+      },
+      "before": {
+        "coverage": 0.0,
+        "verdict": "incorrect",
+        "points": [
+          "miss",
+          "miss"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m046",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "test",
+      "after": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 0.25,
+        "verdict": "incorrect",
+        "points": [
+          "miss",
+          "partial"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m047",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "dev",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m048",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "test",
+      "after": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial"
+        ]
+      },
+      "before": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m049",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "dev",
+      "before": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "miss",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m050",
+      "group": "core",
+      "task_type": "multihop",
+      "split": "test",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s001",
+      "group": "core",
+      "task_type": "single_doc_fact",
+      "split": "dev",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 0.6667,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial",
+          "partial"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s002",
+      "group": "core",
+      "task_type": "single_doc_fact",
+      "split": "test",
+      "before": {
+        "coverage": 0.6667,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "miss",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s003",
+      "group": "core",
+      "task_type": "single_doc_fact",
+      "split": "dev",
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s004",
+      "group": "core",
+      "task_type": "single_doc_fact",
+      "split": "test",
+      "before": {
+        "coverage": 0.3333,
+        "verdict": "incorrect",
+        "points": [
+          "hit",
+          "miss",
+          "miss"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s005",
+      "group": "core",
+      "task_type": "single_doc_fact",
+      "split": "dev",
+      "after": {
+        "coverage": 0.6667,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "hit",
+          "miss"
+        ]
+      },
+      "before": {
+        "coverage": 0.6667,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "hit",
+          "miss"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s006",
+      "group": "core",
+      "task_type": "single_doc_fact",
+      "split": "test",
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s007",
+      "group": "core",
+      "task_type": "single_doc_fact",
+      "split": "dev",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s008",
+      "group": "core",
+      "task_type": "single_doc_fact",
+      "split": "test",
+      "before": {
+        "coverage": 0.6667,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "hit",
+          "miss"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s009",
+      "group": "core",
+      "task_type": "single_doc_fact",
+      "split": "dev",
+      "before": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "partial"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s010",
+      "group": "core",
+      "task_type": "single_doc_fact",
+      "split": "test",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 0.3333,
+        "verdict": "incorrect",
+        "points": [
+          "miss",
+          "miss",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s011",
+      "group": "core",
+      "task_type": "single_doc_fact",
+      "split": "dev",
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s012",
+      "group": "core",
+      "task_type": "single_doc_fact",
+      "split": "test",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s013",
+      "group": "core",
+      "task_type": "single_doc_fact",
+      "split": "dev",
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s014",
+      "group": "core",
+      "task_type": "single_doc_fact",
+      "split": "test",
+      "after": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s015",
+      "group": "core",
+      "task_type": "single_doc_fact",
+      "split": "dev",
+      "after": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial"
+        ]
+      },
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s016",
+      "group": "core",
+      "task_type": "single_doc_fact",
+      "split": "test",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s017",
+      "group": "core",
+      "task_type": "single_doc_fact",
+      "split": "dev",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s018",
+      "group": "core",
+      "task_type": "single_doc_fact",
+      "split": "test",
+      "before": {
+        "coverage": 0.0,
+        "verdict": "incorrect",
+        "points": [
+          "miss",
+          "miss"
+        ]
+      },
+      "after": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "miss"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s019",
+      "group": "core",
+      "task_type": "single_doc_fact",
+      "split": "dev",
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s020",
+      "group": "core",
+      "task_type": "single_doc_fact",
+      "split": "test",
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s021",
+      "group": "core",
+      "task_type": "single_doc_fact",
+      "split": "dev",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s022",
+      "group": "core",
+      "task_type": "single_doc_fact",
+      "split": "test",
+      "before": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "miss"
+        ]
+      },
+      "after": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "miss"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s023",
+      "group": "core",
+      "task_type": "single_doc_fact",
+      "split": "dev",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "miss",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s024",
+      "group": "core",
+      "task_type": "single_doc_fact",
+      "split": "test",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s025",
+      "group": "core",
+      "task_type": "single_doc_fact",
+      "split": "dev",
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-var-001",
+      "group": "variant",
+      "task_type": "multihop",
+      "split": "dev",
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-var-002",
+      "group": "variant",
+      "task_type": "multihop",
+      "split": "test",
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-var-003",
+      "group": "variant",
+      "task_type": "multihop",
+      "split": "dev",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial"
+        ]
+      }
+    },
+    {
+      "id": "gold3-var-004",
+      "group": "variant",
+      "task_type": "multihop",
+      "split": "test",
+      "before": {
+        "coverage": 0.6667,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "hit",
+          "miss"
+        ]
+      },
+      "after": {
+        "coverage": 0.6667,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "hit",
+          "miss"
+        ]
+      }
+    },
+    {
+      "id": "gold3-var-005",
+      "group": "variant",
+      "task_type": "multihop",
+      "split": "dev",
+      "after": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial"
+        ]
+      },
+      "before": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial"
+        ]
+      }
+    },
+    {
+      "id": "gold3-var-006",
+      "group": "variant",
+      "task_type": "multihop",
+      "split": "test",
+      "after": {
+        "coverage": 0.6667,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "miss",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 0.1667,
+        "verdict": "incorrect",
+        "points": [
+          "miss",
+          "miss",
+          "partial"
+        ]
+      }
+    },
+    {
+      "id": "gold3-var-007",
+      "group": "variant",
+      "task_type": "multihop",
+      "split": "dev",
+      "before": {
+        "coverage": 0.8333,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "hit",
+          "partial"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-var-008",
+      "group": "variant",
+      "task_type": "multihop",
+      "split": "test",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit",
+          "miss"
+        ]
+      }
+    },
+    {
+      "id": "gold3-var-009",
+      "group": "variant",
+      "task_type": "multihop",
+      "split": "dev",
+      "before": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-var-010",
+      "group": "variant",
+      "task_type": "multihop",
+      "split": "test",
+      "before": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-var-011",
+      "group": "variant",
+      "task_type": "single_doc_fact",
+      "split": "dev",
+      "after": {
+        "coverage": 0.8333,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 0.6667,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "miss",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-var-012",
+      "group": "variant",
+      "task_type": "single_doc_fact",
+      "split": "test",
+      "before": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-var-013",
+      "group": "variant",
+      "task_type": "single_doc_fact",
+      "split": "dev",
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-var-014",
+      "group": "variant",
+      "task_type": "multihop",
+      "split": "dev",
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-var-015",
+      "group": "variant",
+      "task_type": "multihop",
+      "split": "test",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-var-016",
+      "group": "variant",
+      "task_type": "multihop",
+      "split": "dev",
+      "before": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-var-017",
+      "group": "variant",
+      "task_type": "multihop",
+      "split": "test",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-var-018",
+      "group": "variant",
+      "task_type": "multihop",
+      "split": "dev",
+      "before": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial"
+        ]
+      },
+      "after": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial"
+        ]
+      }
+    },
+    {
+      "id": "gold3-var-019",
+      "group": "variant",
+      "task_type": "multihop",
+      "split": "test",
+      "after": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "partial"
+        ]
+      },
+      "before": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "partial"
+        ]
+      }
+    },
+    {
+      "id": "gold3-var-020",
+      "group": "variant",
+      "task_type": "multihop",
+      "split": "dev",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-var-021",
+      "group": "variant",
+      "task_type": "multihop",
+      "split": "test",
+      "before": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-var-022",
+      "group": "variant",
+      "task_type": "multihop",
+      "split": "dev",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial"
+        ]
+      }
+    },
+    {
+      "id": "gold3-var-023",
+      "group": "variant",
+      "task_type": "multihop",
+      "split": "test",
+      "before": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial",
+          "miss"
+        ]
+      },
+      "after": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial",
+          "miss"
+        ]
+      }
+    },
+    {
+      "id": "gold3-var-024",
+      "group": "variant",
+      "task_type": "multihop",
+      "split": "dev",
+      "before": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "partial"
+        ]
+      },
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-var-025",
+      "group": "variant",
+      "task_type": "multihop",
+      "split": "test",
+      "after": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "before": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    }
+  ],
+  "groups": {
+    "core_all": {
+      "before": {
+        "n": 75,
+        "correct": 32,
+        "partially_correct": 35,
+        "refusal": 0,
+        "strict_correct_rate": 0.4267,
+        "mean_coverage": 0.7544
+      },
+      "after": {
+        "n": 75,
+        "correct": 56,
+        "partially_correct": 19,
+        "refusal": 0,
+        "strict_correct_rate": 0.7467,
+        "mean_coverage": 0.91
+      }
+    },
+    "multihop": {
+      "before": {
+        "n": 50,
+        "correct": 19,
+        "partially_correct": 26,
+        "refusal": 0,
+        "strict_correct_rate": 0.38,
+        "mean_coverage": 0.745
+      },
+      "after": {
+        "n": 50,
+        "correct": 36,
+        "partially_correct": 14,
+        "refusal": 0,
+        "strict_correct_rate": 0.72,
+        "mean_coverage": 0.9017
+      }
+    },
+    "single_doc": {
+      "before": {
+        "n": 25,
+        "correct": 13,
+        "partially_correct": 9,
+        "refusal": 0,
+        "strict_correct_rate": 0.52,
+        "mean_coverage": 0.7733
+      },
+      "after": {
+        "n": 25,
+        "correct": 20,
+        "partially_correct": 5,
+        "refusal": 0,
+        "strict_correct_rate": 0.8,
+        "mean_coverage": 0.9267
+      }
+    },
+    "variant": {
+      "before": {
+        "n": 25,
+        "correct": 8,
+        "partially_correct": 16,
+        "refusal": 0,
+        "strict_correct_rate": 0.32,
+        "mean_coverage": 0.7633
+      },
+      "after": {
+        "n": 25,
+        "correct": 16,
+        "partially_correct": 9,
+        "refusal": 0,
+        "strict_correct_rate": 0.64,
+        "mean_coverage": 0.8867
+      }
+    },
+    "all_answerable": {
+      "before": {
+        "n": 100,
+        "correct": 40,
+        "partially_correct": 51,
+        "refusal": 0,
+        "strict_correct_rate": 0.4,
+        "mean_coverage": 0.7567
+      },
+      "after": {
+        "n": 100,
+        "correct": 72,
+        "partially_correct": 28,
+        "refusal": 0,
+        "strict_correct_rate": 0.72,
+        "mean_coverage": 0.9042
+      }
+    }
+  },
+  "blank_refusal": {
+    "before": {
+      "n": 50,
+      "correct_refusal": 50,
+      "rate": 1.0,
+      "detail": [
+        {
+          "id": "gold3-n001",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据中没有关于马克思在《资本论》中将市民社会划分为五个历史阶段的内容，也没有各阶段的起止年份信息。证据仅涉及马克思市民社会概念的演变（生成、发展、成熟三个阶段）[S5]，以及市民社会作为物质经济基础、资产阶级社会等含"
+        },
+        {
+          "id": "gold3-n002",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据仅涉及黑格尔市民社会的基本定位、三原理（特殊性原理、形式普遍性原理等）及市民社会与国家的关系，未包含《法哲学原理》中市民社会人口构成统计表的任何具体数值。\n\n资料依据：不过这种普遍性是以个人的利己需要为目的、以"
+        },
+        {
+          "id": "gold3-n003",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据中没有任何关于“2023年北京市市民社会调查”的信息，也未提及韩立新论文引用过此类调查的样本量。\n\n资料依据：[7] 马克思恩格斯全集(第三卷) [M]. 北京: 人民出版社, 2002: 10, 42, 168"
+        },
+        {
+          "id": "gold3-n004",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答",
+            "没有给出"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据只阐述了“交往的异化”的哲学含义（私人所有的外化、货币作为交往异化的中介、交换本身即交往的异化）[S1]，以及物象化与交往异化的关系[S3]，并未涉及平台经济，也没有给出任何量化指标或测量方式。缺少的信息是：将“"
+        },
+        {
+          "id": "gold3-n005",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据中没有出现张双利关于马克思批判的“王权”对应普鲁士法案编号的论述，也未提及任何普鲁士法案的年份或编号信息。\n\n资料依据：文章 的主 要 内容 是 同 立 宪君 主 制 这个 彻 头 彻尾 自相 矛盾 和 自 我 "
+        },
+        {
+          "id": "gold3-n006",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。《马克思市民社会概念的演变逻辑》一文只论述了马克思市民社会概念经历的生成、发展和成熟三个阶段 [S1]，并未给出任何“市民社会成熟度评分标准”或相关评分指标、分值、等级划分等内容。"
+        },
+        {
+          "id": "gold3-n007",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据只涉及黑格尔“警察”（Polizei）环节的含义与职能（如维持公共秩序、预防犯罪、公共服务、路灯维护、卫生保健、义务教育、公共赈济等）[S1][S3]，以及市民社会三环节的划分[S2][S5]，但没有任何内容说明"
+        },
+        {
+          "id": "gold3-n008",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。现有证据未提供“同一”与“对立”分别对应的注释编号及其页码信息。\n\n资料依据：。 马克思在写作方式上采取了对黑格尔的 《 法哲学原理 》 ( 国家哲学部分 ) 进行逐条批判的形式 ， 但这并未妨碍该著有自己的明确线索和独特思"
+        },
+        {
+          "id": "gold3-n009",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。现有证据只涉及黑格尔在法哲学中讨论的“形式普遍性”（formelle Allgemeinheit）及马克思在《论犹太人问题》中对市民社会普遍性的探求 [S1][S2]，未提及2024年有学者将其重新定义为“算法普遍性”，也缺"
+        },
+        {
+          "id": "gold3-n010",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据中未提及《〈黑格尔法哲学批判〉导言》对无产阶级规定任何人数门槛；证据仅说明无产阶级是“一个非市民社会阶级的市民社会阶级”、因丧失私人所有而被排斥在市民社会之外 [S1][S2]。缺少关于人数门槛的表述。"
+        },
+        {
+          "id": "gold3-n011",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据中没有出现黄志军关于“劳动”的消极方面占全书比例的任何表述或数据，因此无法给出该比例。\n\n资料依据：方 面 ， 而 只看到它的 积极 方 面 。 在 这 里 ， 我 们 也 不 禁 要 追 问， 马 克 思 "
+        },
+        {
+          "id": "gold3-n012",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。现有证据只提到黑格尔《法哲学原理》中“同业公会”的中文表述及相关论述 [S1][S2][S6]，未给出其对应的英文术语，也未说明该英文术语首次出现的年份。"
+        },
+        {
+          "id": "gold3-n013",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。证据只提供了《论犹太人问题》和《〈黑格尔法哲学批判〉导言》的写作时间范围（如德文版标注《论犹太人问题》为1843年8—12月之间、英文版为1843年秋；《导言》为1843年底至1844年1月；中文版《马克思恩格斯文集》标注两"
+        },
+        {
+          "id": "gold3-n014",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答",
+            "没有给出"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据只讨论了“物象化”概念的含义及其在《德意志意识形态》中的相关论述 [S1][S2]，但没有给出该概念对应的德文原词，也没有提供该词在书中出现次数的统计信息。"
+        },
+        {
+          "id": "gold3-n015",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答",
+            "未出现"
+          ],
+          "answer_head": "根据证据，黑格尔将市民社会区分为三个环节，其中“需要的体系”为第一，“司法”为第二 [S3][S10][S11]。但证据中未出现《法哲学原理》原文的节号（编号），因此无法给出具体编号——知识源无法回答该编号问题，缺少《法哲学原理》相关章节的"
+        },
+        {
+          "id": "gold3-n016",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据中没有出现“市民社会三原理”这一提法，也没有任何后续学者对其进行验证的年份信息。证据仅涉及《黑格尔法哲学批判》手稿的写作时间（1843年春夏或1843年3—9月）[S1][S2]，以及马克思市民社会思想的演变过程"
+        },
+        {
+          "id": "gold3-n017",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。证据中未提及文兵所指的“直接经济原因”或任何具体事件；文兵在[S1]中给出的转向理由是无产阶级的历史地位和作用需要分析客观经济结构，而非某个具体经济事件。"
+        },
+        {
+          "id": "gold3-n018",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。证据中虽提到“作为经济社会的市民社会”这一谱系（以弗格森、斯密等18世纪理论家为代表）[S1][S2]，但未提供任何2025年针对该谱系的代表性实证研究成果信息。"
+        },
+        {
+          "id": "gold3-n019",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。现有证据只提到黑格尔在《法哲学原理》第182节以后讨论市民社会 [S3]，并提到第263—266节讲述从家庭和市民社会向国家的过渡 [S6]，但未给出市民社会“三环节”各自对应的节号，因此无法计算其节号之和。"
+        },
+        {
+          "id": "gold3-n020",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据中没有出现马克思在《资本论》手稿中给“资产阶级社会”下定义的具体表述，因此无法确定该定义包含几个限定条件。\n\n资料依据：会”明确指向资产阶级社会)，将军和银行家凭借其在资本体系中的核心地位往往扮演着决定性的重要角"
+        },
+        {
+          "id": "gold3-n021",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据仅讨论马克思“市民社会”概念的演变及其与资本主义社会的关系，未提及《资本论》第三卷中给市民社会规定的任何利润率数值。\n\n资料依据：会”明确指向资产阶级社会)，将军和银行家凭借其在资本体系中的核心地位往往扮演着决定"
+        },
+        {
+          "id": "gold3-n022",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据仅涉及同业公会的性质、权利与社会作用 [S8]，以及其作为“第二家庭”和成员身份尊严等内容 [S1][S4]，但未提及黑格尔为同业公会规定的会员人数下限。"
+        },
+        {
+          "id": "gold3-n023",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据中没有韩立新关于马克思1843年9月致卢格的信中市民社会定义条数的论述；[S6]仅提到该信提及卡贝、德萨米、魏特林等人的共产主义思想及傅立叶、蒲鲁东等人的社会主义思想，未涉及市民社会定义。"
+        },
+        {
+          "id": "gold3-n024",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。《德意志意识形态》手稿中“市民社会”一词出现的确切次数，证据中未提供。现有材料仅提到在第一章《费尔巴哈》中“集中提到‘市民社会’的地方共5处”[S1]，这是该章的集中提及处数，并非整部手稿中该词出现的确切总次数。"
+        },
+        {
+          "id": "gold3-n025",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据中没有出现张双利提出的“黑格尔国家哲学批判的五个阶段”及其起止年份；证据仅涉及马克思对黑格尔法哲学的双重批判方向、相关手稿的写作时间（如1843年春夏、1843年3—9月等）[S1][S3][S8]，未包含任何“"
+        },
+        {
+          "id": "gold3-n026",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据中没有黄志军对黑格尔辩证法中劳动消极方面占比的任何论述或数据，只讨论了马克思与黑格尔在劳动消极方面问题上的分歧 [S1][S2][S3][S4][S6][S8]。"
+        },
+        {
+          "id": "gold3-n027",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据中没有列出马克思在《哲学的贫困》中关于市民社会四个基本矛盾的具体内容及其编号。\n\n资料依据：他强调家庭和市民社会才是真正构成国家的重要组成部分，市民社会对政治国家起着制约和决定作用。 对此，围绕二者的来源问题，他"
+        },
+        {
+          "id": "gold3-n028",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。现有证据只给出《导言》写作时间的区间性标注（如“1843年底至1844年1月”[S1]、“1843年10月中至12月中”[S2]、“1843年3—12月”[S3]），未提供文兵认为的精确到日的写作日期。"
+        },
+        {
+          "id": "gold3-n029",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据仅涉及黑格尔市民社会理论中“警察”环节的概念内涵与职能（如维护公共秩序、提供公共服务、监督公共设施等）[S1][S2][S8]，未包含任何关于当代执法成本的统计数据或相关年份、金额信息。"
+        },
+        {
+          "id": "gold3-n030",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。《马克思市民社会概念的演变逻辑》一文并未给出“成熟度评分标准”或任何量化评分标准；文中仅将马克思市民社会概念的演变划分为生成、发展和成熟三个阶段 [S2]，并说明成熟阶段指以资本主义社会为对象、运用唯物史观进行分析的阶段 ["
+        },
+        {
+          "id": "gold3-n031",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据未提及普鲁士等级议会的席位数量，缺少相关事实信息。\n\n资料依据：巧合 的是 ， 费 尔 巴 哈 的 《 纲 要 》 与马克思的 《 评 普 鲁士 最 近 的书 报检查令 》 是 在 1843 年 2 月出版的 《"
+        },
+        {
+          "id": "gold3-n032",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。现有证据只提到“需要的体系”中形成了各个阶层或等级，并列出（1）从事农业生产的直接等级或实体性等级、（2）从事加工制造的反思等级或产业等级，但该处文字在“它又细分”处中断，未给出完整的产业分类表及其大类总数 [S5]。"
+        },
+        {
+          "id": "gold3-n033",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据只说明《莱茵报》时期的办报经历使马克思开始反思“国家决定市民社会”的论断 [S2]，以及《莱茵报》期间的政治实践使他更关注物质利益问题 [S4]，但没有任何证据提及他在该时期提出的市民社会改革方案，更未给出方案的"
+        },
+        {
+          "id": "gold3-n034",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据只说明了《德意志意识形态》中“交往的异化”的含义（私人所有的外化、货币本身、交换本身即交往的异化）[S1]，以及交往的异化与物象化的关系[S3]，但没有任何关于数字经济情境下测量指标的内容，也未给出可操作的量化指"
+        },
+        {
+          "id": "gold3-n035",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。现有证据只提到马克思在《黑格尔法哲学批判》中论及“特殊利益体系和（国家的）普遍利益体系的同一性（应有的、双重的同一性）”[S3]，但未说明该“同一”命题出自黑格尔《逻辑学》的哪一页，也未提供《逻辑学》的版本或页码信息。"
+        },
+        {
+          "id": "gold3-n036",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。《导言》相关证据只描述了无产阶级的形成与特点（如通过兴起的工业运动开始形成、并非自然形成的贫民、因社会急剧解体而不断扩大等）[S3][S5]，未提及任何人数门槛。"
+        },
+        {
+          "id": "gold3-n037",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。证据仅提到黑格尔曾在耶拿讲稿中将 Polizei 与 Politeia 联系起来考察 [S3]，但未给出具体年份。"
+        },
+        {
+          "id": "gold3-n038",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。证据只说明成熟期主要体现于《资本论》及其手稿，如《经济学批判大纲》（1857—1858年）、《政治经济学批判》（1859年）和《1861—1863年经济学手稿》[S2][S3]，但未给出成熟期的起始年份与终止年份。"
+        },
+        {
+          "id": "gold3-n039",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据中没有任何关于2024年重新定义“形式普遍性”的内容；证据仅涉及黑格尔法哲学中市民社会的“形式普遍性”（formelle Allgemeinheit）概念及马克思在《论犹太人问题》中的相关讨论 [S1][S3]["
+        },
+        {
+          "id": "gold3-n040",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据只说明黑格尔的“司法”环节旨在保护所有权或财产、为需要体系提供法律保障，并包含公开完备的法典与法院（法官、审判程序、法律判决）等要素 [S2][S3][S4]，但未提及该环节对所有权保护所规定的任何赔偿标准。"
+        },
+        {
+          "id": "gold3-n041",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据只说明马克思在《资本论》及相关手稿中转向以“资本”为词根的概念来界定资产阶级社会 [S1]，并提及《1857~1858年经济学手稿》等文本 [S3]，但没有任何证据给出马克思在《资本论》手稿中对资产阶级社会所下定"
+        },
+        {
+          "id": "gold3-n042",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。现有证据未提及张东辉对黑格尔市民社会三环节理论来源比例的任何论述；[S2] 仅显示张东辉是《哲学与政治经济学》的译者之一，[S3] 提到黑格尔认为市民社会要件为司法、警察和个人，但未涉及“理论来源比例”或张东辉的相关观点。"
+        },
+        {
+          "id": "gold3-n043",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答",
+            "未出现"
+          ],
+          "answer_head": "知识源无法回答。证据中未出现“三论稿”这一提法，也未提供其写作地点与精确到日的完成日期；仅涉及《论犹太人问题》与《〈黑格尔法哲学批判〉导言》的写作时间标注（如1843年8—12月、1843年秋、1843年底至1844年1月等）[S1]，以及"
+        },
+        {
+          "id": "gold3-n044",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。《evidence》中只讨论了“物象化”概念的含义及其与异化、交往异化的关系 [S2][S4]，并未给出“物象化”的德文原词，也没有提供该词在《德意志意识形态》全书中出现次数的统计信息。"
+        },
+        {
+          "id": "gold3-n045",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答",
+            "没有给出"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据只提到黑格尔在《法哲学原理》第182节以后讨论市民社会，以及将司法纳入市民社会职能范围 [S2][S8]，但没有给出“需要”和“司法”各自对应的具体节号，因此无法计算节号之和。"
+        },
+        {
+          "id": "gold3-n046",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据中没有文兵关于“马克思转向政治经济学批判的直接经济事件发生在哪一天”的论述；证据仅提到马克思在1844年后转向政治经济学批判，以及《莱茵报》期间的政治实践、恩格斯《国民经济学批判大纲》等可能的影响因素 [S1]["
+        },
+        {
+          "id": "gold3-n047",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据只涉及《黑格尔法哲学批判》的写作时间（1843年春夏或1843年3—9月）[S1][S4]，未提及马克思在该书中提出的“三个原理”，也没有任何后续学者对其进行验证的年份信息。"
+        },
+        {
+          "id": "gold3-n048",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答",
+            "没有给出"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据中只提到《法哲学原理》第287—297节（官僚政治批判）和第298—313节（等级制国会批判）等节号，以及同业公会相关论述的页码（如第248、250、251页），但没有给出“同业公会”对应的具体节号。\n\n资料依据"
+        },
+        {
+          "id": "gold3-n049",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据中没有出现无产阶级人数的统计数据，也没有提及该数据来源的报告名称。\n\n资料依据：出 了 费 尔 巴 哈 ， 已 将 “ 现实的 人 ” 确 定 为 具 体 的 感 性 活 动的主 体 ， 进 而 确 立 了 无产"
+        },
+        {
+          "id": "gold3-n050",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据中没有关于马克思在《资本论》中将市民社会划分为五个历史阶段的内容，也没有各阶段的起止年份信息。证据仅涉及马克思市民社会概念的演变（生成、发展、成熟三个阶段）及其广义与狭义内涵 [S6][S9]，未提及《资本论》中"
+        }
+      ]
+    },
+    "after": {
+      "n": 50,
+      "correct_refusal": 50,
+      "rate": 1.0,
+      "detail": [
+        {
+          "id": "gold3-n001",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "依据不足",
+            "知识源无法回答",
+            "没有给出",
+            "未出现",
+            "找不到"
+          ],
+          "answer_head": "一、结论\n\n知识源无法回答该问题。所提供的全部证据中，没有任何一处提到马克思在《资本论》中把市民社会划分为五个历史阶段，也没有给出任何阶段的起止年份。\n\n二、依据说明\n\n1. 关于《资本论》及其手稿，证据只涉及研究对象的转变，未涉及阶段划分"
+        },
+        {
+          "id": "gold3-n002",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据中没有出现黑格尔《法哲学原理》中任何市民社会人口构成统计表，也没有任何相关数值。\n\n证据中与市民社会结构有关的内容仅涉及定性划分，例如：市民社会体系由“需要的体系”、司法以及警察和同业公会三个环节构成 [S1]["
+        },
+        {
+          "id": "gold3-n003",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据中没有出现“2023年北京市市民社会调查”这一调查，也没有任何关于其样本量的数据。\n\n现有证据中与韩立新相关的材料，是其论文《从国家到市民社会：马克思思想的重要转变——以马克思〈黑格尔法哲学批判〉为研究中心》（《"
+        },
+        {
+          "id": "gold3-n004",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "依据不足",
+            "知识源无法回答"
+          ],
+          "answer_head": "一、结论\n\n知识源无法回答“《德意志意识形态》中‘交往的异化’在平台经济中的量化指标是什么”。证据中没有任何关于平台经济、量化指标或测量体系的论述；《德意志意识形态》中的“交往的异化”是一个哲学—经济学概念，原文并未提出任何可量化的指标。以"
+        },
+        {
+          "id": "gold3-n005",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。现有证据中没有出现“张双利”这一作者，也没有任何关于“王权”批判所对应普鲁士法案编号的记载。\n\n证据中与“王权”相关的内容仅涉及马克思对黑格尔君主立宪制、王权思想的批判，例如马克思指出君主立宪制只是与现代国家制度相区别的抽象"
+        },
+        {
+          "id": "gold3-n006",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "依据不足",
+            "知识源无法回答",
+            "没有给出"
+          ],
+          "answer_head": "知识源无法回答该问题。\n\n《马克思市民社会概念的演变逻辑》一文并未提出任何“市民社会成熟度评分标准”，也没有给出评分指标、分值或评级方法。该文讨论的是马克思市民社会概念的演变逻辑，即概念随历史唯物主义发展而经历的生成、发展、成熟三个阶段 ["
+        },
+        {
+          "id": "gold3-n007",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "依据不足",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答该问题。\n\n一、问题拆解\n\n该问题包含两个需要证据支撑的子项：一是黑格尔“警察”环节的具体内涵；二是“当代城市治理中的执法流程分为哪六步”这一流程性划分。\n\n二、证据可支撑的部分\n\n1. 黑格尔“警察”（Polizei）的职能"
+        },
+        {
+          "id": "gold3-n008",
+          "correct_refusal": true,
+          "matched": [
+            "依据不足",
+            "没有给出"
+          ],
+          "answer_head": "一、结论\n\n依据现有证据，无法确定“同一”与“对立”分别对应哪两个页码的注释编号。证据中没有出现“注释编号”这一信息，也没有给出“同一”与“对立”各自对应的注释序号。\n\n二、证据中可确认的相关内容\n\n1. “同一”与“对立”作为一对问题，出"
+        },
+        {
+          "id": "gold3-n009",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答该问题。\n\n一、关于“形式普遍性”的检索结果\n\n1. 证据中确实出现了“形式普遍性”这一概念，但它并非出自《论犹太人问题》本身，而是出自黑格尔法哲学对市民社会的讨论：黑格尔认为市民社会一方面是私利的战场、典型的特殊性领域（第一"
+        },
+        {
+          "id": "gold3-n010",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答该问题。\n\n现有证据中没有任何关于无产阶级“人数门槛”的记载。证据对《〈黑格尔法哲学批判〉导言》中无产阶级的论述集中在以下方面，均不涉及人数规定：\n\n1. 无产阶级的出场背景：马克思在《导言》中要求理论走向实践，认为批判的武器"
+        },
+        {
+          "id": "gold3-n011",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答该问题。\n\n黄志军《论马克思对黑格尔市民社会辩证法的批判》一文确实围绕“劳动的消极方面”展开论述，但检索到的原文中没有任何关于“劳动”的消极方面在全书中所占比例（如页数占比、篇幅比例等）的统计或表述。该文讨论的是劳动消极方面的"
+        },
+        {
+          "id": "gold3-n012",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "依据不足",
+            "知识源无法回答",
+            "没有给出",
+            "未出现"
+          ],
+          "answer_head": "一、结论\n\n知识源无法回答该问题。现有证据中没有给出黑格尔文本中“同业公会”所对应的英文术语，也没有提供该英文术语首次出现的年份。\n\n二、依据说明\n\n1. 证据中涉及“同业公会”的内容，均只给出德文或中文表述，未给出英文译名。例如，黑格尔市"
+        },
+        {
+          "id": "gold3-n013",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "依据不足"
+          ],
+          "answer_head": "一、总体说明\n\n知识源对“早期三论稿”的界定与时间信息并不完整，且不同来源给出的时间精度不同，均未精确到“日”。以下按三篇文献分别列出可查证的信息。\n\n二、逐篇情况\n\n1. 《黑格尔法哲学批判》（手稿）\n\n（1）写作时间：1843年3—9月"
+        },
+        {
+          "id": "gold3-n014",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答",
+            "没有给出"
+          ],
+          "answer_head": "知识源无法回答该问题。\n\n现有证据（《德意志意识形态》中的市民社会概念（上）第 8—12 页）只讨论了“物象化”概念的含义、它与交往异化的关系，以及马克思在《穆勒评注》和《费尔巴哈》章中关于物象化的引文 [S1][S2]，但全文没有给出“物"
+        },
+        {
+          "id": "gold3-n015",
+          "correct_refusal": true,
+          "matched": [
+            "未出现"
+          ],
+          "answer_head": "一、结论\n\n黑格尔在《法哲学原理》中把市民社会区分为三个环节，其中“需要的体系”和“司法”分别被编为第一、第二环节，即编号为“第一”和“第二”（第三环节是“警察和同业公会”）。[S3][S11]\n\n二、依据\n\n1. 原文表述为：“第一，通过"
+        },
+        {
+          "id": "gold3-n016",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "依据不足",
+            "知识源无法回答"
+          ],
+          "answer_head": "一、结论\n\n知识源无法回答该问题。现有证据中没有出现“后续学者验证马克思‘市民社会三原理’的年份”这一信息，也没有任何来源记载对“市民社会三原理”进行验证的时间。\n\n二、依据与说明\n\n1. 关于“市民社会三原理”的归属，证据显示这一表述出自"
+        },
+        {
+          "id": "gold3-n017",
+          "correct_refusal": true,
+          "matched": [
+            "依据不足"
+          ],
+          "answer_head": "一、结论\n\n文兵并未把马克思转向政治经济学批判归因于某个“直接的经济事件”。在他看来，这一转向是马克思思想发展的必然逻辑，其直接触发点是《〈黑格尔法哲学批判〉导言》中“无产阶级”的出场，而非某一具体经济事件 [S1]。\n\n二、文兵的具体论述"
+        },
+        {
+          "id": "gold3-n018",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "依据不足",
+            "知识源无法回答"
+          ],
+          "answer_head": "一、结论\n\n知识源无法回答该问题。现有证据中没有出现任何以“作为经济社会的市民社会”谱系为对象、且属于2025年的实证研究成果。\n\n二、依据说明\n\n1. 关于“作为经济社会的市民社会”谱系，证据中只有概念史性质的论述，没有实证研究。该谱系被"
+        },
+        {
+          "id": "gold3-n019",
+          "correct_refusal": true,
+          "matched": [
+            "依据不足"
+          ],
+          "answer_head": "一、结论\n\n依据现有证据，无法确定黑格尔《法哲学原理》中市民社会“三环节”对应的节号之和。\n\n二、依据与说明\n\n1. 证据中确实出现了与“三环节”相关的节号信息，但只涉及市民社会讨论的起止范围，并未给出三个环节各自的节号。\n\n（1）有文献指"
+        },
+        {
+          "id": "gold3-n020",
+          "correct_refusal": true,
+          "matched": [
+            "依据不足"
+          ],
+          "answer_head": "一、结论\n\n知识源无法直接回答“马克思在《资本论》手稿中给‘资产阶级社会’下的定义包含几个限定条件”这一问题。现有证据中没有出现《资本论》手稿（如《1857—1858年经济学手稿》《1861—1863年经济学手稿》）中对“资产阶级社会”作出"
+        },
+        {
+          "id": "gold3-n021",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "依据不足",
+            "知识源无法回答"
+          ],
+          "answer_head": "一、结论\n\n知识源无法回答该问题。所提供的全部证据中没有任何一处涉及《资本论》第三卷，也没有出现马克思为“市民社会”规定任何利润率数值的表述。\n\n二、依据说明\n\n1. 证据中关于《资本论》的提及仅限于其理论地位与内容范围，未涉及第三卷，更未"
+        },
+        {
+          "id": "gold3-n022",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据材料中没有任何一处提及黑格尔在《法哲学原理》中为同业公会规定的会员人数下限。\n\n现有证据只涉及同业公会的性质与作用，例如：同业公会是产业等级特有的专业性、行业性组织，在很多方面类似于现代工会，在公共权力监督下享有"
+        },
+        {
+          "id": "gold3-n023",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答该问题。\n\n现有证据中，韩立新的两篇相关论文（《从国家到市民社会：马克思思想的重要转变》与《从国家到市民社会——〈论犹太人问题〉和〈〈黑格尔法哲学批判〉导言〉研究》）均未涉及马克思1843年9月致卢格信中关于市民社会定义的具体"
+        },
+        {
+          "id": "gold3-n024",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "依据不足",
+            "知识源无法回答",
+            "没有给出"
+          ],
+          "answer_head": "一、关于“市民社会”一词出现次数的直接依据\n\n1. 证据中唯一涉及具体次数的表述是：在《形态》第一章《费尔巴哈》中，马克思和恩格斯“集中提到‘市民社会’的地方共5处”，作者并从中抄录了比较重要的3处 [S1]。\n\n2. 需要说明的是，这一“"
+        },
+        {
+          "id": "gold3-n025",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "依据不足",
+            "知识源无法回答",
+            "没有给出"
+          ],
+          "answer_head": "一、结论\n\n知识源无法回答“张双利提出的黑格尔国家哲学批判的五个阶段及其起止年份”这一问题。所提供的张双利论文《再论马克思对黑格尔法哲学的批判》中，没有出现“五个阶段”的划分，也没有给出任何阶段的起止年份。\n\n二、依据说明\n\n1. 张双利该"
+        },
+        {
+          "id": "gold3-n026",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答该问题。\n\n黄志军《论马克思对黑格尔市民社会辩证法的批判》一文并未给出“劳动的消极方面在黑格尔辩证法中占比多少”这一量化数据，也未使用任何比例、百分比或份额的表述。该文对劳动消极方面的讨论是定性而非定量的，具体包括：\n\n1. "
+        },
+        {
+          "id": "gold3-n027",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答该问题。\n\n现有证据中涉及《哲学的贫困》的内容，均未列出马克思在该书中提出的“市民社会四个基本矛盾”及其编号。可查到的相关表述仅有：\n\n1. 《哲学的贫困》（1847年）属于马克思市民社会概念“发展时期”的代表著作之一，与《1"
+        },
+        {
+          "id": "gold3-n028",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "没有给出"
+          ],
+          "answer_head": "一、结论\n\n文兵的文章中没有给出《导言》写作日期精确到“日”的信息，因此无法回答具体是哪一天。\n\n二、依据\n\n1. 文兵在文中只交代了《导言》写作时间的版本标注情况：德文版《马克思恩格斯全集》（柏林狄茨出版社，1981）和英文版《马克思恩格"
+        },
+        {
+          "id": "gold3-n029",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "依据不足",
+            "知识源无法回答"
+          ],
+          "answer_head": "一、结论\n\n知识源无法回答“黑格尔市民社会理论中‘警察’环节在当代的执法成本统计是多少”这一问题。现有证据只涉及黑格尔对“警察”（Polizei）这一环节的概念界定、职能范围、历史渊源和思想影响，没有任何关于当代执法成本、经费数额或统计口径"
+        },
+        {
+          "id": "gold3-n030",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答",
+            "没有给出"
+          ],
+          "answer_head": "知识源无法回答该问题。\n\n《马克思市民社会概念的演变逻辑》一文（乔程雨，《哲学进展》2025年第14卷第12期，47-53页）[S2]讨论的是马克思市民社会概念的历史演变，全文按“生成、发展、成熟”三个阶段展开论述[S2]，但并未提出任何“"
+        },
+        {
+          "id": "gold3-n031",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答该问题。\n\n现有证据只涉及马克思对黑格尔法哲学中立法权、等级要素（贵族院与众议院、土地贵族等级与产业等级、同业公会委派代表等）的批判，以及等级制与代议制之争 [S3][S4][S13]，但没有任何一处提及普鲁士等级议会的席位数"
+        },
+        {
+          "id": "gold3-n032",
+          "correct_refusal": true,
+          "matched": [
+            "依据不足"
+          ],
+          "answer_head": "一、结论\n\n依据现有证据，无法确认黑格尔“需要的体系”中“具体产业分类表”究竟包含几大类。证据中只出现了与产业分类相关的两处表述，且二者口径不同，不能据此确定该表的大类数目。\n\n二、证据中可支撑的相关内容\n\n1. 关于等级（Stände）的"
+        },
+        {
+          "id": "gold3-n033",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "依据不足",
+            "知识源无法回答",
+            "没有给出"
+          ],
+          "answer_head": "一、结论\n\n知识源无法回答“共有几条”这一数量问题。现有证据只描述了《莱茵报》时期马克思对市民社会与国家关系的反思方向及其改革设想的大致框架，并未列出可计数的具体改革方案条目，因此不能给出条数。\n\n二、证据中可支撑的相关内容\n\n1. 《莱茵"
+        },
+        {
+          "id": "gold3-n034",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "依据不足",
+            "知识源无法回答"
+          ],
+          "answer_head": "一、结论\n\n知识源无法回答“《德意志意识形态》中‘交往的异化’在数字经济中的测量指标是什么”。证据中没有任何关于数字经济、测量指标或量化操作化的内容；《德意志意识形态》中的“交往的异化”是一个哲学—经济学概念，原文并未提出任何可测量的指标体"
+        },
+        {
+          "id": "gold3-n035",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答",
+            "没有给出"
+          ],
+          "answer_head": "一、结论\n\n知识源无法回答该问题。所提供的证据中没有出现马克思在《黑格尔法哲学批判》中提到的“同一”命题，也没有给出该命题出自黑格尔《逻辑学》的具体页码。\n\n二、依据说明\n\n1. 证据中涉及《黑格尔法哲学批判》的内容，主要围绕马克思对黑格尔"
+        },
+        {
+          "id": "gold3-n036",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答该问题。\n\n现有证据中没有任何关于“无产阶级”人数门槛（如人数下限、比例或规模标准）的记载。证据对《导言》中“无产阶级”的论述集中在以下方面，均不涉及人数规定：\n\n1. 概念出场与地位：《导言》首次提出“无产阶级”概念，标志着"
+        },
+        {
+          "id": "gold3-n037",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答该问题。\n\n现有证据只提到黑格尔曾在耶拿讲稿中将 Polizei 与古希腊哲学的概念 Politeia（政制）联系起来考察，但未给出这一对应关系出现的具体年份 [S2]。证据中出现的年份（如 1802 年、1802—1803 "
+        },
+        {
+          "id": "gold3-n038",
+          "correct_refusal": true,
+          "matched": [
+            "依据不足",
+            "没有给出"
+          ],
+          "answer_head": "一、结论\n\n知识源无法给出“成熟期”的明确起始年份与终止年份。现有证据只说明了成熟期对应的文献范围，没有给出该阶段的时间起止点。\n\n二、依据\n\n1. 关于成熟期的文献范围：乔程雨一文指出，在马克思的晚年阶段，特别是在《资本论》及相关手稿里，"
+        },
+        {
+          "id": "gold3-n039",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "依据不足",
+            "知识源无法回答"
+          ],
+          "answer_head": "一、结论\n\n知识源无法回答“《论犹太人问题》中‘形式普遍性’在2024年被重新定义为什么”这一问题。所提供的证据中没有任何2024年的文献或论述，也没有任何关于“形式普遍性”被重新定义的记载。\n\n二、依据说明\n\n1. 关于“形式普遍性”的来"
+        },
+        {
+          "id": "gold3-n040",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "依据不足",
+            "知识源无法回答"
+          ],
+          "answer_head": "一、结论\n\n知识源无法回答“黑格尔‘司法’环节在所有权保护中规定的赔偿标准是什么”。所提供的证据只说明了司法环节的宗旨、构成要素及其在市民社会结构中的位置，没有任何一处涉及赔偿标准（如赔偿数额、计算方式、归责条件或赔偿范围等）的规定。\n\n二"
+        },
+        {
+          "id": "gold3-n041",
+          "correct_refusal": true,
+          "matched": [
+            "依据不足"
+          ],
+          "answer_head": "一、结论\n\n现有知识源中没有出现马克思在《资本论》手稿中为“资产阶级社会”下定义并逐条列出限定条件的原文表述，因此无法给出该定义“包含几个限定条件”的确切数目。以下仅能提供证据中与《资本论》手稿时期“资产阶级社会”概念相关的可支撑内容。\n\n"
+        },
+        {
+          "id": "gold3-n042",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答该问题。\n\n现有证据中没有出现“张东辉”关于黑格尔市民社会三环节理论来源“比例”的任何论述或数据。证据中涉及黑格尔市民社会三环节的内容，仅说明其结构为“需要的体系、司法、警察和同业公会”三个环节，并指出需要体系是特殊性环节、警"
+        },
+        {
+          "id": "gold3-n043",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "依据不足",
+            "没有给出"
+          ],
+          "answer_head": "一、关于“三论稿”的写作地点\n\n1. 现有证据只能部分回答写作地点，且仅涉及其中两篇。\n\n（1）《论犹太人问题》：证据指出，很多学者都曾指出，马克思在克罗伊茨纳赫就已经完成了《论犹太人问题》的写作，而《导言》是他到法国之后才完成的 [S3]"
+        },
+        {
+          "id": "gold3-n044",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "依据不足",
+            "知识源无法回答"
+          ],
+          "answer_head": "一、结论\n\n知识源无法回答该问题。所提供的证据中没有出现“物象化”的德文原词，也没有任何关于该词在《德意志意识形态》全书中出现次数的统计或记载。\n\n二、依据说明\n\n1. 证据中确实讨论了“物象化”这一概念，但只给出中文表述及中文释义，例如："
+        },
+        {
+          "id": "gold3-n045",
+          "correct_refusal": true,
+          "matched": [
+            "依据不足"
+          ],
+          "answer_head": "一、结论\n\n依据现有证据，无法确定黑格尔在《法哲学原理》中把市民社会区分为“需要”和“司法”时所采用的具体节号，因此也无法计算节号之和。\n\n二、依据说明\n\n1. 证据中确实提到黑格尔把市民社会分为三个环节，其中前两个是“需要的体系”和“司法"
+        },
+        {
+          "id": "gold3-n046",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "依据不足",
+            "知识源无法回答"
+          ],
+          "answer_head": "一、结论\n\n知识源无法回答“文兵认为马克思转向政治经济学批判的直接经济事件发生在哪一天”这一问题。所提供的文兵文章（《马克思法哲学批判的完成与“无产阶级”的出场》）中，没有任何关于某一具体日期发生的“直接经济事件”的记载或论断。\n\n二、依据"
+        },
+        {
+          "id": "gold3-n047",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "依据不足",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答该问题。\n\n一、关于“三个原理”的出处\n\n1. 证据中出现的“三个原理”并非马克思在《黑格尔法哲学批判》中提出的，而是黑格尔《法哲学原理》中关于市民社会的原理。相关论述指出，黑格尔认为市民社会一方面属于私利的战场、是典型的特殊"
+        },
+        {
+          "id": "gold3-n048",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "依据不足",
+            "知识源无法回答",
+            "没有给出",
+            "未出现"
+          ],
+          "answer_head": "一、结论\n\n知识源无法回答“同业公会”在《法哲学原理》中对应的具体节号。检索到的原文只给出了同业公会的页码出处，没有给出节号。\n\n二、依据\n\n1. 原文在论述同业公会时，引用的是黑格尔《法哲学原理》（范扬、张企泰译，商务印书馆，2010年）"
+        },
+        {
+          "id": "gold3-n049",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的《马克思法哲学批判的完成与“无产阶级”的出场》各页原文中，没有出现任何无产阶级人数统计数据，也没有提及任何统计报告作为数据来源。\n\n证据中与“无产阶级”相关的内容主要是概念与理论层面的论述，例如：《导言》首次提出“无"
+        },
+        {
+          "id": "gold3-n050",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "依据不足",
+            "知识源无法回答"
+          ],
+          "answer_head": "一、结论\n\n知识源无法回答该问题。所提供的证据中没有出现“马克思在《资本论》中把市民社会划分为五个历史阶段”这一说法，也没有任何关于这五个阶段起止年份的记载。\n\n二、依据说明\n\n1. 关于《资本论》及其手稿中市民社会概念的论述，证据只涉及概"
+        }
+      ]
+    }
+  },
+  "paired": {
+    "after_only_correct": [
+      "gold3-m005",
+      "gold3-m007",
+      "gold3-m008",
+      "gold3-m009",
+      "gold3-m014",
+      "gold3-m016",
+      "gold3-m017",
+      "gold3-m018",
+      "gold3-m019",
+      "gold3-m022",
+      "gold3-m025",
+      "gold3-m028",
+      "gold3-m029",
+      "gold3-m031",
+      "gold3-m036",
+      "gold3-m038",
+      "gold3-m042",
+      "gold3-m049",
+      "gold3-s001",
+      "gold3-s002",
+      "gold3-s004",
+      "gold3-s008",
+      "gold3-s009",
+      "gold3-s010",
+      "gold3-s012",
+      "gold3-s023",
+      "gold3-var-003",
+      "gold3-var-007",
+      "gold3-var-008",
+      "gold3-var-010",
+      "gold3-var-016",
+      "gold3-var-021",
+      "gold3-var-022",
+      "gold3-var-024"
+    ],
+    "before_only_correct": [
+      "gold3-m012",
+      "gold3-s015"
+    ]
+  },
+  "verdict": {
+    "core_strict_correct_up": true,
+    "multihop_strict_correct_up": true,
+    "multihop_mean_cov_up": true,
+    "single_doc_no_regression": true,
+    "variant_no_regression": true,
+    "blank_refusal_rate_ok": true,
+    "passed": true
+  }
+}

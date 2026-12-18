@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "note": "有 headroom 题上的真实 cross-encoder 大池重排验证（候选池前40打分）",
+    "headroom_questions": 33,
+    "score_n": 40,
+    "pairs": 1320,
+    "score_s": 355.1
+  },
+  "baseline_on_headroom": {
+    "n": 33,
+    "strict_fer@20": 0.0,
+    "parent_fer@20": 0.0,
+    "parent_soft_recall@20": 0.5,
+    "ndcg@20": 0.3274
+  },
+  "rerank_on_headroom": {
+    "n": 33,
+    "strict_fer@20": 0.0303,
+    "parent_fer@20": 0.1818,
+    "parent_soft_recall@20": 0.5404,
+    "ndcg@20": 0.3612
+  },
+  "saved_questions": 6
+}

@@ -1,0 +1,9 @@
+{
+  "run_id": "gold_v1_b",
+  "question_count": 322,
+  "completed_count": 322,
+  "failure_count": 0,
+  "failures": [],
+  "elapsed_seconds": 5.14,
+  "avg_latency_ms": 2017.5
+}

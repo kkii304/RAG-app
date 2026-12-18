@@ -1,0 +1,20 @@
+{
+  "note": "词重合度代理重排，估算把深排证据提上来的收益上限；非真实 cross-encoder",
+  "results": {
+    "proxy_rerank_pool20": {
+      "fer_at_20": 0.2533,
+      "multihop": 0.08,
+      "single": 0.6
+    },
+    "proxy_rerank_pool50": {
+      "fer_at_20": 0.2533,
+      "multihop": 0.1,
+      "single": 0.56
+    },
+    "proxy_rerank_pool100": {
+      "fer_at_20": 0.2667,
+      "multihop": 0.12,
+      "single": 0.56
+    }
+  }
+}

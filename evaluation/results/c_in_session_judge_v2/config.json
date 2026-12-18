@@ -1,0 +1,40 @@
+{
+  "stage": "C-v2",
+  "output_dir": "D:\\知识库项目\\evaluation\\results\\c_in_session_judge_v2",
+  "judge": {
+    "provider": "in-session evaluator (no external LLM API)",
+    "requested_model": "in-session-evaluator",
+    "returned_model": "in-session-evaluator",
+    "method": "deterministic rubric mapping defined by the in-session evaluator",
+    "note": "与 v1 会话内逐题人工式打分不同；v2 用可复现的证据覆盖映射，规则由评测智能体制定并抽样复核。两轮绝对分不可直接比较，但本轮内部对照使用同一规则。"
+  },
+  "prompt": {
+    "version": "c_judge_prompt_v1",
+    "path": "evaluation\\configs\\c_judge_prompt_v1.md",
+    "sha256": "7e6151a76b537d8ebed74b4039982cf85ee362eb6f4e2a5e499c8233d355ab2b"
+  },
+  "sampling": {
+    "temperature": null,
+    "top_p": null,
+    "max_tokens": null,
+    "seed": null,
+    "note": "非 API 采样调用，无采样参数"
+  },
+  "run": {
+    "timestamp_utc": "2026-12-16T11:03:09Z",
+    "git_commit": "a21789f4f2200735d5f1ff0ea29e0174c24f7e02",
+    "batches": 27,
+    "counts": {
+      "core": 240,
+      "blank": 60,
+      "variant": 22,
+      "total": 322
+    }
+  },
+  "frozen_inputs": {
+    "gold_v2_sha256": "e146907c19fa195330e5b2544bdf0b330ae2c25c1e8489848aff5e0c2822d3cc",
+    "variants_sha256": "7535d8a7ebe3c52025c19580cb15ac810046e83cdb0d6d5026b81761f10b5032",
+    "rag_outputs_sha256": "3ac1854c0783a83cabd0a4e7cdce333a91b829aa377e256605fcc49b61256d77",
+    "untouched": true
+  }
+}

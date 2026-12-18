@@ -1,0 +1,29 @@
+{
+  "created_at": "2026-12-16T10:46:24.013986+00:00",
+  "method": "A 会话内智能体构造 + 程序化 schema/可追溯性/空白题 100% 复核；真人审核待办",
+  "total": 300,
+  "task_types": {
+    "single_doc_fact": 60,
+    "multihop": 180,
+    "no_answer": 60
+  },
+  "splits": {
+    "test": 120,
+    "dev": 120,
+    "adversarial": 60
+  },
+  "blank_verified": 60,
+  "blank_verification": {
+    "method": "每题必须含语料外具体信息标记；全语料正文不得出现可回答线索词",
+    "marker_count": 12,
+    "risky_terms_in_corpus": [],
+    "blank_questions": 60,
+    "issues": [],
+    "pass": true
+  },
+  "evidence_required_all": true,
+  "chunk_ids_valid": true,
+  "index_version": "recursive_v3_700_100_8fd5e396f8cbb247",
+  "errors": [],
+  "pass": true
+}

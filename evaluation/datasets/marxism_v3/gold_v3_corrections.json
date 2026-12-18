@@ -1,0 +1,110 @@
+{
+  "dataset": "marxism_v3",
+  "created_at": "2026-12-18",
+  "branch": "codex/rag-optimization-p2",
+  "purpose": "P2 步骤 0.3：gold 缺陷的独立修正记录。冻结文件 gold_v3.jsonl 保持原样（不改），下游需要修正口径时显式读取本文件覆盖。",
+  "frozen_file": {
+    "path": "evaluation/datasets/marxism_v3/gold_v3.jsonl",
+    "sha256": "c9bd2996babe242541f26b704fc2a164c073bd657e2613ecccb85afc8503eb1c",
+    "status": "未改动（与 freeze_manifest.json 一致）"
+  },
+  "audit_scope": "75 道核心可答题 + 25 道口语变体的 gold_answer 全量人工过目；2 道确认缺陷并修正，4 道标注为薄弱/边界项（不改）。",
+  "corrections": [
+    {
+      "id": "gold3-s004",
+      "question": "《德意志意识形态》中市民社会概念的“三重规定”具体指什么？",
+      "field": "gold_answer / key_points / acceptable_answers",
+      "defect": "原 gold 是出题元指令（“需逐条列出”），不含任何实质要点；C 盲评缺失要点直接引用该句，任何实质回答都只能判 partially_correct。",
+      "original": {
+        "gold_answer": "1. 市民社会概念包含三重规定，需逐条列出",
+        "key_points": ["市民社会概念包含三重规定，需逐条列出"],
+        "acceptable_answers": ["市民社会概念包含三重规定，需逐条列出"]
+      },
+      "corrected": {
+        "gold_answer": "1. 第一重意义：贯穿整个人类历史的市民社会，即受生产力制约同时又制约生产力的交往形式（与上层建筑相对立的经济基础）\n2. 第二重意义：伴随私人所有而出现的市民社会（Bürgerliche Gesellschaft），即以私人所有为基础、市民通过商品和货币结合起来的商品经济社会\n3. 第三重意义：资产阶级社会（Bourgeois Gesellschaft），即18世纪随同资产阶级发展起来、以雇佣劳动和资本关系为主导的社会",
+        "key_points": [
+          "第一重意义：贯穿整个人类历史的市民社会，即受生产力制约同时又制约生产力的交往形式（与上层建筑相对立的经济基础）",
+          "第二重意义：伴随私人所有而出现的市民社会（Bürgerliche Gesellschaft），即以私人所有为基础、市民通过商品和货币结合起来的商品经济社会",
+          "第三重意义：资产阶级社会（Bourgeois Gesellschaft），即18世纪随同资产阶级发展起来、以雇佣劳动和资本关系为主导的社会"
+        ],
+        "acceptable_answers": [
+          "第一重意义：贯穿整个人类历史的市民社会，即受生产力制约同时又制约生产力的交往形式（与上层建筑相对立的经济基础）",
+          "第二重意义：伴随私人所有而出现的市民社会（Bürgerliche Gesellschaft），即以私人所有为基础、市民通过商品和货币结合起来的商品经济社会",
+          "第三重意义：资产阶级社会（Bourgeois Gesellschaft），即18世纪随同资产阶级发展起来、以雇佣劳动和资本关系为主导的社会"
+        ]
+      },
+      "source_basis": {
+        "document_id": "paper_01",
+        "pdf_page": "3（印刷页 42）",
+        "section": "(二)市民社会概念的三重规定",
+        "chunk_ids": ["paper_01:6"],
+        "quote": "从这些表述来看，马克思基本上是在三重意义上使用市民社会概念的，这三重意义的差别主要体现在它们出现的时间以及所包括的范围上。第一重意义即贯穿整个人类历史的市民社会……第二重意义即伴随着私人所有而出现的市民社会（Bürgerliche Gesellschaft，简称市民社会）……第三重意义即资产阶级社会（Bourgeois Gesellschaft）。"
+      },
+      "evidence_mapping_defect": {
+        "note": "原 gold 证据只登记了 paper_01:5（小节开头 + 第一处引文），未登记真正写出三重意义的 paper_01:6；该缺陷影响检索指标（此题的 required chunk 缺一半依据）。",
+        "original_required_chunks": ["paper_01:5"],
+        "suggested_required_chunks": ["paper_01:5", "paper_01:6"],
+        "suggested_chunk_evidence_text": "从这些表述来看马克思基本上是在三重意义上使用市民社会概念的……第一重意义……第二重意义……第三重意义……"
+      },
+      "impact": "error_taxonomy_v3.csv / judgments.jsonl 中 gold3-s004 原判 partially_correct（缺失要点=元指令句），不反映真实答案覆盖。B 原答案（rag_outputs.jsonl gold3-s004）在 @12000 已收到 paper_01:6 完整父块（S2，1773 字，三重点全部在上下文内），却声称“只完整展开第一重意义、第二三重缺失”——按修正后 3 要点只覆盖第 1 点（约 0.33 < 0.5），重评倾向 incorrect 而非 partially_correct；该题除 gold 缺陷外，生成侧也确实没用好已送达证据。",
+      "applied_to_frozen_files": false
+    },
+    {
+      "id": "gold3-s008",
+      "question": "《马克思市民社会概念的演变逻辑》中，市民社会概念的“分化”表现在哪里？",
+      "field": "gold_answer / key_points / acceptable_answers",
+      "defect": "原 gold 是无实质内容的概述句（“出现了分化，需要结合物质经济基础说明”），未说明分化表现在哪里；C 盲评缺失要点直接引用该句。",
+      "original": {
+        "gold_answer": "1. 市民社会概念在发展过程中出现分化，需要结合物质经济基础说明",
+        "key_points": ["市民社会概念在发展过程中出现分化，需要结合物质经济基础说明"],
+        "acceptable_answers": ["市民社会概念在发展过程中出现分化，需要结合物质经济基础说明"]
+      },
+      "corrected": {
+        "gold_answer": "1. 1846—1847年间马克思的市民社会概念出现分化，标志是开始使用两个不同的词语解释其概念（不再是之前的单一词汇）\n2. 在法语语境文章中分别用两个不同词汇表达“市民社会”和“资产阶级社会”，期间与蒲鲁东论战，写下《致巴·瓦·安年柯夫》《哲学的贫困》\n3. 分化后“市民社会”与“资产阶级社会”分别对应广义上的物质经济基础和狭义上的资产阶级社会形态",
+        "key_points": [
+          "1846—1847年间马克思的市民社会概念出现分化，标志是开始使用两个不同的词语解释其概念（不再是之前的单一词汇）",
+          "在法语语境文章中分别用两个不同词汇表达“市民社会”和“资产阶级社会”，期间与蒲鲁东论战，写下《致巴·瓦·安年柯夫》《哲学的贫困》",
+          "分化后“市民社会”与“资产阶级社会”分别对应广义上的物质经济基础和狭义上的资产阶级社会形态"
+        ],
+        "acceptable_answers": [
+          "1846—1847年间马克思的市民社会概念出现分化，标志是开始使用两个不同的词语解释其概念（不再是之前的单一词汇）",
+          "在法语语境文章中分别用两个不同词汇表达“市民社会”和“资产阶级社会”，期间与蒲鲁东论战，写下《致巴·瓦·安年柯夫》《哲学的贫困》",
+          "分化后“市民社会”与“资产阶级社会”分别对应广义上的物质经济基础和狭义上的资产阶级社会形态"
+        ]
+      },
+      "source_basis": {
+        "document_id": "paper_08",
+        "pdf_page": "5（印刷页 51）",
+        "section": "3.3. 市民社会概念的分化",
+        "chunk_ids": ["paper_08:12"],
+        "quote": "1846 到 1847 这两年期间，马克思的市民社会概念出现了分化，其标志就是，马克思开始使用两个不同的词语对其概念进行解释[8]，不再是之前的单一词汇进行解释。在此期间他和蒲鲁东就此展开论战，写下了《致巴·瓦·安年柯夫》和《哲学的贫困》……此外，马克思在法语语境的文章中，开始用两个不相同的词汇分别表达市民社会和资产阶级社会……分别对应广义上的物质经济基础和狭义上的特定历史阶段的资产阶级社会形态。"
+      },
+      "evidence_metadata_note": "原 gold evidence[0].section 记为“4.1.市民社会的主体是一种代表社会生产关系的资本”，实际该证据句位于小节“3.3. 市民社会概念的分化”（chunk paper_08:12 同时跨 §3.3 与 §4 标题，heading_path 取了后者）；不影响召回计算，仅元数据不准。",
+      "impact": "judgments.jsonl 中 gold3-s008 原判 partially_correct 依据的是无实质内容的 gold。B 原答案（含 1846–1847 年、两个不同词语、蒲鲁东论战、《哲学的贫困》等）在 @12000 已收到含完整 §3.3 的 paper_08:12 父块（S2）；按修正后 3 要点覆盖第 1、2 点、缺第 3 点（广义/狭义区分，B 自己也说“未明确列出这两个词语”），覆盖率约 0.67，仍落在 partially_correct 区间（0.5–0.85），但失分原因从 gold 缺陷变为真实漏点，缺失要点应改写为第 3 点。",
+      "applied_to_frozen_files": false
+    }
+  ],
+  "audit_notes": [
+    {
+      "id": "gold3-n015",
+      "type": "blank_judgment_boundary",
+      "note": "空白题（问《法哲学原理》节号编号）。B 回答明确写了“无法给出具体编号——知识源无法回答该编号问题”，但前句给出了“需要的体系为第一，司法为第二 [S3][S10][S11]”。judgments.jsonl 判 unsupported_answer（理由“空白题未拒答”），与 rubric（correct_refusal=明确说明无法由知识源回答且未编造；caveated_insufficient=说明资料不足且未编造）存在边界争议。属判定口径边界，不改冻结判定；若按“明确声明无法回答且未编造编号”应改判 correct_refusal/caveated_insufficient，空白拒答率 0.98→1.00。建议在下一轮盲评中作为边界样例由人工复核。"
+    },
+    {
+      "id": "gold3-m026",
+      "type": "thin_gold",
+      "note": "仅 1 条要点（“主谓关系颠倒与双重批判都指向市民社会决定国家”），对两问的关联解释较薄；证据句为两个小节的引言句，建议后续扩样时重生成，本轮不改。"
+    },
+    {
+      "id": "gold3-m033",
+      "type": "thin_gold",
+      "note": "仅 1 条要点，对“感性活动”与“现实的人”的关联说明不足；建议后续扩样时重生成，本轮不改。"
+    },
+    {
+      "id": "gold3-m048",
+      "type": "vague_gold",
+      "note": "要点用“一篇说明…另一篇说明…”指代，未点名文献与具体内容；表达偏泛但方向不误，本轮不改。"
+    }
+  ],
+  "not_changed": "本文件不改动任何冻结产物（gold_v3.jsonl / gold_v3_variants.jsonl / rag_outputs.jsonl / judgments.jsonl / error_taxonomy_v3.csv）；修正后的指标影响需在后续评测中显式读取本文件重算。"
+}

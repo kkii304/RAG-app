@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "note": "rerank 理论价值上界：baseline@20 vs 候选池全集的 parent FER@20 上界",
+    "method": "零模型打分，确定性集合运算；理想 rerank 上界=候选池全集已集齐必需块的题占比",
+    "evaluable": 75,
+    "tiers": [
+      20,
+      50,
+      100
+    ]
+  },
+  "tiers": {
+    "20": {
+      "overall": {
+        "n": 75,
+        "baseline_parent_fer@20": 0.3733,
+        "ceiling_parent_fer@20": 0.3733,
+        "queries_with_headroom": 0,
+        "headroom_rate": 0.0
+      },
+      "single_doc_fact": {
+        "n": 25,
+        "baseline_parent_fer@20": 0.68,
+        "ceiling_parent_fer@20": 0.68,
+        "queries_with_headroom": 0,
+        "headroom_rate": 0.0
+      },
+      "multihop": {
+        "n": 50,
+        "baseline_parent_fer@20": 0.22,
+        "ceiling_parent_fer@20": 0.22,
+        "queries_with_headroom": 0,
+        "headroom_rate": 0.0
+      }
+    },
+    "50": {
+      "overall": {
+        "n": 75,
+        "baseline_parent_fer@20": 0.3733,
+        "ceiling_parent_fer@20": 0.6267,
+        "queries_with_headroom": 19,
+        "headroom_rate": 0.2533
+      },
+      "single_doc_fact": {
+        "n": 25,
+        "baseline_parent_fer@20": 0.68,
+        "ceiling_parent_fer@20": 0.88,
+        "queries_with_headroom": 5,
+        "headroom_rate": 0.2
+      },
+      "multihop": {
+        "n": 50,
+        "baseline_parent_fer@20": 0.22,
+        "ceiling_parent_fer@20": 0.5,
+        "queries_with_headroom": 14,
+        "headroom_rate": 0.28
+      }
+    },
+    "100": {
+      "overall": {
+        "n": 75,
+        "baseline_parent_fer@20": 0.3733,
+        "ceiling_parent_fer@20": 0.8133,
+        "queries_with_headroom": 33,
+        "headroom_rate": 0.44
+      },
+      "single_doc_fact": {
+        "n": 25,
+        "baseline_parent_fer@20": 0.68,
+        "ceiling_parent_fer@20": 1.0,
+        "queries_with_headroom": 8,
+        "headroom_rate": 0.32
+      },
+      "multihop": {
+        "n": 50,
+        "baseline_parent_fer@20": 0.22,
+        "ceiling_parent_fer@20": 0.72,
+        "queries_with_headroom": 25,
+        "headroom_rate": 0.5
+      }
+    }
+  }
+}

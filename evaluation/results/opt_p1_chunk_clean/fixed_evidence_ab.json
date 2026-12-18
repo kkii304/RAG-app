@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "note": "固定证据文本锚点，只变检索索引；软覆盖=证据句12字切片命中比例；全证据=所有必需证据软覆盖>=0.5",
+    "evaluable": 75
+  },
+  "arms": {
+    "base": {
+      "overall": {
+        "n": 75,
+        "mean_soft_coverage": 0.4333,
+        "full_evidence@20": 0.24
+      },
+      "by_task_type": {
+        "single_doc_fact": {
+          "n": 25,
+          "mean_soft_coverage": 0.53,
+          "full_evidence@20": 0.52
+        },
+        "multihop": {
+          "n": 50,
+          "mean_soft_coverage": 0.385,
+          "full_evidence@20": 0.1
+        }
+      },
+      "chunks": 348,
+      "elapsed_s": 109.1
+    },
+    "clean": {
+      "overall": {
+        "n": 75,
+        "mean_soft_coverage": 0.4333,
+        "full_evidence@20": 0.24
+      },
+      "by_task_type": {
+        "single_doc_fact": {
+          "n": 25,
+          "mean_soft_coverage": 0.53,
+          "full_evidence@20": 0.52
+        },
+        "multihop": {
+          "n": 50,
+          "mean_soft_coverage": 0.385,
+          "full_evidence@20": 0.1
+        }
+      },
+      "chunks": 347,
+      "elapsed_s": 52.1
+    },
+    "heading": {
+      "overall": {
+        "n": 75,
+        "mean_soft_coverage": 0.4244,
+        "full_evidence@20": 0.2133
+      },
+      "by_task_type": {
+        "single_doc_fact": {
+          "n": 25,
+          "mean_soft_coverage": 0.5233,
+          "full_evidence@20": 0.52
+        },
+        "multihop": {
+          "n": 50,
+          "mean_soft_coverage": 0.375,
+          "full_evidence@20": 0.06
+        }
+      },
+      "chunks": 348,
+      "elapsed_s": 48.8
+    },
+    "both": {
+      "overall": {
+        "n": 75,
+        "mean_soft_coverage": 0.4289,
+        "full_evidence@20": 0.2267
+      },
+      "by_task_type": {
+        "single_doc_fact": {
+          "n": 25,
+          "mean_soft_coverage": 0.5233,
+          "full_evidence@20": 0.52
+        },
+        "multihop": {
+          "n": 50,
+          "mean_soft_coverage": 0.3817,
+          "full_evidence@20": 0.08
+        }
+      },
+      "chunks": 347,
+      "elapsed_s": 44.7
+    }
+  }
+}

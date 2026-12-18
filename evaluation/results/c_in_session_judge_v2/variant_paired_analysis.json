@@ -1,0 +1,125 @@
+{
+  "pairs": [
+    {
+      "variant_id": "gold2-var-001",
+      "seed_id": "gold2-m131",
+      "variant_correct": 0,
+      "seed_correct": 0
+    },
+    {
+      "variant_id": "gold2-var-002",
+      "seed_id": "gold2-m119",
+      "variant_correct": 0,
+      "seed_correct": 0
+    },
+    {
+      "variant_id": "gold2-var-003",
+      "seed_id": "gold2-m157",
+      "variant_correct": 0,
+      "seed_correct": 0
+    },
+    {
+      "variant_id": "gold2-var-004",
+      "seed_id": "gold2-m120",
+      "variant_correct": 0,
+      "seed_correct": 0
+    },
+    {
+      "variant_id": "gold2-var-005",
+      "seed_id": "gold2-m156",
+      "variant_correct": 0,
+      "seed_correct": 0
+    },
+    {
+      "variant_id": "gold2-var-006",
+      "seed_id": "gold2-m028",
+      "variant_correct": 0,
+      "seed_correct": 0
+    },
+    {
+      "variant_id": "gold2-var-007",
+      "seed_id": "gold2-m167",
+      "variant_correct": 0,
+      "seed_correct": 0
+    },
+    {
+      "variant_id": "gold2-var-008",
+      "seed_id": "gold2-m027",
+      "variant_correct": 0,
+      "seed_correct": 0
+    },
+    {
+      "variant_id": "gold2-var-009",
+      "seed_id": "gold2-s005",
+      "variant_correct": 1,
+      "seed_correct": 1
+    },
+    {
+      "variant_id": "gold2-var-010",
+      "seed_id": "gold2-m017",
+      "variant_correct": 0,
+      "seed_correct": 0
+    },
+    {
+      "variant_id": "gold2-var-011",
+      "seed_id": "gold2-m050",
+      "variant_correct": 0,
+      "seed_correct": 0
+    },
+    {
+      "variant_id": "gold2-var-012",
+      "seed_id": "gold2-m147",
+      "variant_correct": 0,
+      "seed_correct": 0
+    },
+    {
+      "variant_id": "gold2-var-013",
+      "seed_id": "gold2-m150",
+      "variant_correct": 0,
+      "seed_correct": 0
+    },
+    {
+      "variant_id": "gold2-var-014",
+      "seed_id": "gold2-s030",
+      "variant_correct": 0,
+      "seed_correct": 0
+    },
+    {
+      "variant_id": "gold2-var-015",
+      "seed_id": "gold2-m045",
+      "variant_correct": 0,
+      "seed_correct": 0
+    },
+    {
+      "variant_id": "gold2-var-016",
+      "seed_id": "gold2-m006",
+      "variant_correct": 0,
+      "seed_correct": 0
+    },
+    {
+      "variant_id": "gold2-var-017",
+      "seed_id": "gold2-s045",
+      "variant_correct": 1,
+      "seed_correct": 0
+    },
+    {
+      "variant_id": "gold2-var-018",
+      "seed_id": "gold2-m151",
+      "variant_correct": 0,
+      "seed_correct": 0
+    },
+    {
+      "variant_id": "gold2-var-019",
+      "seed_id": "gold2-m065",
+      "variant_correct": 0,
+      "seed_correct": 0
+    },
+    {
+      "variant_id": "gold2-var-020",
+      "seed_id": "gold2-s006",
+      "variant_correct": 0,
+      "seed_correct": 0
+    }
+  ],
+  "delta": 0.05
+}

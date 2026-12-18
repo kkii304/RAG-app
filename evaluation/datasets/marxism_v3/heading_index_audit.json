@@ -1,0 +1,21 @@
+{
+  "method": "pypdf 文本层抽标题行（编号小节）+ 文本层混乱论文的人工主题归纳，按页回填 chunk",
+  "auto_headings": 49,
+  "manual_topic_headings": 24,
+  "heading_count": 73,
+  "chunk_count": 348,
+  "chunks_with_heading": 338,
+  "note": "heading_path 仅为评测元数据，不影响 B 的切块与检索；chunk_id/文本/embedding 与 v2 完全一致。",
+  "per_document": {
+    "paper_01": 6,
+    "paper_02": 8,
+    "paper_03": 1,
+    "paper_04": 6,
+    "paper_05": 4,
+    "paper_06": 11,
+    "paper_07": 9,
+    "paper_08": 14,
+    "paper_09": 7,
+    "paper_10": 7
+  }
+}

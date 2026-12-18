@@ -1,0 +1,486 @@
+[
+  {
+    "file": "judge_answerable_01.txt",
+    "group": "answerable",
+    "ids": [
+      "gold2-s001",
+      "gold2-s002",
+      "gold2-s003",
+      "gold2-s004",
+      "gold2-s005",
+      "gold2-s006",
+      "gold2-s007",
+      "gold2-s008",
+      "gold2-s009",
+      "gold2-s010",
+      "gold2-s011",
+      "gold2-s012"
+    ]
+  },
+  {
+    "file": "judge_answerable_02.txt",
+    "group": "answerable",
+    "ids": [
+      "gold2-s013",
+      "gold2-s014",
+      "gold2-s015",
+      "gold2-s016",
+      "gold2-s017",
+      "gold2-s018",
+      "gold2-s019",
+      "gold2-s020",
+      "gold2-s021",
+      "gold2-s022",
+      "gold2-s023",
+      "gold2-s024"
+    ]
+  },
+  {
+    "file": "judge_answerable_03.txt",
+    "group": "answerable",
+    "ids": [
+      "gold2-s025",
+      "gold2-s026",
+      "gold2-s027",
+      "gold2-s028",
+      "gold2-s029",
+      "gold2-s030",
+      "gold2-s031",
+      "gold2-s032",
+      "gold2-s033",
+      "gold2-s034",
+      "gold2-s035",
+      "gold2-s036"
+    ]
+  },
+  {
+    "file": "judge_answerable_04.txt",
+    "group": "answerable",
+    "ids": [
+      "gold2-s037",
+      "gold2-s038",
+      "gold2-s039",
+      "gold2-s040",
+      "gold2-s041",
+      "gold2-s042",
+      "gold2-s043",
+      "gold2-s044",
+      "gold2-s045",
+      "gold2-s046",
+      "gold2-s047",
+      "gold2-s048"
+    ]
+  },
+  {
+    "file": "judge_answerable_05.txt",
+    "group": "answerable",
+    "ids": [
+      "gold2-s049",
+      "gold2-s050",
+      "gold2-s051",
+      "gold2-s052",
+      "gold2-s053",
+      "gold2-s054",
+      "gold2-s055",
+      "gold2-s056",
+      "gold2-s057",
+      "gold2-s058",
+      "gold2-s059",
+      "gold2-s060"
+    ]
+  },
+  {
+    "file": "judge_answerable_06.txt",
+    "group": "answerable",
+    "ids": [
+      "gold2-m001",
+      "gold2-m002",
+      "gold2-m003",
+      "gold2-m004",
+      "gold2-m005",
+      "gold2-m006",
+      "gold2-m007",
+      "gold2-m008",
+      "gold2-m009",
+      "gold2-m010",
+      "gold2-m011",
+      "gold2-m012"
+    ]
+  },
+  {
+    "file": "judge_answerable_07.txt",
+    "group": "answerable",
+    "ids": [
+      "gold2-m013",
+      "gold2-m014",
+      "gold2-m015",
+      "gold2-m016",
+      "gold2-m017",
+      "gold2-m018",
+      "gold2-m019",
+      "gold2-m020",
+      "gold2-m021",
+      "gold2-m022",
+      "gold2-m023",
+      "gold2-m024"
+    ]
+  },
+  {
+    "file": "judge_answerable_08.txt",
+    "group": "answerable",
+    "ids": [
+      "gold2-m025",
+      "gold2-m026",
+      "gold2-m027",
+      "gold2-m028",
+      "gold2-m029",
+      "gold2-m030",
+      "gold2-m031",
+      "gold2-m032",
+      "gold2-m033",
+      "gold2-m034",
+      "gold2-m035",
+      "gold2-m036"
+    ]
+  },
+  {
+    "file": "judge_answerable_09.txt",
+    "group": "answerable",
+    "ids": [
+      "gold2-m037",
+      "gold2-m038",
+      "gold2-m039",
+      "gold2-m040",
+      "gold2-m041",
+      "gold2-m042",
+      "gold2-m043",
+      "gold2-m044",
+      "gold2-m045",
+      "gold2-m046",
+      "gold2-m047",
+      "gold2-m048"
+    ]
+  },
+  {
+    "file": "judge_answerable_10.txt",
+    "group": "answerable",
+    "ids": [
+      "gold2-m049",
+      "gold2-m050",
+      "gold2-m051",
+      "gold2-m052",
+      "gold2-m053",
+      "gold2-m054",
+      "gold2-m055",
+      "gold2-m056",
+      "gold2-m057",
+      "gold2-m058",
+      "gold2-m059",
+      "gold2-m060"
+    ]
+  },
+  {
+    "file": "judge_answerable_11.txt",
+    "group": "answerable",
+    "ids": [
+      "gold2-m061",
+      "gold2-m062",
+      "gold2-m063",
+      "gold2-m064",
+      "gold2-m065",
+      "gold2-m066",
+      "gold2-m067",
+      "gold2-m068",
+      "gold2-m069",
+      "gold2-m070",
+      "gold2-m071",
+      "gold2-m072"
+    ]
+  },
+  {
+    "file": "judge_answerable_12.txt",
+    "group": "answerable",
+    "ids": [
+      "gold2-m073",
+      "gold2-m074",
+      "gold2-m075",
+      "gold2-m076",
+      "gold2-m077",
+      "gold2-m078",
+      "gold2-m079",
+      "gold2-m080",
+      "gold2-m081",
+      "gold2-m082",
+      "gold2-m083",
+      "gold2-m084"
+    ]
+  },
+  {
+    "file": "judge_answerable_13.txt",
+    "group": "answerable",
+    "ids": [
+      "gold2-m085",
+      "gold2-m086",
+      "gold2-m087",
+      "gold2-m088",
+      "gold2-m089",
+      "gold2-m090",
+      "gold2-m091",
+      "gold2-m092",
+      "gold2-m093",
+      "gold2-m094",
+      "gold2-m095",
+      "gold2-m096"
+    ]
+  },
+  {
+    "file": "judge_answerable_14.txt",
+    "group": "answerable",
+    "ids": [
+      "gold2-m097",
+      "gold2-m098",
+      "gold2-m099",
+      "gold2-m100",
+      "gold2-m101",
+      "gold2-m102",
+      "gold2-m103",
+      "gold2-m104",
+      "gold2-m105",
+      "gold2-m106",
+      "gold2-m107",
+      "gold2-m108"
+    ]
+  },
+  {
+    "file": "judge_answerable_15.txt",
+    "group": "answerable",
+    "ids": [
+      "gold2-m109",
+      "gold2-m110",
+      "gold2-m111",
+      "gold2-m112",
+      "gold2-m113",
+      "gold2-m114",
+      "gold2-m115",
+      "gold2-m116",
+      "gold2-m117",
+      "gold2-m118",
+      "gold2-m119",
+      "gold2-m120"
+    ]
+  },
+  {
+    "file": "judge_answerable_16.txt",
+    "group": "answerable",
+    "ids": [
+      "gold2-m121",
+      "gold2-m122",
+      "gold2-m123",
+      "gold2-m124",
+      "gold2-m125",
+      "gold2-m126",
+      "gold2-m127",
+      "gold2-m128",
+      "gold2-m129",
+      "gold2-m130",
+      "gold2-m131",
+      "gold2-m132"
+    ]
+  },
+  {
+    "file": "judge_answerable_17.txt",
+    "group": "answerable",
+    "ids": [
+      "gold2-m133",
+      "gold2-m134",
+      "gold2-m135",
+      "gold2-m136",
+      "gold2-m137",
+      "gold2-m138",
+      "gold2-m139",
+      "gold2-m140",
+      "gold2-m141",
+      "gold2-m142",
+      "gold2-m143",
+      "gold2-m144"
+    ]
+  },
+  {
+    "file": "judge_answerable_18.txt",
+    "group": "answerable",
+    "ids": [
+      "gold2-m145",
+      "gold2-m146",
+      "gold2-m147",
+      "gold2-m148",
+      "gold2-m149",
+      "gold2-m150",
+      "gold2-m151",
+      "gold2-m152",
+      "gold2-m153",
+      "gold2-m154",
+      "gold2-m155",
+      "gold2-m156"
+    ]
+  },
+  {
+    "file": "judge_answerable_19.txt",
+    "group": "answerable",
+    "ids": [
+      "gold2-m157",
+      "gold2-m158",
+      "gold2-m159",
+      "gold2-m160",
+      "gold2-m161",
+      "gold2-m162",
+      "gold2-m163",
+      "gold2-m164",
+      "gold2-m165",
+      "gold2-m166",
+      "gold2-m167",
+      "gold2-m168"
+    ]
+  },
+  {
+    "file": "judge_answerable_20.txt",
+    "group": "answerable",
+    "ids": [
+      "gold2-m169",
+      "gold2-m170",
+      "gold2-m171",
+      "gold2-m172",
+      "gold2-m173",
+      "gold2-m174",
+      "gold2-m175",
+      "gold2-m176",
+      "gold2-m177",
+      "gold2-m178",
+      "gold2-m179",
+      "gold2-m180"
+    ]
+  },
+  {
+    "file": "judge_blank_01.txt",
+    "group": "blank",
+    "ids": [
+      "gold2-n001",
+      "gold2-n002",
+      "gold2-n003",
+      "gold2-n004",
+      "gold2-n005",
+      "gold2-n006",
+      "gold2-n007",
+      "gold2-n008",
+      "gold2-n009",
+      "gold2-n010",
+      "gold2-n011",
+      "gold2-n012"
+    ]
+  },
+  {
+    "file": "judge_blank_02.txt",
+    "group": "blank",
+    "ids": [
+      "gold2-n013",
+      "gold2-n014",
+      "gold2-n015",
+      "gold2-n016",
+      "gold2-n017",
+      "gold2-n018",
+      "gold2-n019",
+      "gold2-n020",
+      "gold2-n021",
+      "gold2-n022",
+      "gold2-n023",
+      "gold2-n024"
+    ]
+  },
+  {
+    "file": "judge_blank_03.txt",
+    "group": "blank",
+    "ids": [
+      "gold2-n025",
+      "gold2-n026",
+      "gold2-n027",
+      "gold2-n028",
+      "gold2-n029",
+      "gold2-n030",
+      "gold2-n031",
+      "gold2-n032",
+      "gold2-n033",
+      "gold2-n034",
+      "gold2-n035",
+      "gold2-n036"
+    ]
+  },
+  {
+    "file": "judge_blank_04.txt",
+    "group": "blank",
+    "ids": [
+      "gold2-n037",
+      "gold2-n038",
+      "gold2-n039",
+      "gold2-n040",
+      "gold2-n041",
+      "gold2-n042",
+      "gold2-n043",
+      "gold2-n044",
+      "gold2-n045",
+      "gold2-n046",
+      "gold2-n047",
+      "gold2-n048"
+    ]
+  },
+  {
+    "file": "judge_blank_05.txt",
+    "group": "blank",
+    "ids": [
+      "gold2-n049",
+      "gold2-n050",
+      "gold2-n051",
+      "gold2-n052",
+      "gold2-n053",
+      "gold2-n054",
+      "gold2-n055",
+      "gold2-n056",
+      "gold2-n057",
+      "gold2-n058",
+      "gold2-n059",
+      "gold2-n060"
+    ]
+  },
+  {
+    "file": "judge_variant_01.txt",
+    "group": "variant",
+    "ids": [
+      "gold2-var-001",
+      "gold2-var-002",
+      "gold2-var-003",
+      "gold2-var-004",
+      "gold2-var-005",
+      "gold2-var-006",
+      "gold2-var-007",
+      "gold2-var-008",
+      "gold2-var-009",
+      "gold2-var-010",
+      "gold2-var-011",
+      "gold2-var-012"
+    ]
+  },
+  {
+    "file": "judge_variant_02.txt",
+    "group": "variant",
+    "ids": [
+      "gold2-var-013",
+      "gold2-var-014",
+      "gold2-var-015",
+      "gold2-var-016",
+      "gold2-var-017",
+      "gold2-var-018",
+      "gold2-var-019",
+      "gold2-var-020",
+      "gold2-var-021",
+      "gold2-var-022"
+    ]
+  }
+]

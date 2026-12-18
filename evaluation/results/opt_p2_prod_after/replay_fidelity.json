@@ -1,0 +1,19 @@
+{
+  "note": "当前生产检索重放（零 API）：冻结 query_plan 去掉 PRF query，150 题（125 核心 + 25 变体）",
+  "n": 150,
+  "chunks": 348,
+  "embedding_source": "local:BAAI/bge-small-zh-v1.5:e21e4a97",
+  "rerank_backend": "none",
+  "coverage_fusion": true,
+  "replay_fidelity_prod_prf_vs_frozen": {
+    "exact_set": 150,
+    "top10_prefix": 150,
+    "mean_overlap": 20.0
+  },
+  "prf_repro_check": {
+    "checked": 150,
+    "matched": 150,
+    "mismatched_ids": []
+  },
+  "no_prf_changed_vs_prod_prf": 150
+}

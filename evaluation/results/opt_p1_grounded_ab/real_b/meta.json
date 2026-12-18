@@ -1,0 +1,9 @@
+{
+  "note": "真实 deepseek 复核：冻结检索上下文 + 候选提示词，仅重跑生成段",
+  "model": "deepseek-chat",
+  "prompt": "candidate_prompt.txt",
+  "prompt_sha256": "7cf8dec96507e2c85ad0666bfcbab7786897df79d464117ad78e5d41c0990eb4",
+  "baseline_prompt_sha256": "0cd7aac8fab743ea2a78c10a037664630badaafdd63f3bce06a428bab37aeddf",
+  "n": 22,
+  "errors": []
+}

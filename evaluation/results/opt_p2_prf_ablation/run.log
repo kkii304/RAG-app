@@ -1,0 +1,15 @@
+Multiple definitions in dictionary at byte 0x42102 for key /MediaBox
+Multiple definitions in dictionary at byte 0x44bb5 for key /MediaBox
+Multiple definitions in dictionary at byte 0x1d4865 for key /MediaBox
+Loading weights:   0%|          | 0/71 [00:00<?, ?it/s]Loading weights: 100%|██████████| 71/71 [00:00<00:00, 893.51it/s]
+chunks 348 warnings 0
+queries 304 embed_source local:BAAI/bge-small-zh-v1.5:e21e4a97
+replayed 15 / 75 prf_repro 15 / 15
+replayed 30 / 75 prf_repro 30 / 30
+replayed 45 / 75 prf_repro 45 / 45
+replayed 60 / 75 prf_repro 60 / 60
+replayed 75 / 75 prf_repro 75 / 75
+prod_prf strict_fer20 0.2533 parent_fer20 0.3867 delivered_prod {'n': 75, 'fer': 0.2533, 'soft': 0.5111, 'budget_dropped_units': 34, 'not_retrieved_units': 67, 'delivered_units': 85, 'required_units': 186} delivered_full {'n': 75, 'fer': 0.3867, 'soft': 0.68, 'budget_dropped_units': 0, 'not_retrieved_units': 67, 'delivered_units': 119, 'required_units': 186}
+no_prf strict_fer20 0.28 parent_fer20 0.4267 delivered_prod {'n': 75, 'fer': 0.2667, 'soft': 0.5, 'budget_dropped_units': 39, 'not_retrieved_units': 64, 'delivered_units': 83, 'required_units': 186} delivered_full {'n': 75, 'fer': 0.4, 'soft': 0.6889, 'budget_dropped_units': 2, 'not_retrieved_units': 64, 'delivered_units': 120, 'required_units': 186}
+wrote D:\知识库项目-p2\evaluation\results\opt_p2_prf_ablation\prf_ablation.json
+exit=0

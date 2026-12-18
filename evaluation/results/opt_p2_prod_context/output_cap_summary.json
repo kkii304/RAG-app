@@ -1,0 +1,307 @@
+{
+  "screen_mt900": {
+    "root": "D:\\知识库项目-p2\\evaluation\\results\\opt_p2_prod_context",
+    "arms": {
+      "A": {
+        "budget": 12000,
+        "max_tokens": 900,
+        "stats": {
+          "n_records": 48,
+          "n_answerable": 38,
+          "n_blank": 10,
+          "answer_len_avg": 1534.1,
+          "answer_len_min": 899,
+          "answer_len_max": 1724,
+          "finish_reason": {
+            "unknown": 48
+          },
+          "answerable_no_terminal_punct": 29,
+          "blank_refusal_keyword": 10,
+          "blank_refusal_rate": 1.0
+        }
+      },
+      "B": {
+        "budget": 32000,
+        "max_tokens": 900,
+        "stats": {
+          "n_records": 48,
+          "n_answerable": 38,
+          "n_blank": 10,
+          "answer_len_avg": 1575.2,
+          "answer_len_min": 871,
+          "answer_len_max": 1778,
+          "finish_reason": {
+            "unknown": 48
+          },
+          "answerable_no_terminal_punct": 33,
+          "blank_refusal_keyword": 10,
+          "blank_refusal_rate": 1.0
+        }
+      }
+    },
+    "screen_results": {
+      "groups": {
+        "all_problem": {
+          "A": {
+            "n": 38,
+            "correct": 24,
+            "partially_correct": 12,
+            "refusal": 0,
+            "strict_correct_rate": 0.6316,
+            "mean_coverage": 0.8531
+          },
+          "B": {
+            "n": 38,
+            "correct": 23,
+            "partially_correct": 15,
+            "refusal": 0,
+            "strict_correct_rate": 0.6053,
+            "mean_coverage": 0.8816
+          }
+        },
+        "multihop": {
+          "A": {
+            "n": 25,
+            "correct": 14,
+            "partially_correct": 10,
+            "refusal": 0,
+            "strict_correct_rate": 0.56,
+            "mean_coverage": 0.8267
+          },
+          "B": {
+            "n": 25,
+            "correct": 16,
+            "partially_correct": 9,
+            "refusal": 0,
+            "strict_correct_rate": 0.64,
+            "mean_coverage": 0.8767
+          }
+        },
+        "single_doc": {
+          "A": {
+            "n": 13,
+            "correct": 10,
+            "partially_correct": 2,
+            "refusal": 0,
+            "strict_correct_rate": 0.7692,
+            "mean_coverage": 0.9038
+          },
+          "B": {
+            "n": 13,
+            "correct": 7,
+            "partially_correct": 6,
+            "refusal": 0,
+            "strict_correct_rate": 0.5385,
+            "mean_coverage": 0.891
+          }
+        }
+      },
+      "blank_refusal": {
+        "A": {
+          "n": 10,
+          "correct_refusal": 10,
+          "rate": 1.0
+        },
+        "B": {
+          "n": 10,
+          "correct_refusal": 10,
+          "rate": 1.0
+        }
+      },
+      "paired": {
+        "B_only_correct": [
+          "gold3-m023",
+          "gold3-m029",
+          "gold3-m049"
+        ],
+        "A_only_correct": [
+          "gold3-s001",
+          "gold3-s009",
+          "gold3-m003",
+          "gold3-s023"
+        ]
+      },
+      "verdict": {
+        "all_problem_strict_correct_up": false,
+        "multihop_strict_correct_up": true,
+        "multihop_mean_cov_up": true,
+        "single_doc_no_regression": false,
+        "blank_refusal_rate_ok": true,
+        "passed": false
+      }
+    }
+  },
+  "screen_mt2000": {
+    "root": "D:\\知识库项目-p2\\evaluation\\results\\opt_p2_prod_context\\screen_mt2000",
+    "arms": {
+      "A": {
+        "budget": 12000,
+        "max_tokens": 2000,
+        "stats": {
+          "n_records": 48,
+          "n_answerable": 38,
+          "n_blank": 10,
+          "answer_len_avg": 2208.0,
+          "answer_len_min": 1035,
+          "answer_len_max": 3677,
+          "finish_reason": {
+            "stop": 45,
+            "length": 3
+          },
+          "answerable_no_terminal_punct": 2,
+          "blank_refusal_keyword": 10,
+          "blank_refusal_rate": 1.0
+        }
+      },
+      "B": {
+        "budget": 32000,
+        "max_tokens": 2000,
+        "stats": {
+          "n_records": 48,
+          "n_answerable": 38,
+          "n_blank": 10,
+          "answer_len_avg": 2504.9,
+          "answer_len_min": 1103,
+          "answer_len_max": 3652,
+          "finish_reason": {
+            "stop": 42,
+            "length": 6
+          },
+          "answerable_no_terminal_punct": 6,
+          "blank_refusal_keyword": 10,
+          "blank_refusal_rate": 1.0
+        }
+      }
+    },
+    "screen_results": {
+      "groups": {
+        "all_problem": {
+          "A": {
+            "n": 38,
+            "correct": 27,
+            "partially_correct": 9,
+            "refusal": 0,
+            "strict_correct_rate": 0.7105,
+            "mean_coverage": 0.8882
+          },
+          "B": {
+            "n": 38,
+            "correct": 31,
+            "partially_correct": 6,
+            "refusal": 0,
+            "strict_correct_rate": 0.8158,
+            "mean_coverage": 0.9364
+          }
+        },
+        "multihop": {
+          "A": {
+            "n": 25,
+            "correct": 17,
+            "partially_correct": 7,
+            "refusal": 0,
+            "strict_correct_rate": 0.68,
+            "mean_coverage": 0.8833
+          },
+          "B": {
+            "n": 25,
+            "correct": 20,
+            "partially_correct": 4,
+            "refusal": 0,
+            "strict_correct_rate": 0.8,
+            "mean_coverage": 0.9233
+          }
+        },
+        "single_doc": {
+          "A": {
+            "n": 13,
+            "correct": 10,
+            "partially_correct": 2,
+            "refusal": 0,
+            "strict_correct_rate": 0.7692,
+            "mean_coverage": 0.8974
+          },
+          "B": {
+            "n": 13,
+            "correct": 11,
+            "partially_correct": 2,
+            "refusal": 0,
+            "strict_correct_rate": 0.8462,
+            "mean_coverage": 0.9615
+          }
+        }
+      },
+      "blank_refusal": {
+        "A": {
+          "n": 10,
+          "correct_refusal": 10,
+          "rate": 1.0
+        },
+        "B": {
+          "n": 10,
+          "correct_refusal": 10,
+          "rate": 1.0
+        }
+      },
+      "paired": {
+        "B_only_correct": [
+          "gold3-s003",
+          "gold3-s023",
+          "gold3-m021",
+          "gold3-m047",
+          "gold3-m049"
+        ],
+        "A_only_correct": [
+          "gold3-s001"
+        ]
+      },
+      "verdict": {
+        "all_problem_strict_correct_up": true,
+        "multihop_strict_correct_up": true,
+        "multihop_mean_cov_up": true,
+        "single_doc_no_regression": true,
+        "blank_refusal_rate_ok": true,
+        "passed": true
+      }
+    }
+  },
+  "full_mt2000": {
+    "root": "D:\\知识库项目-p2\\evaluation\\results\\opt_p2_prod_context\\full_mt2000",
+    "arms": {
+      "A": {
+        "budget": 12000,
+        "max_tokens": 2000,
+        "stats": {
+          "n_records": 71,
+          "n_answerable": 51,
+          "n_blank": 20,
+          "answer_len_avg": 2266.8,
+          "answer_len_min": 841,
+          "answer_len_max": 3576,
+          "finish_reason": {
+            "stop": 64,
+            "length": 7
+          },
+          "answerable_no_terminal_punct": 7,
+          "blank_refusal_keyword": 20,
+          "blank_refusal_rate": 1.0
+        }
+      },
+      "B": {
+        "budget": 32000,
+        "max_tokens": 2000,
+        "stats": {
+          "n_records": 0,
+          "n_answerable": 0,
+          "n_blank": 0,
+          "answer_len_avg": 0,
+          "answer_len_min": 0,
+          "answer_len_max": 0,
+          "finish_reason": {},
+          "answerable_no_terminal_punct": 0,
+          "blank_refusal_keyword": 0,
+          "blank_refusal_rate": 0.0
+        }
+      }
+    }
+  }
+}

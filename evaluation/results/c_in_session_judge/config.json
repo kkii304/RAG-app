@@ -1,0 +1,39 @@
+{
+  "stage": "C",
+  "output_dir": "evaluation\\results\\c_in_session_judge",
+  "judge": {
+    "provider": "in-session evaluator (no external LLM API available)",
+    "requested_model": "in-session-evaluator",
+    "returned_model": "in-session-evaluator",
+    "note": "当前环境唯一配置的 LLM 为 deepseek-chat（B 阶段生成模型），为满足盲评隔离未复用；C 阶段由会话内新评测智能体直接评分。"
+  },
+  "prompt": {
+    "version": "c_judge_prompt_v1",
+    "path": "evaluation\\configs\\c_judge_prompt_v1.md",
+    "sha256": "72e696edd27314ee7853c4e3b0b1348fc9441499d5badf3850e7d9cce1f5effe"
+  },
+  "sampling": {
+    "temperature": null,
+    "top_p": null,
+    "max_tokens": null,
+    "seed": null,
+    "note": "会话内人工式盲评，非 API 采样调用；故无采样参数。"
+  },
+  "run": {
+    "timestamp_utc": "2026-12-13T11:57:59Z",
+    "git_commit": "23aa20810e992289a9f5a6fa09d9a6e1d77ba7af",
+    "batches": 27,
+    "counts": {
+      "core": 240,
+      "blank": 60,
+      "variant": 22,
+      "total": 322
+    }
+  },
+  "frozen_inputs": {
+    "gold_300_sha256": "c1efd2dc3459158b1723213b1771d243e6d670af55e7d020e1a2a605490a7ffb",
+    "variants_sha256": "a35755ec1d21026054cf66a648af7e3815f3162b0c98d8dae0f7c82531db91bf",
+    "rag_outputs_sha256": "5fb9de6df8ac692a399387ae1678d7cad87cc4ce5b097a94cd1400abb4160b21",
+    "untouched": true
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "name": "template_v1",
+  "description": "用于验证评测数据格式的样例集，不是正式基线。",
+  "language": "zh-CN",
+  "corpus_manifest": "corpus_manifest.jsonl",
+  "queries": "queries.jsonl",
+  "corpus_root": "documents",
+  "splits": ["dev", "test", "adversarial"],
+  "confidentiality": "public"
+}

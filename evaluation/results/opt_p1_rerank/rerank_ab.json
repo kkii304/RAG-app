@@ -1,0 +1,74 @@
+{
+  "meta": {
+    "note": "P1 语义 rerank 干净 A/B：固定冻结检索候选池 top20，唯一变量=cross-encoder 重排",
+    "model": "D:\\知识库项目\\.model_cache\\bge-reranker-base",
+    "evaluable": 75,
+    "pool": 20,
+    "settings": {
+      "rerank_backend_in_prod": "none",
+      "rerank_candidates": 20
+    },
+    "load_s": 4.9,
+    "rerank_latency_s": {
+      "p50": 5.4619,
+      "p95": 12.5633,
+      "mean": 6.4229
+    },
+    "flip_parent_fer@20": {
+      "gain": 0,
+      "loss": 0
+    }
+  },
+  "baseline": {
+    "overall": {
+      "n": 75,
+      "strict_fer@20": 0.2533,
+      "parent_fer@20": 0.3867,
+      "parent_soft_recall@20": 0.68,
+      "ndcg@20": 0.4485
+    },
+    "single_doc": {
+      "n": 25,
+      "strict_fer@20": 0.6,
+      "parent_fer@20": 0.72,
+      "parent_soft_recall@20": 0.8667,
+      "ndcg@20": 0.6314
+    },
+    "multihop": {
+      "n": 50,
+      "strict_fer@20": 0.08,
+      "parent_fer@20": 0.22,
+      "parent_soft_recall@20": 0.5867,
+      "ndcg@20": 0.3571
+    }
+  },
+  "rerank": {
+    "overall": {
+      "n": 75,
+      "strict_fer@20": 0.2533,
+      "parent_fer@20": 0.3867,
+      "parent_soft_recall@20": 0.68,
+      "ndcg@20": 0.4928
+    },
+    "single_doc": {
+      "n": 25,
+      "strict_fer@20": 0.6,
+      "parent_fer@20": 0.72,
+      "parent_soft_recall@20": 0.8667,
+      "ndcg@20": 0.6381
+    },
+    "multihop": {
+      "n": 50,
+      "strict_fer@20": 0.08,
+      "parent_fer@20": 0.22,
+      "parent_soft_recall@20": 0.5867,
+      "ndcg@20": 0.4202
+    }
+  },
+  "verdict": {
+    "parent_fer_up": false,
+    "ndcg_up": true,
+    "single_doc_no_regression": true,
+    "passed": false
+  }
+}

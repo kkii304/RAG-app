@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "name": "marxism_v2",
+  "description": "第二轮 RAG 评测数据集：10 篇中文市民社会/黑格尔法哲学批判主题论文，重点考察跨文档多跳、同名异义消歧与近邻概念拒答。",
+  "language": "zh-CN",
+  "corpus_manifest": "corpus_manifest.jsonl",
+  "queries": "gold_v2.jsonl",
+  "corpus_root": "../../../../评测文档",
+  "splits": [
+    "dev",
+    "test",
+    "adversarial"
+  ],
+  "confidentiality": "restricted"
+}

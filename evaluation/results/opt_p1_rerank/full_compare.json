@@ -1,0 +1,529 @@
+{
+  "meta": {
+    "note": "全量 75 题实测：旧生产(pool20 无rerank) vs 新生产(pool100+cross-encoder)，零 API",
+    "n": 75,
+    "score_n": 40,
+    "pairs": 3000,
+    "score_s": 722.63,
+    "ms_per_pair": 240.88,
+    "old": "retrieve_ranklist(top_k=20)[:20] —— backend=none, candidates=20",
+    "new": "retrieve_ranklist(top_k=100) 前40 经 cross-encoder 重排取 top20 —— 生产新默认"
+  },
+  "old_production": {
+    "overall": {
+      "n": 75,
+      "strict_fer@20": 0.2533,
+      "parent_fer@20": 0.3867,
+      "parent_soft_recall@20": 0.68,
+      "ndcg@20": 0.4485
+    },
+    "single_doc": {
+      "n": 25,
+      "strict_fer@20": 0.6,
+      "parent_fer@20": 0.72,
+      "parent_soft_recall@20": 0.8667,
+      "ndcg@20": 0.6314
+    },
+    "multihop": {
+      "n": 50,
+      "strict_fer@20": 0.08,
+      "parent_fer@20": 0.22,
+      "parent_soft_recall@20": 0.5867,
+      "ndcg@20": 0.3571
+    }
+  },
+  "new_production": {
+    "overall": {
+      "n": 75,
+      "strict_fer@20": 0.2267,
+      "parent_fer@20": 0.4,
+      "parent_soft_recall@20": 0.6444,
+      "ndcg@20": 0.4743
+    },
+    "single_doc": {
+      "n": 25,
+      "strict_fer@20": 0.52,
+      "parent_fer@20": 0.72,
+      "parent_soft_recall@20": 0.7933,
+      "ndcg@20": 0.5934
+    },
+    "multihop": {
+      "n": 50,
+      "strict_fer@20": 0.08,
+      "parent_fer@20": 0.24,
+      "parent_soft_recall@20": 0.57,
+      "ndcg@20": 0.4148
+    }
+  },
+  "delta": {
+    "overall": {
+      "parent_fer@20": 0.0133,
+      "strict_fer@20": -0.0266,
+      "ndcg@20": 0.0258
+    },
+    "single_doc": {
+      "parent_fer@20": 0.0,
+      "strict_fer@20": -0.08,
+      "ndcg@20": -0.038
+    },
+    "multihop": {
+      "parent_fer@20": 0.02,
+      "strict_fer@20": 0.0,
+      "ndcg@20": 0.0577
+    }
+  },
+  "saved_questions": 4,
+  "lost_questions": 3,
+  "details": [
+    {
+      "id": "gold3-s001",
+      "task_type": "single_doc_fact",
+      "old_fer": 1.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-s002",
+      "task_type": "single_doc_fact",
+      "old_fer": 1.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-s003",
+      "task_type": "single_doc_fact",
+      "old_fer": 0.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-s004",
+      "task_type": "single_doc_fact",
+      "old_fer": 1.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-s005",
+      "task_type": "single_doc_fact",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-s006",
+      "task_type": "single_doc_fact",
+      "old_fer": 1.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-s007",
+      "task_type": "single_doc_fact",
+      "old_fer": 1.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-s008",
+      "task_type": "single_doc_fact",
+      "old_fer": 1.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-s009",
+      "task_type": "single_doc_fact",
+      "old_fer": 1.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-s010",
+      "task_type": "single_doc_fact",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m001",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m002",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m003",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m004",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m005",
+      "task_type": "multihop",
+      "old_fer": 1.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-m006",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m007",
+      "task_type": "multihop",
+      "old_fer": 1.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m008",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m009",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m010",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m011",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m012",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-m013",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m014",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m015",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m016",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m017",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m018",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m019",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m020",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-s011",
+      "task_type": "single_doc_fact",
+      "old_fer": 1.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-s012",
+      "task_type": "single_doc_fact",
+      "old_fer": 1.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-s013",
+      "task_type": "single_doc_fact",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-s014",
+      "task_type": "single_doc_fact",
+      "old_fer": 1.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-s015",
+      "task_type": "single_doc_fact",
+      "old_fer": 1.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-s016",
+      "task_type": "single_doc_fact",
+      "old_fer": 1.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-s017",
+      "task_type": "single_doc_fact",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-s018",
+      "task_type": "single_doc_fact",
+      "old_fer": 0.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-s019",
+      "task_type": "single_doc_fact",
+      "old_fer": 1.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-s020",
+      "task_type": "single_doc_fact",
+      "old_fer": 1.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-s021",
+      "task_type": "single_doc_fact",
+      "old_fer": 1.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-s022",
+      "task_type": "single_doc_fact",
+      "old_fer": 1.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-s023",
+      "task_type": "single_doc_fact",
+      "old_fer": 1.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-s024",
+      "task_type": "single_doc_fact",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-s025",
+      "task_type": "single_doc_fact",
+      "old_fer": 1.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-m021",
+      "task_type": "multihop",
+      "old_fer": 1.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-m022",
+      "task_type": "multihop",
+      "old_fer": 1.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-m023",
+      "task_type": "multihop",
+      "old_fer": 1.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-m024",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m025",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m026",
+      "task_type": "multihop",
+      "old_fer": 1.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-m027",
+      "task_type": "multihop",
+      "old_fer": 1.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-m028",
+      "task_type": "multihop",
+      "old_fer": 1.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-m029",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m030",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m031",
+      "task_type": "multihop",
+      "old_fer": 1.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-m032",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m033",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m034",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m035",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m036",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m037",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m038",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m039",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m040",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m041",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m042",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m043",
+      "task_type": "multihop",
+      "old_fer": 1.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-m044",
+      "task_type": "multihop",
+      "old_fer": 1.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-m045",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m046",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m047",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m048",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    },
+    {
+      "id": "gold3-m049",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 1.0
+    },
+    {
+      "id": "gold3-m050",
+      "task_type": "multihop",
+      "old_fer": 0.0,
+      "new_fer": 0.0
+    }
+  ]
+}

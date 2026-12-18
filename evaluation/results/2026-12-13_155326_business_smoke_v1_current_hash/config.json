@@ -1,0 +1,17 @@
+{
+  "dataset": "business_smoke_v1",
+  "dataset_dir": "D:\\知识库项目\\evaluation\\datasets\\business_smoke_v1",
+  "commit": "5f77f25dbfe0db463cb1fd38a2d66f453f682321",
+  "variant": "current",
+  "requested_embedding_backend": "hash",
+  "effective_embedding_backend": "local_hash_v1",
+  "top_k": 8,
+  "chunk_count": 657,
+  "chunk_seconds": 20.648,
+  "document_count": 1,
+  "query_count": 9,
+  "query_rewrite_enabled": true,
+  "query_prf_enabled": true,
+  "query_coverage_fusion_enabled": true,
+  "reranker": "none"
+}

@@ -1,0 +1,7 @@
+{
+  "index_version": "recursive_v3_700_100_8fd5e396f8cbb247",
+  "chunk_id_format": "{document_id}:{chunk_index}",
+  "built_by": "evaluation/scripts/v2_build_corpus.py (run_smoke.build_chunks)",
+  "same_as_stage8": true,
+  "note": "gold 的 evidence.chunk_ids_by_index 必须使用此 index_version 对应的 chunk_id；B 运行时重新调用同一函数生成相同 chunk。"
+}

@@ -1,0 +1,122 @@
+{
+  "meta": {
+    "note": "P1 零 API 四臂：清洗汉字间空格 / 按小标题切块；复用冻结 query_plan；证据用 evidence_text 重映射；FER 双口径",
+    "evaluable": 75,
+    "settings": {
+      "chunk_size": 700,
+      "chunk_overlap": 100,
+      "lexical": 1.0,
+      "vector": 1.5
+    }
+  },
+  "arms": {
+    "base": {
+      "overall": {
+        "n": 75,
+        "strict_fer@20": 0.2667,
+        "parent_fer@20": 0.3867,
+        "text_cover@20": 0.12,
+        "avg_req": 2.48
+      },
+      "by_task_type": {
+        "single_doc_fact": {
+          "n": 25,
+          "strict_fer@20": 0.6,
+          "parent_fer@20": 0.72,
+          "text_cover@20": 0.28,
+          "avg_req": 1.76
+        },
+        "multihop": {
+          "n": 50,
+          "strict_fer@20": 0.1,
+          "parent_fer@20": 0.22,
+          "text_cover@20": 0.04,
+          "avg_req": 2.84
+        }
+      },
+      "chunks": 348,
+      "elapsed_s": 111.3
+    },
+    "clean": {
+      "overall": {
+        "n": 75,
+        "strict_fer@20": 0.2667,
+        "parent_fer@20": 0.4,
+        "text_cover@20": 0.12,
+        "avg_req": 2.48
+      },
+      "by_task_type": {
+        "single_doc_fact": {
+          "n": 25,
+          "strict_fer@20": 0.6,
+          "parent_fer@20": 0.76,
+          "text_cover@20": 0.28,
+          "avg_req": 1.76
+        },
+        "multihop": {
+          "n": 50,
+          "strict_fer@20": 0.1,
+          "parent_fer@20": 0.22,
+          "text_cover@20": 0.04,
+          "avg_req": 2.84
+        }
+      },
+      "chunks": 347,
+      "elapsed_s": 90.5
+    },
+    "heading": {
+      "overall": {
+        "n": 75,
+        "strict_fer@20": 0.3067,
+        "parent_fer@20": 0.36,
+        "text_cover@20": 0.12,
+        "avg_req": 2.48
+      },
+      "by_task_type": {
+        "single_doc_fact": {
+          "n": 25,
+          "strict_fer@20": 0.64,
+          "parent_fer@20": 0.76,
+          "text_cover@20": 0.28,
+          "avg_req": 1.76
+        },
+        "multihop": {
+          "n": 50,
+          "strict_fer@20": 0.14,
+          "parent_fer@20": 0.16,
+          "text_cover@20": 0.04,
+          "avg_req": 2.84
+        }
+      },
+      "chunks": 348,
+      "elapsed_s": 93.2
+    },
+    "both": {
+      "overall": {
+        "n": 75,
+        "strict_fer@20": 0.3067,
+        "parent_fer@20": 0.3733,
+        "text_cover@20": 0.12,
+        "avg_req": 2.48
+      },
+      "by_task_type": {
+        "single_doc_fact": {
+          "n": 25,
+          "strict_fer@20": 0.64,
+          "parent_fer@20": 0.76,
+          "text_cover@20": 0.28,
+          "avg_req": 1.76
+        },
+        "multihop": {
+          "n": 50,
+          "strict_fer@20": 0.14,
+          "parent_fer@20": 0.18,
+          "text_cover@20": 0.04,
+          "avg_req": 2.84
+        }
+      },
+      "chunks": 347,
+      "elapsed_s": 85.9
+    }
+  }
+}

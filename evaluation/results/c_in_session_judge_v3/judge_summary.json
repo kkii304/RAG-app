@@ -1,0 +1,39 @@
+{
+  "judge": "in-session-evaluator",
+  "rubric": "v3_point_coverage_v2 + in-session semantic review",
+  "core_count": 75,
+  "core_correct_rate": 0.64,
+  "blank_correct_refusal": 0.98,
+  "variant_count": 25,
+  "variant_correct_rate": 0.72,
+  "verdicts": {
+    "correct": 66,
+    "partially_correct": 30,
+    "refusal": 4,
+    "correct_refusal": 49,
+    "unsupported_answer": 1
+  },
+  "errors": {
+    "要点覆盖不完整": 30,
+    "可回答题误拒答": 4,
+    "空白题被无据作答。": 1
+  },
+  "note": "150 题完整题库；C 语义判定覆盖字面判定。",
+  "by_task_type": {
+    "multihop": {
+      "correct": 45,
+      "partially_correct": 25,
+      "refusal": 2
+    },
+    "no_answer": {
+      "correct_refusal": 49,
+      "unsupported_answer": 1
+    },
+    "single_doc_fact": {
+      "correct": 21,
+      "partially_correct": 5,
+      "refusal": 2
+    }
+  },
+  "review_note": "75 道核心可答题逐题语义复核；25 道变体按 source_seed 判定继承；50 道空白题拒答判定抽查一致。"
+}

@@ -1,0 +1,8 @@
+{
+  "blank_count": 10,
+  "answerable_count": 0,
+  "answerable_ids": [],
+  "verifier_model": "deepseek-chat",
+  "top_k": 12,
+  "disclaimer": "这是同一模型家族基于 BM25 top-K 的辅助验证，仍需要人工审核确认答案缺失。"
+}

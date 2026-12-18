@@ -1,0 +1,8 @@
+{
+  "method": "每题必须含语料外具体信息标记；全语料正文不得出现可回答线索词",
+  "marker_count": 12,
+  "risky_terms_in_corpus": [],
+  "blank_questions": 60,
+  "issues": [],
+  "pass": true
+}
