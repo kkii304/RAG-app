@@ -8,6 +8,47 @@
 
 ---
 
+## P2 续作（分支 `codex/rag-optimization-p2`，2026-12-18 起）
+
+> 本节是 P1 清单完成后的续作计划（步骤 0 全零 API 已落地）。总报告：`results/opt_p2_delivered/STEP0_REPORT.md`。
+
+| 步骤 | 方向 | 外部依赖 | 状态 |
+|---|---|---|---|
+| 0.1 | 送达上下文口径评测（delivered FER/soft，复现 `build_llm_context`） | 无 | ✅ 完成 |
+| 0.2 | MRR@20 计算 bug 修正 + v3 重算 | 无 | ✅ 完成 |
+| 0.3 | gold 缺陷独立修正（`gold_v3_corrections.json`） | 无 | ✅ 完成 |
+| 1 | 生产上下文生成 A/B（SYSTEM_PROMPT 773872df × 预算 12000 vs 32000） | deepseek 付费（先 dev 38 题，通过后全量 150） | 待做 |
+| 2 | PRF 扩展消融（去掉碎片化 PRF query，零 API 固定锚点检索 A/B） | 无 | 待做 |
+| 3 | 可选：top20 父块去重 / 样本扩到 300+ / 第二份人工评分 | — | 按需 |
+
+### 步骤 0 结果摘要（已完成，零 API）
+
+- **0.1 delivered FER/soft**（`scripts/opt_p2_delivered_metrics.py` → `results/opt_p2_delivered/DELIVERED_METRICS.md`）：
+  镜像重建与真实 `build_llm_context` 逐块一致 150/150、重建 `context_info` 与冻结输出 150/150 一致、top20 父块参考值与已发布 `parent_unit` 指标一致（0.3867/0.6800）。
+  **生产 `CONTEXT_MAX_CHARS=12000` 下 core75 实际送达只有 delivered FER 0.2533 / soft 0.5111**（parent_unit 0.3867/0.6800 是"top20 父块全送达"的上界）；预算 32000 时回到 0.3867/0.6800。
+  核心 75 题 required 父块单元 186 个：完整送达 85（45.7%）、在 top20 内但被 12000 预算丢弃 34（18.3%）、top20 没进 67（36.0%）。
+  35 条 badcase 中 15 条有被预算丢弃的 required 单元（m002/m003/m004/m006/m008/m011/m016/m034/m036/m043/m049/s010/s018/var-002/var-008）。
+- **0.2 MRR 修正**（`evaluate_b_retrieval.py` `ranked[:10]`→`ranked[:k]`；`scripts/opt_p2_mrr_recheck.py` → `mrr_recheck.json`）：
+  v3 `mrr_at_20` 0.398→**0.4054**（`mrr_at_10` 仍 0.398；FER/Hit/nDCG 不变）；v1/v2 归档文件未动（修正值 v1 0.7999 / v2 0.1738）；`opt_p0_k_sweep` 里 `mrr_at_20` 同受此 bug 影响（实为 MRR@10），不影响 FER 结论。
+- **0.3 gold 修正**（`datasets/marxism_v3/gold_v3_corrections.json`，冻结 `gold_v3.jsonl` 未动，sha256 校验一致）：
+  修正 s004/s008 两题元指令式 gold（原 gold 为"需逐条列出/需要结合…说明"，无实质要点；s004 还缺 required 证据 `paper_01:6`）；
+  审计注记 n015 空白判定边界、m026/m033 单薄 gold、m048 泛化 gold。
+  注：s004/s008 的 B 输出在 @12000 已收到完整证据父块，但答案仍漏点（s004 只覆盖 1/3），属生成侧未用好证据。
+
+### 步骤 1 方案（待做）
+
+1. 复用冻结检索结果（`rag_outputs.jsonl` 的 `retrieved` + `query_plan`），**用真实 `build_llm_context` 构造送模上下文**（修复 `opt_p1_grounded_realb.py` 用 top20 子块拼 13.6k 文本、与生产 12k 父块上下文不一致的问题）。
+2. 提示词用生产 `app.llm.SYSTEM_PROMPT`（hash `773872df`）；同步给 `run_b_eval.py` 加 `--system-prompt eval|prod` 以便复现。
+3. 双臂：A = `CONTEXT_MAX_CHARS=12000`（生产现状）；B = `CONTEXT_MAX_CHARS=32000`（父块全送达）。可选 C 臂 = 旧评测提示词 `0cd7aac8` × 12000。
+4. 先 dev 38 题初筛（含空白题），验收：core 正确率升、跨文档正确率升、空白拒答 ≥0.98、单文档不回退；通过后全量 150 题。
+
+### 步骤 2 方案（待做，零 API）
+
+- `app/retrieval.build_prf_query` 产生的第 3 条扩展 query 混入 PDF 字间空格碎片词（132/450 条扩展受影响，130/150 题至少 1 条），且生产 `QUERY_PRF_ENABLED=true` 从未消融。
+- 固定锚点：去掉该 PRF query（或整条 PRF 不进 RRF）重跑检索，比较 strict/parent FER@20 与 delivered FER（12000/32000 两预算），一次只改一个变量。
+
+---
+
 ## 优先级总览
 
 | 优先级 | 方向 | 外部依赖 | 预期收益 | 建议顺序 |

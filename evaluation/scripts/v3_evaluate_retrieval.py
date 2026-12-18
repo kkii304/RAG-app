@@ -44,7 +44,7 @@ def main():
                          for t in ("single_doc_fact", "multihop")},
         "outputs_completed": len(outputs),
         "gold_count": len(gold),
-        "note": "v3 150 题完整题库（100 道可答题参与检索计算）；指标定义与 v1/v2 完全一致。",
+        "note": "v3 150 题完整题库（75 道核心可答题参与检索计算；25 道口语变体不参与检索指标）；指标定义与 v1/v2 完全一致（MRR 已修正为按 top-k 取首命中，见 opt_p2_delivered/STEP0_REPORT.md）。",
     }
     (RUN / "retrieval_metrics.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in report["overall"].items()

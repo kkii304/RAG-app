@@ -68,7 +68,7 @@ def metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
             first_rank = next(
                 (
                     rank
-                    for rank, chunk_id in enumerate(ranked[:10], start=1)
+                    for rank, chunk_id in enumerate(ranked[:k], start=1)
                     if chunk_id in relevant
                 ),
                 None,

@@ -1,0 +1,29 @@
+{
+  "v1": {
+    "query_count": 240,
+    "recorded_mrr_at_10": 0.7997,
+    "recorded_mrr_at_20": 0.7997,
+    "fixed_mrr_at_10": 0.7997,
+    "fixed_mrr_at_20": 0.7999,
+    "fer_at_20": 0.9042,
+    "note": "recorded 文件未改（v3 除外）"
+  },
+  "v2": {
+    "query_count": 240,
+    "recorded_mrr_at_10": 0.1641,
+    "recorded_mrr_at_20": 0.1641,
+    "fixed_mrr_at_10": 0.1641,
+    "fixed_mrr_at_20": 0.1738,
+    "fer_at_20": 0.3417,
+    "note": "recorded 文件未改（v3 除外）"
+  },
+  "v3": {
+    "query_count": 75,
+    "recorded_mrr_at_10": 0.398,
+    "recorded_mrr_at_20": 0.4054,
+    "fixed_mrr_at_10": 0.398,
+    "fixed_mrr_at_20": 0.4054,
+    "fer_at_20": 0.2533,
+    "note": "v3 已重算写入"
+  }
+}
