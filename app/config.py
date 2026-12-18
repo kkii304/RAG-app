@@ -117,9 +117,9 @@ class Settings:
     retrieval_vector_weight: float = 1.5
     retrieval_rrf_k: int = 60
     retrieval_multi_query_candidates: int = 40
-    retrieval_rerank_backend: str = "none"
-    retrieval_rerank_model: str = "Horizon-Labs/multilingual-reranker-small"
-    retrieval_rerank_candidates: int = 20
+    retrieval_rerank_backend: str = "cross_encoder"
+    retrieval_rerank_model: str = "BAAI/bge-reranker-base"
+    retrieval_rerank_candidates: int = 100
     context_expand_parent: bool = True
     context_max_chars: int = 12_000
     context_item_max_chars: int = 3_000
@@ -202,14 +202,14 @@ class Settings:
             ),
             retrieval_rerank_backend=os.getenv(
                 "RETRIEVAL_RERANK_BACKEND",
-                "none",
+                "cross_encoder",
             ).strip().lower(),
             retrieval_rerank_model=os.getenv(
                 "RETRIEVAL_RERANK_MODEL",
-                "Horizon-Labs/multilingual-reranker-small",
+                "BAAI/bge-reranker-base",
             ).strip(),
             retrieval_rerank_candidates=int(
-                os.getenv("RETRIEVAL_RERANK_CANDIDATES", "20")
+                os.getenv("RETRIEVAL_RERANK_CANDIDATES", "100")
             ),
             context_expand_parent=_env_bool("CONTEXT_EXPAND_PARENT", True),
             context_max_chars=int(os.getenv("CONTEXT_MAX_CHARS", "12000")),

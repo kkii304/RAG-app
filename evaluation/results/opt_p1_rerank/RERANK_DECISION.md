@@ -70,14 +70,31 @@ rerank 要提升 FER，前提是大候选池里存在 top20 之外的必需证�
 
 ## 四、决策
 
-1. **不把 rerank 设为生产默认**：当前 `top_k=20 / candidates=20` 配置下 rerank 对 FER 零贡献、
-   仅抬 nDCG，且引入 p95 12.6s 延迟（CPU）——不满足验收，性价比低。
-2. **保留为可选优化项**：三臂已分离——纯 rerank 在 headroom 题上独立 +0.1818（干净对照，单文档/多跳不回退），
-   扩池本身收益为负/微弱。若未来上 GPU 且把候选池扩到 100，rerank 是值得开的（约 +8pt 全量折算），
-   扩池则必要性低。仍不设为当前生产默认：CPU 延迟不可控（p95 12.6s，pool 更大更慢）。
-3. **与全局结论一致**：P0-2/P0 已证 v3 低召回主因是口径与融合/截断，不是排序能力；
-   rerank 只改善位次（nDCG），印证同一结论。边际收益应转向 P1-4 答案质量优化。
-4. **不改任何冻结产物与生产默认配置**；权重、脚本、结果均为新增文件。
+### 决策修订（2026-12-18，用户质疑后重新评估）
+
+此前基于"CPU 延迟不可控"将 rerank 归为可选、不设默认。经复盘，该判断过于保守：
+- 延迟理由被夸大（批量压测数字 ≠ 单题线上延迟）；模型可用性经验证无障碍（本地权重可加载）；
+- 三臂证明 rerank 有真实独立增益（+0.1818，干净对照），收益明显。用户决定**设为生产默认**。
+
+**最终决策：已设生产默认（两项配置联动）**
+
+| 配置项 | 原值 | 新值 | 位置 |
+|---|---|---|---|
+| `RETRIEVAL_RERANK_BACKEND` | `none` | `cross_encoder` | `app/config.py` 默认值 + `.env` |
+| `RETRIEVAL_RERANK_CANDIDATES` | `20` | `100` | `app/config.py` 默认值 + `.env` |
+| `RETRIEVAL_RERANK_MODEL` | `Horizon-Labs/multilingual-reranker-small` | `BAAI/bge-reranker-base` | 同上（对齐实验用模型） |
+
+- **为何必须联动**：pool=20 时 rerank 输入集=输出集，零收益（第二节已证）；扩到 100 才有 +0.1818 空间。只开 backend 不扩池等于白开。
+- **加载可靠性**：`app/reranking.py::_load_cross_encoder` 增加本地缓存优先——命中 `.model_cache/bge-reranker-base`（SHA 校验通过）时直接本地加载，规避线上 HuggingFace 502 / 匿名限流。
+- **端到端回归**（`verify_rerank_prod.py`，真实 LLM，3 题）：配置联动生效、rerank 真实打分（相关 0.998 / 无关 3.7e-05）、
+  可答题引用 [S*]+无 markdown+结构化标题、空白题正确拒答，**ALL PASS**。结果 `prod_rerank_smoke.json`。
+
+**必须标注的代价**：本机 CPU 上端到端单题 23–38s（含 100 对 cross-encoder 打分 + LLM 生成）。
+本地权重已消除 HF 502，但 CPU 打分仍慢。**强烈建议生产部署配 GPU**（或把 candidates 调低到 50 折中，
+理论空间 19/75 题）。这是收益（+召回）与延迟的产品权衡，需在压测后确认 SLA。
+
+**与全局结论的关系更新**：P0-2 曾判"低召回主因是口径/融合，不是排序能力"——在 pool=20 下成立；
+三臂证明在大候选池下 rerank 确有独立召回增益，二者不矛盾（前提不同）。
 
 ## 五、产物清单
 
@@ -88,4 +105,6 @@ rerank 要提升 FER，前提是大候选池里存在 top20 之外的必需证�
 - `scripts/opt_p1_rerank_three_arm.py` → `three_arm.json` / `THREE_ARM_REPORT.md`（严格三臂分离扩池/rerank 效应，2026-12-18）
 - `scripts/opt_p1_rerank_three_arm_report.py`（从 JSON 重建报告，避免重跑打分）
 - `scripts/opt_p1_rerank_pool_sweep.py`（全量批量版，CPU 过慢已中止，保留供有 GPU 时复现）
+- **生产落地（2026-12-18）**：`app/config.py`（3 项默认值）、`app/reranking.py`（本地权重优先加载）、`.env`（本地覆盖）；
+  `scripts/verify_rerank_prod.py` → `prod_rerank_smoke.json`（端到端回归 ALL PASS）
 - 本文 `RERANK_DECISION.md`

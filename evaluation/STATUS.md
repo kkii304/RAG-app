@@ -259,6 +259,15 @@ B 交付清单和哈希：
 - 归因分离：纯扩池 parent FER@20 −0.0606（为负/微弱）、**纯 rerank +0.1818**（同一 pool100、同一 top20 截断点，唯一变量是重排，
   单文档 +0.375、多跳 +0.12 不回退）、合计 +0.1212；overall nDCG +0.0338。**验收通过**。
 - 结论修正：此前 +8pt「未分离」的归因缺口已解决——几乎全部来自 rerank 本身，扩池必要性低（与全集加 K 仅 +1.3pt 一致）。
-  仍不设为生产默认：CPU 延迟不可控（p95 12.6s，pool 更大更慢），本机无 GPU（仅 Intel Iris Xe 核显）。
+  本机无 GPU（仅 Intel Iris Xe 核显），CPU 打分慢；此判断后经用户质疑修订，见下节「生产 rerank 默认化」。
 - 主脚本报告生成有一处 `md.append` bug（结果 JSON 已正常保存），另加 `opt_p1_rerank_three_arm_report.py` 从 JSON 重建报告，未重跑打分。
-- 未改冻结产物与生产配置。
+
+### 生产 rerank 默认化（2026-12-18，用户质疑后决策修订）
+- 用户问"开关开了吗/有没有优化/为何不设默认"→ 复盘承认此前"不设默认"基于夸大的延迟理由，过于保守，改为**设为默认**。
+- **配置联动**（三项）：`app/config.py` 默认值 + `.env`：`backend none→cross_encoder`、`candidates 20→100`、
+  `model→BAAI/bge-reranker-base`（对齐实验模型）；`app/reranking.py::_load_cross_encoder` 加本地权重目录优先（规避 HF 502/限流）。
+- 只开 backend 不扩池 = 零收益（pool20 输入集=输出集），故必须联动。
+- 端到端回归 `verify_rerank_prod.py`（真实 LLM，3 题）：配置生效、rerank 真实打分（相关 0.998/无关 3.7e-05）、
+  引用+无 markdown+结构化标题+空白拒答不回退 → **ALL PASS**，结果 `prod_rerank_smoke.json`。
+- **已知代价**：本机 CPU 端到端单题 23–38s（含 100 对打分+LLM）；生产建议配 GPU 或 candidates 折中 50。压测确认 SLA 前需关注。
+- 冻结产物未动；本轮改了生产配置/代码（config.py、reranking.py、.env）——与 P1-4 提示词落地同属用户确认的生产变更。
