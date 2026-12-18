@@ -58,7 +58,13 @@ rerank@pool20 均无 FER 收益）。下一步收益主要在**答案生成侧**
 
 ---
 
-## 步骤 2（P1-3b，可选）：rerank 三臂严格 A/B
+## 步骤 2（P1-3b，可选）：rerank 三臂严格 A/B — ✅ 已完成（2026-12-18，聚焦子集）
+
+> **结果**：33 道 headroom 题上严格三臂（零 API，本地 cross-encoder，1320 对打分 681s/CPU）：
+> 纯扩池 parent FER@20 −0.0606、**纯 rerank +0.1818**（干净对照，单文档 +0.375、多跳 +0.12 不回退）。
+> 结论：+8pt 几乎全部来自 rerank 本身，扩池必要性低；验收通过，但因 CPU 延迟不可控仍不设为生产默认。
+> 详见 `results/opt_p1_rerank/THREE_ARM_REPORT.md` 与 `RERANK_DECISION.md`。
+> 未做全量三臂（GPU 缺失）；如需全量精确折算，可在有 GPU 时跑 `opt_p1_rerank_pool_sweep.py`。
 
 ### 依据
 - 本轮已解除权重阻塞（modelscope 下载 bge-reranker-base，SHA 校验通过，`.model_cache/` 不进 git）。

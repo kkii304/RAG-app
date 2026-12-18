@@ -1,0 +1,377 @@
+{
+  "meta": {
+    "note": "P1-3b 严格三臂分离（聚焦 headroom 子集，零 API，本地 cross-encoder）",
+    "focus": "headroom 题（pool100 下 base@20 失败但 ceil@100 成功）",
+    "n_headroom": 33,
+    "n_evaluable": 75,
+    "score_n": 40,
+    "pairs": 1320,
+    "model": "D:\\知识库项目\\.model_cache\\bge-reranker-base",
+    "device": "cpu",
+    "model_load_s": 5.44,
+    "score_s": 681.17,
+    "ms_per_pair": 516.04,
+    "arms": {
+      "arm1": "retrieve_ranklist(top_k=20)[:20] —— 生产行为，候选池内部 candidate_k=60",
+      "arm2": "retrieve_ranklist(top_k=100)[:20] —— 候选池100，无 rerank",
+      "arm3": "臂2 pool 前40 经 cross-encoder 重排截 top20"
+    }
+  },
+  "arms": {
+    "arm1_baseline_pool20": {
+      "overall": {
+        "n": 33,
+        "strict_fer@20": 0.0,
+        "parent_fer@20": 0.0606,
+        "parent_soft_recall@20": 0.5657,
+        "ndcg@20": 0.3325
+      },
+      "single_doc": {
+        "n": 8,
+        "strict_fer@20": 0.0,
+        "parent_fer@20": 0.125,
+        "parent_soft_recall@20": 0.5833,
+        "ndcg@20": 0.3293
+      },
+      "multihop": {
+        "n": 25,
+        "strict_fer@20": 0.0,
+        "parent_fer@20": 0.04,
+        "parent_soft_recall@20": 0.56,
+        "ndcg@20": 0.3335
+      }
+    },
+    "arm2_pool100_no_rerank": {
+      "overall": {
+        "n": 33,
+        "strict_fer@20": 0.0,
+        "parent_fer@20": 0.0,
+        "parent_soft_recall@20": 0.5,
+        "ndcg@20": 0.3274
+      },
+      "single_doc": {
+        "n": 8,
+        "strict_fer@20": 0.0,
+        "parent_fer@20": 0.0,
+        "parent_soft_recall@20": 0.4375,
+        "ndcg@20": 0.326
+      },
+      "multihop": {
+        "n": 25,
+        "strict_fer@20": 0.0,
+        "parent_fer@20": 0.0,
+        "parent_soft_recall@20": 0.52,
+        "ndcg@20": 0.3279
+      }
+    },
+    "arm3_pool100_plus_rerank": {
+      "overall": {
+        "n": 33,
+        "strict_fer@20": 0.0303,
+        "parent_fer@20": 0.1818,
+        "parent_soft_recall@20": 0.5404,
+        "ndcg@20": 0.3612
+      },
+      "single_doc": {
+        "n": 8,
+        "strict_fer@20": 0.125,
+        "parent_fer@20": 0.375,
+        "parent_soft_recall@20": 0.5417,
+        "ndcg@20": 0.3288
+      },
+      "multihop": {
+        "n": 25,
+        "strict_fer@20": 0.0,
+        "parent_fer@20": 0.12,
+        "parent_soft_recall@20": 0.54,
+        "ndcg@20": 0.3716
+      }
+    }
+  },
+  "effects": {
+    "overall": {
+      "pure_pool_gain_arm2_minus_arm1": {
+        "parent_fer@20": -0.0606,
+        "strict_fer@20": 0.0,
+        "ndcg@20": -0.0051
+      },
+      "pure_rerank_gain_arm3_minus_arm2": {
+        "parent_fer@20": 0.1818,
+        "strict_fer@20": 0.0303,
+        "ndcg@20": 0.0338
+      },
+      "total_gain_arm3_minus_arm1": {
+        "parent_fer@20": 0.1212,
+        "strict_fer@20": 0.0303,
+        "ndcg@20": 0.0287
+      }
+    },
+    "single_doc": {
+      "pure_pool_gain_arm2_minus_arm1": {
+        "parent_fer@20": -0.125,
+        "strict_fer@20": 0.0,
+        "ndcg@20": -0.0033
+      },
+      "pure_rerank_gain_arm3_minus_arm2": {
+        "parent_fer@20": 0.375,
+        "strict_fer@20": 0.125,
+        "ndcg@20": 0.0028
+      },
+      "total_gain_arm3_minus_arm1": {
+        "parent_fer@20": 0.25,
+        "strict_fer@20": 0.125,
+        "ndcg@20": -0.0005
+      }
+    },
+    "multihop": {
+      "pure_pool_gain_arm2_minus_arm1": {
+        "parent_fer@20": -0.04,
+        "strict_fer@20": 0.0,
+        "ndcg@20": -0.0056
+      },
+      "pure_rerank_gain_arm3_minus_arm2": {
+        "parent_fer@20": 0.12,
+        "strict_fer@20": 0.0,
+        "ndcg@20": 0.0437
+      },
+      "total_gain_arm3_minus_arm1": {
+        "parent_fer@20": 0.08,
+        "strict_fer@20": 0.0,
+        "ndcg@20": 0.0381
+      }
+    }
+  },
+  "details": [
+    {
+      "id": "gold3-s002",
+      "task_type": "single_doc_fact",
+      "arm1_parent": 1.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 1.0
+    },
+    {
+      "id": "gold3-s003",
+      "task_type": "single_doc_fact",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 1.0
+    },
+    {
+      "id": "gold3-s005",
+      "task_type": "single_doc_fact",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 0.0
+    },
+    {
+      "id": "gold3-s010",
+      "task_type": "single_doc_fact",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 0.0
+    },
+    {
+      "id": "gold3-m001",
+      "task_type": "multihop",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 0.0
+    },
+    {
+      "id": "gold3-m002",
+      "task_type": "multihop",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 0.0
+    },
+    {
+      "id": "gold3-m003",
+      "task_type": "multihop",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 0.0
+    },
+    {
+      "id": "gold3-m004",
+      "task_type": "multihop",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 0.0
+    },
+    {
+      "id": "gold3-m008",
+      "task_type": "multihop",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 0.0
+    },
+    {
+      "id": "gold3-m011",
+      "task_type": "multihop",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 0.0
+    },
+    {
+      "id": "gold3-m012",
+      "task_type": "multihop",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 1.0
+    },
+    {
+      "id": "gold3-m014",
+      "task_type": "multihop",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 0.0
+    },
+    {
+      "id": "gold3-m015",
+      "task_type": "multihop",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 0.0
+    },
+    {
+      "id": "gold3-m016",
+      "task_type": "multihop",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 0.0
+    },
+    {
+      "id": "gold3-m017",
+      "task_type": "multihop",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 0.0
+    },
+    {
+      "id": "gold3-m018",
+      "task_type": "multihop",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 0.0
+    },
+    {
+      "id": "gold3-m020",
+      "task_type": "multihop",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 0.0
+    },
+    {
+      "id": "gold3-s013",
+      "task_type": "single_doc_fact",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 0.0
+    },
+    {
+      "id": "gold3-s017",
+      "task_type": "single_doc_fact",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 0.0
+    },
+    {
+      "id": "gold3-s018",
+      "task_type": "single_doc_fact",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 1.0
+    },
+    {
+      "id": "gold3-s024",
+      "task_type": "single_doc_fact",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 0.0
+    },
+    {
+      "id": "gold3-m028",
+      "task_type": "multihop",
+      "arm1_parent": 1.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 1.0
+    },
+    {
+      "id": "gold3-m032",
+      "task_type": "multihop",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 0.0
+    },
+    {
+      "id": "gold3-m033",
+      "task_type": "multihop",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 0.0
+    },
+    {
+      "id": "gold3-m034",
+      "task_type": "multihop",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 0.0
+    },
+    {
+      "id": "gold3-m035",
+      "task_type": "multihop",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 0.0
+    },
+    {
+      "id": "gold3-m038",
+      "task_type": "multihop",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 0.0
+    },
+    {
+      "id": "gold3-m039",
+      "task_type": "multihop",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 0.0
+    },
+    {
+      "id": "gold3-m040",
+      "task_type": "multihop",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 0.0
+    },
+    {
+      "id": "gold3-m041",
+      "task_type": "multihop",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 0.0
+    },
+    {
+      "id": "gold3-m045",
+      "task_type": "multihop",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 0.0
+    },
+    {
+      "id": "gold3-m049",
+      "task_type": "multihop",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 1.0
+    },
+    {
+      "id": "gold3-m050",
+      "task_type": "multihop",
+      "arm1_parent": 0.0,
+      "arm2_parent": 0.0,
+      "arm3_parent": 0.0
+    }
+  ]
+}

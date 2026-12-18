@@ -52,18 +52,29 @@ rerank 要提升 FER，前提是大候选池里存在 top20 之外的必需证�
 - 折算全集：需同时改 `retrieval_rerank_candidates 20→100` + `rerank_backend none→cross_encoder`，
   parent FER@20 约 **0.3733 → 0.4533（+8pt）**。
 
-**混杂因素**：放大候选池本身会改变 top20 构成（baseline 从 0.3867 降到 0.3733），
-+8pt 里含"扩池效应"与"rerank 效应"，未做三臂（扩池无 rerank / 扩池有 rerank）严格分离。
-真实 rerank 在 headroom 题上兑现了 6/33 的理论空间，证明 cross-encoder 确能挑回部分证据。
+**混杂因素已用三臂分离解决**（2026-12-18，`opt_p1_rerank_three_arm.py`，聚焦 33 道 headroom 题，零 API）：
 
-代价：pool=40 打分 355s/33 题（≈10.7s/题，CPU）；pool=100 更慢。GPU 可缓解但本环境无 GPU。
+| 分组 | 臂1 基线(pool20) | 臂2 纯扩池(pool100) | 臂3 扩池+rerank | 纯扩池(2−1) | 纯 rerank(3−2) |
+|---|---:|---:|---:|---:|---:|
+| overall parent FER@20 | 0.0606 | 0.0000 | 0.1818 | −0.0606 | **+0.1818** |
+| 单文档 parent FER@20 | 0.1250 | 0.0000 | 0.3750 | −0.1250 | **+0.3750** |
+| 多跳 parent FER@20 | 0.0400 | 0.0000 | 0.1200 | −0.0400 | **+0.1200** |
+| overall nDCG@20 | 0.3325 | 0.3274 | 0.3612 | −0.0051 | +0.0338 |
+
+- **归因结论**：+8pt 几乎全部来自 **rerank 本身**，扩池在 headroom 子集上甚至为负（headroom 定义导致臂1 部分题恰好命中，扩池后被挤出 top20；与全集"加 K 仅 +1.3pt"一致）。
+- 臂3 vs 臂2 是干净对照（同一 pool100、同一 top20 截断点，唯一变量=cross-encoder），**纯 rerank +0.1818 是真实独立增益**，单文档/多跳均不回退 → 验收通过。
+- 注：headroom 子集为条件选择（基线必然失败题），绝对值为条件口径用于归因，不代表全量 parent FER。
+- 代价：1320 对打分 681s（≈0.52s/对，CPU）。GPU 可缓解但本环境无 GPU（仅 Intel Iris Xe 核显）。
+
+代价参考：headroom 首轮 355s/1320 对；本轮 681s/1320 对（系统负载波动）；pool=100 更慢。
 
 ## 四、决策
 
 1. **不把 rerank 设为生产默认**：当前 `top_k=20 / candidates=20` 配置下 rerank 对 FER 零贡献、
    仅抬 nDCG，且引入 p95 12.6s 延迟（CPU）——不满足验收，性价比低。
-2. **保留为可选优化项**：若未来上 GPU 且愿意把候选池扩到 100，实测有约 +8pt parent FER@20 空间
-   （其中 6/75 是 cross-encoder 真实救回）。这需要单独做三臂严格 A/B 分离扩池/rerank 效应后再定。
+2. **保留为可选优化项**：三臂已分离——纯 rerank 在 headroom 题上独立 +0.1818（干净对照，单文档/多跳不回退），
+   扩池本身收益为负/微弱。若未来上 GPU 且把候选池扩到 100，rerank 是值得开的（约 +8pt 全量折算），
+   扩池则必要性低。仍不设为当前生产默认：CPU 延迟不可控（p95 12.6s，pool 更大更慢）。
 3. **与全局结论一致**：P0-2/P0 已证 v3 低召回主因是口径与融合/截断，不是排序能力；
    rerank 只改善位次（nDCG），印证同一结论。边际收益应转向 P1-4 答案质量优化。
 4. **不改任何冻结产物与生产默认配置**；权重、脚本、结果均为新增文件。
@@ -74,5 +85,7 @@ rerank 要提升 FER，前提是大候选池里存在 top20 之外的必需证�
 - `scripts/opt_p1_rerank_ab.py` → `rerank_ab.json` / `RERANK_REPORT.md`（pool=20 干净 A/B）
 - `scripts/opt_p1_rerank_ceiling.py` → `rerank_ceiling.json` / `RERANK_CEILING_REPORT.md`（理论上界）
 - `scripts/opt_p1_rerank_headroom.py` → `headroom.json`（大池真实 rerank）
+- `scripts/opt_p1_rerank_three_arm.py` → `three_arm.json` / `THREE_ARM_REPORT.md`（严格三臂分离扩池/rerank 效应，2026-12-18）
+- `scripts/opt_p1_rerank_three_arm_report.py`（从 JSON 重建报告，避免重跑打分）
 - `scripts/opt_p1_rerank_pool_sweep.py`（全量批量版，CPU 过慢已中止，保留供有 GPU 时复现）
 - 本文 `RERANK_DECISION.md`

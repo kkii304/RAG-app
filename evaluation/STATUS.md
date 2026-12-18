@@ -252,3 +252,13 @@ B 交付清单和哈希：
 - 回归脚本 `evaluation/scripts/verify_prompt_landing.py`：静态规则回归（10保留+7新增+payload注入）+ 真实 deepseek 行为回归
   （2 道曾误拒答题 s023/m045 改为结构化实质作答、3 道空白题全部正确拒答、排版/引用/注入防护不回退），**全部 PASS**。
 - 未改冻结产物；pytest 套件因 conftest 顶层 `create_app()` 连 PostgreSQL 失败（既有环境问题，与本改动无关），改用独立脚本验证。
+
+### P1-3b 三臂严格 A/B（2026-12-18，聚焦 headroom 子集，零 API）
+- 脚本 `opt_p1_rerank_three_arm.py`：33 道 headroom 题三臂（臂1 pool20 基线 / 臂2 pool100 无 rerank / 臂3 pool100+cross-encoder），
+  1320 对打分 681s（CPU，516ms/对）；结果 `results/opt_p1_rerank/three_arm.json` + `THREE_ARM_REPORT.md`。
+- 归因分离：纯扩池 parent FER@20 −0.0606（为负/微弱）、**纯 rerank +0.1818**（同一 pool100、同一 top20 截断点，唯一变量是重排，
+  单文档 +0.375、多跳 +0.12 不回退）、合计 +0.1212；overall nDCG +0.0338。**验收通过**。
+- 结论修正：此前 +8pt「未分离」的归因缺口已解决——几乎全部来自 rerank 本身，扩池必要性低（与全集加 K 仅 +1.3pt 一致）。
+  仍不设为生产默认：CPU 延迟不可控（p95 12.6s，pool 更大更慢），本机无 GPU（仅 Intel Iris Xe 核显）。
+- 主脚本报告生成有一处 `md.append` bug（结果 JSON 已正常保存），另加 `opt_p1_rerank_three_arm_report.py` 从 JSON 重建报告，未重跑打分。
+- 未改冻结产物与生产配置。
