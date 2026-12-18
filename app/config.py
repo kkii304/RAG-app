@@ -104,7 +104,7 @@ class Settings:
     query_rewrite_weight: float = 1.5
     query_expansion_weight: float = 1.0
     query_domain_expansion_enabled: bool = True
-    query_prf_enabled: bool = True
+    query_prf_enabled: bool = False
     query_prf_seed_count: int = 3
     query_prf_max_terms: int = 6
     query_prf_weight: float = 0.75
@@ -121,7 +121,7 @@ class Settings:
     retrieval_rerank_model: str = "BAAI/bge-reranker-base"
     retrieval_rerank_candidates: int = 20
     context_expand_parent: bool = True
-    context_max_chars: int = 12_000
+    context_max_chars: int = 32_000
     context_item_max_chars: int = 3_000
     generation_history_messages: int = 4
     generation_history_max_chars: int = 4_000
@@ -212,7 +212,7 @@ class Settings:
                 os.getenv("RETRIEVAL_RERANK_CANDIDATES", "20")
             ),
             context_expand_parent=_env_bool("CONTEXT_EXPAND_PARENT", True),
-            context_max_chars=int(os.getenv("CONTEXT_MAX_CHARS", "12000")),
+            context_max_chars=int(os.getenv("CONTEXT_MAX_CHARS", "32000")),
             context_item_max_chars=int(
                 os.getenv("CONTEXT_ITEM_MAX_CHARS", "3000")
             ),
@@ -270,7 +270,7 @@ class Settings:
                 "QUERY_DOMAIN_EXPANSION_ENABLED",
                 True,
             ),
-            query_prf_enabled=_env_bool("QUERY_PRF_ENABLED", True),
+            query_prf_enabled=_env_bool("QUERY_PRF_ENABLED", False),
             query_prf_seed_count=int(os.getenv("QUERY_PRF_SEED_COUNT", "3")),
             query_prf_max_terms=int(os.getenv("QUERY_PRF_MAX_TERMS", "6")),
             query_prf_weight=float(os.getenv("QUERY_PRF_WEIGHT", "0.75")),

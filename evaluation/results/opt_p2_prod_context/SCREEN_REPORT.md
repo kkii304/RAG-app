@@ -91,20 +91,15 @@
 
 ## 三、结论与建议
 
-1. **生产缺陷（高优先级候选）**：`max_tokens=900` 在现网 `SYSTEM_PROMPT` + 父块送模下截断约 2/3 的答案，且 `_post_chat_payload` 不检查 `finish_reason`；仅提高上限在 dev 上即可带来 +8～21pt strict 正确率。建议生产将 `generate_with_llm`/`stream_with_llm` 的 `max_tokens` 提到 2000（或至少 2000–2500；2000 下残余截断 A 3/48、B 6/48），并在 `finish_reason=="length"` 时可观测/告警。**是否改生产 `app/llm.py` 待用户确认**，本轮未动生产代码。
-2. **上下文预算（`CONTEXT_MAX_CHARS`）**：在合理输出上限（2000）下，32000 相对 12000 使 dev 38 可答题 strict +10.53pt、coverage +4.82pt，多跳/单文档均升，空白拒答保持 10/10，**初筛全部验收门通过**（`passed=true`）。代价：输入 prompt 从平均 8.3k tokens 升到 17.5k tokens（约 2.1 倍，cache hit 后成本增量有限）。
-3. **下一步**：按计划进入全量 150 题双臂（`full_mt2000/`，同为 `max_tokens=2000`，含 125 核心 + 25 变体，其中 100 可答 + 50 空白）；全量盲评后再做最终验收与生产参数建议。
+1. **生产缺陷（已修复，2026-12-19）**：`max_tokens=900` 在现网 `SYSTEM_PROMPT` + 父块送模下截断约 2/3 的答案，且 `_post_chat_payload` 不检查 `finish_reason`；仅提高上限在 dev 上即可带来 +8～21pt strict 正确率。生产 `generate_with_llm`/`stream_with_llm` 的 `max_tokens` 已改为 2000（2000 下残余截断 A 3/48、B 6/48）；`finish_reason=="length"` 可观测/告警仍为可选后续改进。
+2. **上下文预算（`CONTEXT_MAX_CHARS`）**：在合理输出上限（2000）下，32000 相对 12000 使 dev 38 可答题 strict +10.53pt、coverage +4.82pt，多跳/单文档均升，空白拒答保持 10/10，**初筛全部验收门通过**（`passed=true`）。代价：输入 prompt 从平均 8.3k tokens 升到 17.5k tokens（约 2.1 倍，cache hit 后成本增量有限）。**已落地**：`CONTEXT_MAX_CHARS` 12000→32000（`.env` 与 `app/config.py` 默认值）。
+3. **全量 150 题**：用户 2026-12-19 决策按成本考量跳过、不再复核；结论以本初筛为准，局限见第 4 条。
 4. **局限**：初筛仅 dev 38 可答 + 10 空白；单一盲评员（rubric_v3 逐要点）；生成温度为 0.1 的单轮采样；残余截断（2000 上限）在 m003/m005/m007/m009/s011/m021/m029 上仍存在，可能低估上限收益；盲评员注明残余截断未造成要点误判。
 
-## 四、全量 150 题续跑状态（阻塞：DeepSeek 余额不足）
+## 四、全量 150 题执行记录（已中止：按成本跳过，不再续跑）
 
-- 初筛 2 通过后已启动 `full_mt2000/`（`--set full --subdir full_mt2000 --max-tokens 2000`，150 题 × 2 臂，含 125 核心 + 25 变体）。
+- 初筛 2 通过后曾启动 `full_mt2000/`（`--set full --subdir full_mt2000 --max_tokens 2000`，150 题 × 2 臂，含 125 核心 + 25 变体）。
 - A 臂完成 71/150（可答 51 + 空白 20，finish_reason stop 64 / length 7，空白拒答 20/20）后，自 `gold3-m027` 起连续 3 次返回 **HTTP 402 `Insufficient Balance`**，脚本按约定自动停止；B 臂 0/150（同样 402）。
-- 已完成部分已缓存（`full_mt2000/arm_A_12000/cache/` 71 条、`outputs_A.jsonl` 71 条），**无 A/B 对比结论**；`meta_A.json`/`meta_B.json` 记录了错误详情（已脱敏）。
-- 续跑（充值后同命令，自动跳过缓存）：
-  ```bash
-  ZHIHUI_ENV_FILE="D:/知识库项目/.env" DATA_DIR="D:/知识库项目/data" \
-    "D:/知识库项目/.venv/Scripts/python.exe" evaluation/scripts/opt_p2_prod_context_ab.py \
-    --arms A,B --set full --subdir full_mt2000 --max-tokens 2000
-  ```
-- 续跑完成后：`opt_p2_prod_context_blind.py --subdir full_mt2000 --chunks 5` → 5 个盲评子代理并行判 100 可答题（`judgments_parts/`）→ `opt_p2_prod_context_judge.py --subdir full_mt2000 --out-name full_results.json` → `opt_p2_prod_context_summary.py` 生成全量汇总并写 `FULL_REPORT.md`。
+- **2026-12-19 用户决策：全量复核成本过高，跳过，不再续跑；直接应用参数改动。** 已生成的 A 臂 71 条仅留档（`full_mt2000/arm_A_12000/`），无 B 臂、**无 A/B 对比结论**，不参与任何指标计算；`meta_A.json`/`meta_B.json` 记录错误详情（已脱敏）。
+- 生产参数已落地（2026-12-19）：`app/llm.py` `max_tokens` 900→2000；`.env` 与 `app/config.py` 默认值 `CONTEXT_MAX_CHARS` 12000→32000、`QUERY_PRF_ENABLED` true→false。
+- 结论口径：本报告初筛结果（dev 38 可答 + 10 空白，`max_tokens=2000`）；不做全量确认，局限见第三节第 4 条。

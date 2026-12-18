@@ -128,7 +128,7 @@ def generate_with_llm(
 ) -> LlmResult:
     payload = build_payload(settings, question, evidence, history=history)
     payload["temperature"] = 0.1
-    payload["max_tokens"] = 900
+    payload["max_tokens"] = 2000
     return LlmResult(
         answer=_post_chat_payload(settings, payload),
         model=settings.llm_model,
@@ -204,7 +204,7 @@ async def stream_with_llm(
         stream=True,
     )
     payload["temperature"] = 0.1
-    payload["max_tokens"] = 900
+    payload["max_tokens"] = 2000
     headers = {
         "Content-Type": "application/json",
         "Authorization": f"Bearer {settings.llm_api_key}",

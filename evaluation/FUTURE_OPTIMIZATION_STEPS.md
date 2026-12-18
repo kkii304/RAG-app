@@ -1,6 +1,6 @@
 # RAG 评测：未来优化方向（可执行步骤）
 
-- 更新日期：2026-12-18
+- 更新日期：2026-12-19
 - 分支：`codex/rag-evaluation-v2`
 - 定位：把 `EVALUATION_ROADMAP.md` 的剩余项转成**按优先级排序、可直接执行**的步骤清单。
   每项含「依据 / 动作 / 验收 / 产物」，落地的判断标准沿用路线图执行纪律。
@@ -17,8 +17,8 @@
 | 0.1 | 送达上下文口径评测（delivered FER/soft，复现 `build_llm_context`） | 无 | ✅ 完成 |
 | 0.2 | MRR@20 计算 bug 修正 + v3 重算 | 无 | ✅ 完成 |
 | 0.3 | gold 缺陷独立修正（`gold_v3_corrections.json`） | 无 | ✅ 完成 |
-| 1 | 生产上下文生成 A/B（SYSTEM_PROMPT 773872df × 预算 12000 vs 32000） | deepseek 付费（先 dev 38 题，通过后全量 150） | 初筛通过（max_tokens 修正为 2000）；全量 150 因 DeepSeek 余额 402 中断（A 71/150 已缓存，待充值续跑） |
-| 2 | PRF 扩展消融（去掉碎片化 PRF query，零 API 固定锚点检索 A/B） | 无 | ✅ 完成（建议 `QUERY_PRF_ENABLED=false`，待确认） |
+| 1 | 生产上下文生成 A/B（SYSTEM_PROMPT 773872df × 预算 12000 vs 32000） | deepseek 付费（先 dev 38 题，通过后全量 150） | ✅ 初筛通过（max_tokens=2000）；全量 150 按成本考量跳过（用户 2026-12-19 决策，不再复核）；生产参数已落地（max_tokens=2000、CONTEXT_MAX_CHARS=32000） |
+| 2 | PRF 扩展消融（去掉碎片化 PRF query，零 API 固定锚点检索 A/B） | 无 | ✅ 完成；`QUERY_PRF_ENABLED=false` 已落地 |
 | 3 | 可选：top20 父块去重 / 样本扩到 300+ / 第二份人工评分 | — | 按需 |
 
 ### 步骤 0 结果摘要（已完成，零 API）
@@ -35,7 +35,7 @@
   审计注记 n015 空白判定边界、m026/m033 单薄 gold、m048 泛化 gold。
   注：s004/s008 的 B 输出在 @12000 已收到完整证据父块，但答案仍漏点（s004 只覆盖 1/3），属生成侧未用好证据。
 
-### 步骤 1 方案与执行进展（初筛完成；全量被 API 余额阻塞）
+### 步骤 1 方案与执行进展（初筛通过；全量按成本跳过；生产参数已落地）
 
 1. 复用冻结检索结果（`rag_outputs.jsonl` 的 `retrieved` + `query_plan.standalone_query`），**用真实 `build_llm_context` 构造送模上下文**（修复 `opt_p1_grounded_realb.py` 用 top20 子块拼 13.6k 文本、与生产 12k 父块上下文不一致的问题）。
 2. 提示词用生产 `app.llm.SYSTEM_PROMPT`（hash `773872df`）；`run_b_eval.py` 已加 `--system-prompt eval|prod`。
@@ -52,13 +52,13 @@
   - 配对：B 独对 5 题（s003/s023/m021/m047/m049），A 独对 1 题（s001）
   - 仅提高 max_tokens（同 12000 预算）：strict +7.89pt；32000 预算下：+21.05pt（截断掩盖收益）
   - 残余截断：finish=length A 3/48（m003/m007/m021）、B 6/48（m005/m007/m009/s011/m021/m029）
-- **全量 150 题（`full_mt2000/`，max_tokens=2000）阻塞**：A 臂完成 71/150（answerable 51 + blank 20）后 DeepSeek 返回 **402 Insufficient Balance**，B 臂 0/150；断点缓存已保留（`full_mt2000/arm_A_12000/cache/` 71 条）。充值后同一命令自动续跑：
-  ```bash
-  ZHIHUI_ENV_FILE="D:/知识库项目/.env" DATA_DIR="D:/知识库项目/data" \
-    "D:/知识库项目/.venv/Scripts/python.exe" evaluation/scripts/opt_p2_prod_context_ab.py \
-    --arms A,B --set full --subdir full_mt2000 --max-tokens 2000
-  ```
-- **生产改动候选（均未改生产代码，待用户确认）**：`app/llm.py` `generate_with_llm`/`stream_with_llm` 的 `max_tokens` 900→2000（建议并检查 `finish_reason`）；`CONTEXT_MAX_CHARS` 12000→32000（初筛 +10.53pt strict，输入 tokens 约 2.1×，prompt 缓存命中后成本增量有限）。
+- **全量 150 题（`full_mt2000/`，max_tokens=2000）：按成本考量跳过（用户 2026-12-19 决策，不做复核）**。此前 A 臂完成 71/150（answerable 51 + blank 20）后 DeepSeek 返回 402 Insufficient Balance、B 臂 0/150，已生成部分仅留档、不做 A/B 对比；结论以 dev 初筛（38 可答 + 10 空白）为准，局限见 `SCREEN_REPORT.md`。
+- **生产参数已落地（2026-12-19，用户确认免全量复核直接改）**：
+  - `app/llm.py` `generate_with_llm`/`stream_with_llm`：`max_tokens` 900→**2000**；
+  - `CONTEXT_MAX_CHARS` 12000→**32000**（`.env` + `app/config.py` 默认值 + `.env.example`/`.env.production.example` + `docs/RAG_OPTIMIZATION_SUMMARY.md`）；
+  - `QUERY_PRF_ENABLED` true→**false**（同上）；
+  - 验证：`effective_settings` 读出 context_max_chars=32000、query_prf_enabled=False；`generate_with_llm` payload max_tokens=2000、temperature=0.1。
+  - 未做：`finish_reason=="length"` 可观测/告警（仍为后续可选改进；2000 上限下 dev 残余截断 A 3/48、B 6/48）。
 
 ### 步骤 2 结果摘要（✅ 完成，零 API，报告 `results/opt_p2_prf_ablation/PRF_REPORT.md`）
 
@@ -67,7 +67,7 @@
   - parent_unit FER@20（主指标）：0.3867 → **0.4267**（+4.00pt，得 m015/m033/m034/s003，失 m043）；strict FER@20：0.2533 → **0.2800**（+2.67pt）
   - 排序类基本不变/微降：Hit 0.8667→0.8533、nDCG 0.3711→0.3710、MRR 0.4054→0.3983
   - delivered FER@12000：0.2533→0.2667（+1.33pt，新增命中多在 top20 尾部被预算截掉：丢弃 required 单元 34→39）；delivered@32000：0.3867→0.4000
-- 建议：`QUERY_PRF_ENABLED=false` 可作为零成本候选，与预算扩容（步骤 1）叠加；**未改生产 `.env`，待用户确认**。
+- 结论与落地：`QUERY_PRF_ENABLED=false` 零成本提升主指标，与预算扩容叠加；**2026-12-19 已落地**（`.env` 及 `app/config.py` 默认值 `False`）。
 
 ---
 
