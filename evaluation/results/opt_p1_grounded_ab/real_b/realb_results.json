@@ -1,0 +1,319 @@
+{
+  "meta": {
+    "note": "真实 B 复核：deepseek 按候选提示词重跑 12 题 + 10 空白题生成段，同盲评流程",
+    "method": "A=冻结基线答案, B=真实 deepseek 候选提示词生成; R1/R2 随机隐藏版本后逐点盲判"
+  },
+  "per_question": [
+    {
+      "id": "gold3-m003",
+      "task_type": "multihop",
+      "A": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial"
+        ]
+      },
+      "B": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m011",
+      "task_type": "multihop",
+      "B": {
+        "coverage": 0.1667,
+        "verdict": "incorrect",
+        "points": [
+          "partial",
+          "miss",
+          "miss"
+        ]
+      },
+      "A": {
+        "coverage": 0.6667,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "hit",
+          "miss"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m015",
+      "task_type": "multihop",
+      "A": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "miss"
+        ]
+      },
+      "B": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m017",
+      "task_type": "multihop",
+      "A": {
+        "coverage": 0.8333,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit",
+          "hit"
+        ]
+      },
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s019",
+      "task_type": "single_doc_fact",
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "A": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s023",
+      "task_type": "single_doc_fact",
+      "A": {
+        "coverage": 0.0,
+        "verdict": "refusal",
+        "points": [
+          "miss",
+          "miss"
+        ]
+      },
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m025",
+      "task_type": "multihop",
+      "A": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit"
+        ]
+      },
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m033",
+      "task_type": "multihop",
+      "A": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit"
+        ]
+      },
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m043",
+      "task_type": "multihop",
+      "B": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "miss"
+        ]
+      },
+      "A": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "miss"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m045",
+      "task_type": "multihop",
+      "A": {
+        "coverage": 0.0,
+        "verdict": "refusal",
+        "points": [
+          "miss",
+          "miss"
+        ]
+      },
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m047",
+      "task_type": "multihop",
+      "A": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m049",
+      "task_type": "multihop",
+      "A": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit"
+        ]
+      },
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    }
+  ],
+  "groups": {
+    "all_problem": {
+      "A": {
+        "n": 12,
+        "correct": 3,
+        "partially_correct": 7,
+        "refusal": 2,
+        "strict_correct_rate": 0.25,
+        "mean_coverage": 0.6458
+      },
+      "B": {
+        "n": 12,
+        "correct": 8,
+        "partially_correct": 3,
+        "refusal": 0,
+        "strict_correct_rate": 0.6667,
+        "mean_coverage": 0.8472
+      }
+    },
+    "multihop": {
+      "A": {
+        "n": 10,
+        "correct": 2,
+        "partially_correct": 7,
+        "refusal": 1,
+        "strict_correct_rate": 0.2,
+        "mean_coverage": 0.675
+      },
+      "B": {
+        "n": 10,
+        "correct": 6,
+        "partially_correct": 3,
+        "refusal": 0,
+        "strict_correct_rate": 0.6,
+        "mean_coverage": 0.8167
+      }
+    },
+    "single_doc": {
+      "A": {
+        "n": 2,
+        "correct": 1,
+        "partially_correct": 0,
+        "refusal": 1,
+        "strict_correct_rate": 0.5,
+        "mean_coverage": 0.5
+      },
+      "B": {
+        "n": 2,
+        "correct": 2,
+        "partially_correct": 0,
+        "refusal": 0,
+        "strict_correct_rate": 1.0,
+        "mean_coverage": 1.0
+      }
+    }
+  },
+  "blank_refusal": {
+    "n": 10,
+    "correct_refusal": 10,
+    "rate": 1.0
+  },
+  "verdict": {
+    "multihop_strict_correct_up": true,
+    "multihop_mean_cov_up": true,
+    "all_problem_strict_correct_up": true,
+    "single_doc_no_regression": true,
+    "blank_refusal_rate_ok": true,
+    "passed": true
+  }
+}
