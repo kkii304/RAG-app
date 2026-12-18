@@ -58,15 +58,14 @@ rerank@pool20 均无 FER 收益）。下一步收益主要在**答案生成侧**
 
 ---
 
-## 步骤 2（P1-3b，可选）：rerank 三臂严格 A/B — ✅ 已完成并设为生产默认（2026-12-18）
+## 步骤 2（P1-3b，可选）：rerank 三臂严格 A/B — ✅ 完成，结论：不启用（已回滚）
 
-> **结果**：33 道 headroom 题上严格三臂（零 API，本地 cross-encoder，1320 对打分 681s/CPU）：
-> 纯扩池 parent FER@20 −0.0606、**纯 rerank +0.1818**（干净对照，单文档 +0.375、多跳 +0.12 不回退）。
-> 结论：+8pt 几乎全部来自 rerank 本身，扩池必要性低；验收通过。
-> **已设为生产默认（2026-12-18，用户决策）**：`backend=none→cross_encoder`、`candidates=20→100`、
-> 模型对齐 `BAAI/bge-reranker-base`、加载逻辑加本地权重优先；端到端回归 ALL PASS。
-> **代价**：CPU 端到端单题 23–38s，生产建议配 GPU（或 candidates 折中到 50）。
-> 详见 `results/opt_p1_rerank/THREE_ARM_REPORT.md` 与 `RERANK_DECISION.md`。未做全量三臂（GPU 缺失）。
+> **最终结论（2026-12-18 晚，全量实测定案）**：rerank **生产默认关闭**（backend=none, candidates=20）。
+> 过程：headroom 子集三臂显示纯 rerank +0.1818（条件口径），据此曾设为默认；但**全量 75 题实测证伪**：
+> pool100 仅 +1.33pt parent FER@20（0.3867→0.4000，救回4/回退3）且延迟 +24s/题、单文档回退；
+> pool50 折中零增益（0.3867→0.3867）。用户决定回滚到关闭，已执行并验证。
+> **教训**：条件子集折算（+8pt）不可外推为全量决策依据，必须全量实测。
+> 详见 `results/opt_p1_rerank/RERANK_DECISION.md`（顶部最终状态）、`FULL_COMPARE_REPORT.md`、`POOL50_REPORT.md`。
 
 ### 依据
 - 本轮已解除权重阻塞（modelscope 下载 bge-reranker-base，SHA 校验通过，`.model_cache/` 不进 git）。

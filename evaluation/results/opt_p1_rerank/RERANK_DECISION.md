@@ -1,6 +1,19 @@
 # P1 语义 rerank 评估：解除阻塞 → 干净 A/B → 决策
 
-日期：2026-12-17 ｜ 路线图 P1-3 ｜ 零外部 API（BGE + BM25 本地检索，cross-encoder 本地推理）
+日期：2026-12-17 ～ 12-18 ｜ 路线图 P1-3 ｜ 零外部 API（BGE + BM25 本地检索，cross-encoder 本地推理）
+
+> ## 🟢 最终状态（2026-12-18 晚）：rerank 生产默认 = 关闭（backend=none, candidates=20）
+>
+> 决策经历三次反转，最终以**全量实测**定案：
+> 1. 初判"不设默认"（pool=20 A/B 零增益）；
+> 2. 因用户质疑 + headroom 子集折算 +8pt，改为"设默认"（backend=cross_encoder, candidates=100）；
+> 3. **全量实测证伪折算**：pool100 实际仅 +1.33pt 且延迟 +24s/题、单文档回退；pool50 折中零增益。
+>    用户决定**回滚到关闭**。已回滚 `config.py` / `.env` 的 backend→none、candidates→20，回归验证通过。
+>
+> 保留的无害改进：模型名对齐 `BAAI/bge-reranker-base`、本地权重优先加载（backend=none 下不生效，未来可复用）。
+>
+> **关键教训**：headroom 条件子集折算（+8pt）严重高估全量收益——它只算"失败题被救回"，
+> 未算 rerank 把命中题挤出去的回退（全量救回4/回退3，净+1题）。条件口径不可外推为全量决策依据。
 
 ## 一、阻塞已解除（这是本轮最大产出）
 
@@ -96,6 +109,30 @@ rerank 要提升 FER，前提是大候选池里存在 top20 之外的必需证�
 **与全局结论的关系更新**：P0-2 曾判"低召回主因是口径/融合，不是排序能力"——在 pool=20 下成立；
 三臂证明在大候选池下 rerank 确有独立召回增益，二者不矛盾（前提不同）。
 
+### ⚠️ 全量实测修正（2026-12-18 晚，设默认后补测）——决策依据被证伪
+
+用户追问"召回和延迟具体变多少"，促使首次在**全量 75 题**上实测新生产配置（`opt_p1_rerank_full_compare.py`，
+3000 对打分，零 API）与延迟（`verify_rerank_latency.py`）。结果推翻了设默认的核心依据：
+
+| 指标 | 旧生产(pool20 无rerank) | 新生产(pool100+rerank) | 变化 |
+|---|---:|---:|---:|
+| parent FER@20（全量） | 0.3867 | 0.4000 | **+1.33pt**（非折算的 +8pt） |
+| strict FER@20（全量） | 0.2533 | 0.2267 | −2.66pt |
+| 单文档 parent FER@20 | 0.7200 | 0.7200 | 0（回退：strict −0.08、nDCG −0.038） |
+| 多跳 parent FER@20 | 0.2200 | 0.2400 | +2pt（nDCG +0.0577） |
+| 检索+rerank 延迟（预热后） | 均值 0.89s / p95 1.21s | 均值 24.8s / p95 28.2s | **+23.9s / +27s** |
+
+- **救回 4 题、回退 3 题**，净 +1 题。此前 headroom 折算 +8pt 错在只算"基线失败题被救回"，
+  未计入 rerank 把原本命中的题挤出去（3 题回退，其中 2 题是单文档）。
+- **代价极大**：延迟增加约 24s/题（CPU），而召回净增益仅 +1.33pt，且单文档质量回退。
+- **结论**：以当前数据看，**rerank 设为生产默认的性价比极低**——这与本节早前"设为默认"的判断相反。
+  早前判断基于 headroom 子集折算，属条件口径高估。详见 `FULL_COMPARE_REPORT.md`、`rerank_latency.json`。
+- **pool=50 折中实测同样证伪**（`opt_p1_rerank_pool50_eval.py`，全量 3750 对打分）：
+  parent FER@20 = 0.3867 → 0.3867（**零增益**），strict −0.0133，仅 nDCG +0.0326。
+- **最终决策（用户确认）：回滚到关闭**。已改回 `backend=none / candidates=20`（模型名与本地权重加载改进保留），
+  回归验证：backend=none 下输入顺序不被重排，配置生效。三种配置全量召回对比：
+  旧生产 0.3867（性价比最高）> pool100 0.4000（+1.33pt 但 +24s）> pool50 0.3867（零增益）。
+
 ## 五、产物清单
 
 - 权重：`.model_cache/bge-reranker-base/`（SHA 校验通过）
@@ -107,4 +144,6 @@ rerank 要提升 FER，前提是大候选池里存在 top20 之外的必需证�
 - `scripts/opt_p1_rerank_pool_sweep.py`（全量批量版，CPU 过慢已中止，保留供有 GPU 时复现）
 - **生产落地（2026-12-18）**：`app/config.py`（3 项默认值）、`app/reranking.py`（本地权重优先加载）、`.env`（本地覆盖）；
   `scripts/verify_rerank_prod.py` → `prod_rerank_smoke.json`（端到端回归 ALL PASS）
+- **全量实测修正（2026-12-18 晚）**：`scripts/opt_p1_rerank_full_compare.py` → `full_compare.json` / `FULL_COMPARE_REPORT.md`；
+  `scripts/verify_rerank_latency.py` → `rerank_latency.json`
 - 本文 `RERANK_DECISION.md`

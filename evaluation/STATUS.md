@@ -262,12 +262,15 @@ B 交付清单和哈希：
   本机无 GPU（仅 Intel Iris Xe 核显），CPU 打分慢；此判断后经用户质疑修订，见下节「生产 rerank 默认化」。
 - 主脚本报告生成有一处 `md.append` bug（结果 JSON 已正常保存），另加 `opt_p1_rerank_three_arm_report.py` 从 JSON 重建报告，未重跑打分。
 
-### 生产 rerank 默认化（2026-12-18，用户质疑后决策修订）
-- 用户问"开关开了吗/有没有优化/为何不设默认"→ 复盘承认此前"不设默认"基于夸大的延迟理由，过于保守，改为**设为默认**。
-- **配置联动**（三项）：`app/config.py` 默认值 + `.env`：`backend none→cross_encoder`、`candidates 20→100`、
-  `model→BAAI/bge-reranker-base`（对齐实验模型）；`app/reranking.py::_load_cross_encoder` 加本地权重目录优先（规避 HF 502/限流）。
-- 只开 backend 不扩池 = 零收益（pool20 输入集=输出集），故必须联动。
-- 端到端回归 `verify_rerank_prod.py`（真实 LLM，3 题）：配置生效、rerank 真实打分（相关 0.998/无关 3.7e-05）、
-  引用+无 markdown+结构化标题+空白拒答不回退 → **ALL PASS**，结果 `prod_rerank_smoke.json`。
-- **已知代价**：本机 CPU 端到端单题 23–38s（含 100 对打分+LLM）；生产建议配 GPU 或 candidates 折中 50。压测确认 SLA 前需关注。
-- 冻结产物未动；本轮改了生产配置/代码（config.py、reranking.py、.env）——与 P1-4 提示词落地同属用户确认的生产变更。
+### rerank 决策三次反转，最终回滚到关闭（2026-12-18 晚）
+- 用户问"开关开了吗/召回延迟具体变多少"→ 促成**全量实测**，推翻此前判断链：
+  1. 初判"不设默认"（pool20 A/B 零增益）；
+  2. 用户质疑 + headroom 折算 +8pt → 改为"设默认"（backend=cross_encoder, candidates=100，已落地并回归 ALL PASS）；
+  3. **全量实测证伪折算**：`opt_p1_rerank_full_compare.py`（75 题 3000 对）显示 pool100 仅 **+1.33pt** parent FER@20
+     （0.3867→0.4000，救回4/回退3）、strict −0.0266、单文档回退；`verify_rerank_latency.py` 测延迟 +23.9s/题（均值 0.89→24.8s）。
+     `opt_p1_rerank_pool50_eval.py`（3750 对）显示 pool50 折中**零增益**（0.3867→0.3867）。
+- **最终决策（用户确认）：回滚到关闭**。已改 `config.py` + `.env`：`backend→none`、`candidates→20`；
+  回归验证 backend=none 下不重排、配置生效。保留模型名 `BAAI/bge-reranker-base` 与 `reranking.py` 本地权重优先加载（backend=none 下不生效，无害可复用）。
+- **教训**：headroom 条件子集折算（+8pt）严重高估全量——只算失败题救回、未算命中题被挤出；条件口径不可外推。
+- 产物：`FULL_COMPARE_REPORT.md`、`POOL50_REPORT.md`、`rerank_latency.json`、`pool50_eval.json`；`RERANK_DECISION.md` 顶部"最终状态"。
+- 冻结产物未动。本轮改了生产配置（已回滚到 none）；P1-4 提示词落地（app/llm.py）保持不变。

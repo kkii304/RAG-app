@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "note": "折中方案 candidates=50 全量实测（零 API）",
+    "n": 75,
+    "pool": 50,
+    "pairs": 3750,
+    "score_s": 1830.59,
+    "ms_per_pair": 488.16,
+    "baseline": "pool20 无 rerank（旧生产）",
+    "new": "pool50+cross-encoder 截 top20"
+  },
+  "old_production": {
+    "overall": {
+      "n": 75,
+      "strict_fer@20": 0.2533,
+      "parent_fer@20": 0.3867,
+      "parent_soft_recall@20": 0.68,
+      "ndcg@20": 0.4485
+    },
+    "single_doc": {
+      "n": 25,
+      "strict_fer@20": 0.6,
+      "parent_fer@20": 0.72,
+      "parent_soft_recall@20": 0.8667,
+      "ndcg@20": 0.6314
+    },
+    "multihop": {
+      "n": 50,
+      "strict_fer@20": 0.08,
+      "parent_fer@20": 0.22,
+      "parent_soft_recall@20": 0.5867,
+      "ndcg@20": 0.3571
+    }
+  },
+  "pool50_new": {
+    "overall": {
+      "n": 75,
+      "strict_fer@20": 0.24,
+      "parent_fer@20": 0.3867,
+      "parent_soft_recall@20": 0.6467,
+      "ndcg@20": 0.4811
+    },
+    "single_doc": {
+      "n": 25,
+      "strict_fer@20": 0.52,
+      "parent_fer@20": 0.72,
+      "parent_soft_recall@20": 0.7933,
+      "ndcg@20": 0.592
+    },
+    "multihop": {
+      "n": 50,
+      "strict_fer@20": 0.1,
+      "parent_fer@20": 0.22,
+      "parent_soft_recall@20": 0.5733,
+      "ndcg@20": 0.4257
+    }
+  },
+  "delta": {
+    "overall": {
+      "parent_fer@20": 0.0,
+      "strict_fer@20": -0.0133,
+      "ndcg@20": 0.0326
+    },
+    "single_doc": {
+      "parent_fer@20": 0.0,
+      "strict_fer@20": -0.08,
+      "ndcg@20": -0.0394
+    },
+    "multihop": {
+      "parent_fer@20": 0.0,
+      "strict_fer@20": 0.02,
+      "ndcg@20": 0.0686
+    }
+  },
+  "latency_pool50": {
+    "n": 8,
+    "mean_s": 36.031,
+    "p50_s": 38.675,
+    "p95_s": 43.115,
+    "per_query_s": [
+      38.675,
+      42.639,
+      37.075,
+      42.195,
+      38.659,
+      43.115,
+      32.758,
+      13.129
+    ]
+  },
+  "latency_ref": {
+    "old_mean_s": 0.894,
+    "old_p95_s": 1.209,
+    "pool100_mean_s": 24.811,
+    "pool100_p95_s": 28.169
+  }
+}
