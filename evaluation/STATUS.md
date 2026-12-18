@@ -274,3 +274,12 @@ B 交付清单和哈希：
 - **教训**：headroom 条件子集折算（+8pt）严重高估全量——只算失败题救回、未算命中题被挤出；条件口径不可外推。
 - 产物：`FULL_COMPARE_REPORT.md`、`POOL50_REPORT.md`、`rerank_latency.json`、`pool50_eval.json`；`RERANK_DECISION.md` 顶部"最终状态"。
 - 冻结产物未动。本轮改了生产配置（已回滚到 none）；P1-4 提示词落地（app/llm.py）保持不变。
+
+### 语义切块实验（2026-12-18，用户要求开展）— 证伪，不落地
+- 脚本 `opt_p1_semantic_chunk.py`：按句切分 + 本地 bge 相邻句相似度谷底断块，产出虚拟 ParsedUnit 走生产 chunk_units（元数据同构）；
+  固定证据锚点 A/B（75 题，零 API）。三臂 base / semantic / semantic_w。
+- 结果（`results/opt_p1_semantic_chunk/semantic_chunk_ab.json` + `SEMANTIC_CHUNK_REPORT.md`）：
+  base soft 0.4378/full 0.24（复现历史）；semantic 0.4178/0.2133；semantic_w 0.3911/0.20——**四口径全部低于 base，验收不通过**。
+- 机理：语义切块把块切更碎（348→376/402），而生产送达 LLM 的是 2400 字父块窗口，碎块易被父窗口截断；与按小标题切块同因。
+- 至此切块三条路线（按小标题/字间空格清洗/语义切块）全部证伪；生产切块维持 recursive_v3（700/100）。
+- 冻结产物与生产配置未动。能力保留为实验脚本。总结文档 OPTIMIZATION_FINAL_SUMMARY.md 已同步（3.3/5/产物索引）。

@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "note": "语义切块固定证据锚点 A/B（零 API，本地 bge 断句+检索）",
+    "evaluable": 75
+  },
+  "arms": {
+    "base": {
+      "overall": {
+        "n": 75,
+        "mean_soft_coverage": 0.4378,
+        "full_evidence@20": 0.24
+      },
+      "by_task_type": {
+        "single_doc_fact": {
+          "n": 25,
+          "mean_soft_coverage": 0.53,
+          "full_evidence@20": 0.52
+        },
+        "multihop": {
+          "n": 50,
+          "mean_soft_coverage": 0.3917,
+          "full_evidence@20": 0.1
+        }
+      },
+      "chunks": 348,
+      "elapsed_s": 139.3
+    },
+    "semantic": {
+      "overall": {
+        "n": 75,
+        "mean_soft_coverage": 0.4178,
+        "full_evidence@20": 0.2133
+      },
+      "by_task_type": {
+        "single_doc_fact": {
+          "n": 25,
+          "mean_soft_coverage": 0.5133,
+          "full_evidence@20": 0.52
+        },
+        "multihop": {
+          "n": 50,
+          "mean_soft_coverage": 0.37,
+          "full_evidence@20": 0.06
+        }
+      },
+      "chunks": 376,
+      "elapsed_s": 144.7
+    },
+    "semantic_w": {
+      "overall": {
+        "n": 75,
+        "mean_soft_coverage": 0.3911,
+        "full_evidence@20": 0.2
+      },
+      "by_task_type": {
+        "single_doc_fact": {
+          "n": 25,
+          "mean_soft_coverage": 0.4733,
+          "full_evidence@20": 0.52
+        },
+        "multihop": {
+          "n": 50,
+          "mean_soft_coverage": 0.35,
+          "full_evidence@20": 0.04
+        }
+      },
+      "chunks": 402,
+      "elapsed_s": 154.3
+    }
+  }
+}

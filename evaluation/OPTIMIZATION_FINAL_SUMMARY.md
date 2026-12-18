@@ -12,7 +12,7 @@
 **v3（150 题，最终基线，FER@20 0.2533）**；完整过程见第 1 节。围绕"低召回"做了 10+ 组优化实验，
 **唯一真正落地的是两处**：① 检索评测改用 **parent_unit 双口径**（FER@20 0.2533→0.3867）；
 ② 答案提示词加入 **逐条覆盖 + 部分作答**（跨文档严格正确率 0.20→0.60，真实 B 复核）。
-其余方向——加 K、词面重排、多跳分解、按小标题切块、字间空格清洗、**rerank**——全部经实测证伪或未启用。
+其余方向——加 K、词面重排、多跳分解、按小标题切块、字间空格清洗、语义切块、**rerank**——全部经实测证伪或未启用。
 
 最终生产状态：**rerank 关闭**（`backend=none, candidates=20`），双口径评测与 grounded 提示词为默认。
 
@@ -254,6 +254,18 @@ QWK 偏低系分数压缩（76/89 落在 4–5）+ 单人校准失真；最终�
 - 按小标题切块：73 标题覆盖不全（paper_10 31 页仅 7 页有标题），长小节被截断，覆盖反降。
 - 常规对比里 heading strict +4pt 是假象（切块边界变，跨臂不可比）。
 
+**语义切块（2026-12-18，零 API，按相邻句 bge 相似度谷底断块）** — 同样证伪，四口径全降：
+
+| 臂 | 切块数 | soft 覆盖 | full evidence@20 | 单文档 soft | 多跳 soft |
+|---|---:|---:|---:|---:|---:|
+| base | 348 | 0.4378 | 0.2400 | 0.5300 | 0.3917 |
+| semantic（谷底断，目标 700 字） | 376 | 0.4178 | 0.2133 | 0.5133 | 0.3700 |
+| semantic_w（更长块） | 402 | 0.3911 | 0.2000 | 0.4733 | 0.3500 |
+
+- 失效机理：语义切块把块切得更碎（348→376/402），而生产送达 LLM 的是 2400 字父块窗口，块碎后证据更容易被父窗口截断——与按小标题切块同因。
+- base 臂 full 0.24 精确复现历史，框架可信；结论与"瓶颈在送达哪一层文本、不在怎么切"一致。
+- 报告：`results/opt_p1_semantic_chunk/SEMANTIC_CHUNK_REPORT.md`；脚本 `opt_p1_semantic_chunk.py`（能力保留）。生产切块维持 `recursive_v3`（700/100）。
+
 ### 3.4 P1-3 rerank — 三次反转，最终放弃（详见第 4 节完整数据）
 权重从 modelscope 下载解决（bge-reranker-base，SHA 校验通过），但全量实测证明性价比极低，最终关闭。
 
@@ -323,7 +335,9 @@ SHA256 与官方逐字一致；本地 `CrossEncoder(local_files_only=True)` 加�
 | 扩大样本到 300+ 题（P2-7） | 未做 | v3 核心 n=75、CI 0.527–0.739 较宽；发布系统级结论前需收窄到 ±0.05。B 重跑需 deepseek 付费 |
 | 第二份独立人工评分（P2-5） | 未做 | 当前单人校准按稳健指标通过；双人 QWK/ICC≥0.7 未验证 |
 | 跨语言评测（P2-6） | 未做 | 2 篇英文 PDF 在 v2 被排除，中英混合对照延后 |
-| 语义切块（semantic chunking） | 未做 | 理论上未被证伪的新方向；需固定锚点 A/B 验证，用户未要求开展 |
+
+语义切块原列此节，已于 2026-12-18 开展并完成验证——**证伪、不落地**（见 3.3 节：软覆盖 0.4378→0.4178、全证据 0.24→0.2133）。
+至此切块方向的三条路线（按小标题、字间空格清洗、语义切块）全部实测证伪。
 
 用户已决定后续优化流程不再进行，本总结为收口。
 
@@ -370,7 +384,7 @@ SHA256 与官方逐字一致；本地 `CrossEncoder(local_files_only=True)` 加�
 
 **实验报告（每份含全部对比表与复现命令）**
 - P0：`results/opt_p0_k_sweep/EXPERIMENT_REPORT.md`（6 组）、`results/opt_p0_doc_miss/DIAGNOSIS_REPORT.md`
-- P1 切块：`results/opt_p1_chunk_clean/EXPERIMENT_REPORT.md`
+- P1 切块：`results/opt_p1_chunk_clean/EXPERIMENT_REPORT.md`、`results/opt_p1_semantic_chunk/SEMANTIC_CHUNK_REPORT.md`（语义切块）
 - P1-4 提示词：`results/opt_p1_grounded_ab/GROUNDED_AB_REPORT.md`、`PROMPTS.md`、`real_b/REAL_B_REPORT.md`
 - rerank：`results/opt_p1_rerank/RERANK_DECISION.md`（顶部"最终状态"）、`RERANK_REPORT.md`、`RERANK_CEILING_REPORT.md`、`THREE_ARM_REPORT.md`、`FULL_COMPARE_REPORT.md`、`POOL50_REPORT.md`
 
