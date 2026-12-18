@@ -274,3 +274,20 @@ B 交付清单和哈希：
 - **教训**：headroom 条件子集折算（+8pt）严重高估全量——只算失败题救回、未算命中题被挤出；条件口径不可外推。
 - 产物：`FULL_COMPARE_REPORT.md`、`POOL50_REPORT.md`、`rerank_latency.json`、`pool50_eval.json`；`RERANK_DECISION.md` 顶部"最终状态"。
 - 冻结产物未动。本轮改了生产配置（已回滚到 none）；P1-4 提示词落地（app/llm.py）保持不变。
+
+## P2 步骤 3：当前生产配置整体前后答案质量对比（2026-12-19，接续中断智能体完成）
+- 目标：看当前生产全部改动相对冻结 v3 B 的整体前后答案质量；产品级多变量合并对比，不做单变量归因。
+  改动共 6 项（生成提示词 773872df / 上下文预算 12000→32000 / max_tokens 900→2000 / PRF 开→关 /
+  temperature 0.0→0.1 / 送模消息与上下文构造路径），完整清单与单变量证据见报告 §1.1。
+  前序智能体已完成 150 题生成与盲包，中断于盲判与报告；本轮接续完成逐要点盲判（会话内 C，零外部 API）、汇总与报告。
+- 检索：冻结 query_plan 去 PRF 本地重放（零 API），保真 exact set 150/150、PRF 复算 150/150；
+  生成 150/150 调用 0 错误（stop 136 / length 14）；100 可答题 R1/R2 随机隐藏按 rubric_v3 逐点盲判，
+  50 空白题机械判拒答。
+- **同协议结果**：核心严格正确率 0.4267→**0.7467（+32.0pt，Wilson CI 不重叠）**、覆盖率 0.7544→0.9100；
+  多跳 0.38→0.72、单文档 0.52→0.80、变体 0.32→0.64、全部可答题 0.40→0.72；空白拒答 1.00→1.00。
+  配对：after 独对 34 题、before 独对 2 题；**6 项验收全通过**。
+- **口径注意**：before 为同协议重判（核心 0.4267 / 变体 0.32），与已发布 v3 语义判定（核心 0.64 / 变体 0.72）
+  协议不同，勿直接相减；净效应以同协议 before/after 为准。14 题 mt2000 仍截断（10 correct / 4 partial），length 告警未落地。
+- 产物：`results/opt_p2_prod_after/PROD_AFTER_REPORT.md`、`after_results.json`、`judgments.json`、
+  `arm_after/outputs_after.jsonl`；脚本 `opt_p2_prod_after{,_blind,_judge,_write_judgments,_judge_view}.py`。
+  冻结产物未动。FUTURE_OPTIMIZATION_STEPS / 工作日志已回填。
