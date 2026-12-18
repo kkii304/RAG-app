@@ -1,0 +1,1061 @@
+{
+  "meta": {
+    "note": "P2 步骤1 送模上下文预算 A/B（12000 vs 32000）：冻结检索 + 真实 build_llm_context + 生产 SYSTEM_PROMPT/消息格式",
+    "method": "R1/R2 随机隐藏版本后按 rubric_v3 逐要点盲判；空白题按关键词机械判定拒答"
+  },
+  "per_question": [
+    {
+      "id": "gold3-s001",
+      "task_type": "single_doc_fact",
+      "A": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      },
+      "B": {
+        "coverage": 0.8333,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s003",
+      "task_type": "single_doc_fact",
+      "B": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit"
+        ]
+      },
+      "A": {
+        "coverage": 0.25,
+        "verdict": "incorrect",
+        "points": [
+          "miss",
+          "partial"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s005",
+      "task_type": "single_doc_fact",
+      "A": {
+        "coverage": 0.6667,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "hit",
+          "miss"
+        ]
+      },
+      "B": {
+        "coverage": 0.6667,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "hit",
+          "miss"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s007",
+      "task_type": "single_doc_fact",
+      "A": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s009",
+      "task_type": "single_doc_fact",
+      "B": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit"
+        ]
+      },
+      "A": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m001",
+      "task_type": "multihop",
+      "A": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m003",
+      "task_type": "multihop",
+      "A": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "B": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m005",
+      "task_type": "multihop",
+      "A": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit"
+        ]
+      },
+      "B": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m007",
+      "task_type": "multihop",
+      "B": {
+        "coverage": 0.6667,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "hit",
+          "miss"
+        ]
+      },
+      "A": {
+        "coverage": 0.6667,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "hit",
+          "miss"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m009",
+      "task_type": "multihop",
+      "A": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m011",
+      "task_type": "multihop",
+      "A": {
+        "coverage": 0.1667,
+        "verdict": "incorrect",
+        "points": [
+          "miss",
+          "partial",
+          "miss"
+        ]
+      },
+      "B": {
+        "coverage": 0.6667,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "hit",
+          "miss"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m013",
+      "task_type": "multihop",
+      "A": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      },
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m015",
+      "task_type": "multihop",
+      "A": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "miss"
+        ]
+      },
+      "B": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "miss"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m017",
+      "task_type": "multihop",
+      "B": {
+        "coverage": 0.8333,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit",
+          "hit"
+        ]
+      },
+      "A": {
+        "coverage": 0.8333,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m019",
+      "task_type": "multihop",
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      },
+      "A": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s011",
+      "task_type": "single_doc_fact",
+      "B": {
+        "coverage": 0.8333,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial",
+          "hit"
+        ]
+      },
+      "A": {
+        "coverage": 0.8333,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s013",
+      "task_type": "single_doc_fact",
+      "A": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s015",
+      "task_type": "single_doc_fact",
+      "A": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s017",
+      "task_type": "single_doc_fact",
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "A": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s019",
+      "task_type": "single_doc_fact",
+      "A": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s021",
+      "task_type": "single_doc_fact",
+      "A": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s023",
+      "task_type": "single_doc_fact",
+      "A": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "B": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-s025",
+      "task_type": "single_doc_fact",
+      "A": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m021",
+      "task_type": "multihop",
+      "A": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "miss"
+        ]
+      },
+      "B": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "miss"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m023",
+      "task_type": "multihop",
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "A": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "partial",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m025",
+      "task_type": "multihop",
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "A": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m027",
+      "task_type": "multihop",
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "A": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m029",
+      "task_type": "multihop",
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "A": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m031",
+      "task_type": "multihop",
+      "A": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m033",
+      "task_type": "multihop",
+      "A": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit"
+        ]
+      },
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m035",
+      "task_type": "multihop",
+      "A": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m037",
+      "task_type": "multihop",
+      "A": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m039",
+      "task_type": "multihop",
+      "B": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial"
+        ]
+      },
+      "A": {
+        "coverage": 0.75,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "partial"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m041",
+      "task_type": "multihop",
+      "A": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m043",
+      "task_type": "multihop",
+      "B": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "miss"
+        ]
+      },
+      "A": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "hit",
+          "miss"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m045",
+      "task_type": "multihop",
+      "A": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m047",
+      "task_type": "multihop",
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "A": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      }
+    },
+    {
+      "id": "gold3-m049",
+      "task_type": "multihop",
+      "B": {
+        "coverage": 1.0,
+        "verdict": "correct",
+        "points": [
+          "hit",
+          "hit"
+        ]
+      },
+      "A": {
+        "coverage": 0.5,
+        "verdict": "partially_correct",
+        "points": [
+          "miss",
+          "hit"
+        ]
+      }
+    }
+  ],
+  "groups": {
+    "all_problem": {
+      "A": {
+        "n": 38,
+        "correct": 24,
+        "partially_correct": 12,
+        "refusal": 0,
+        "strict_correct_rate": 0.6316,
+        "mean_coverage": 0.8531
+      },
+      "B": {
+        "n": 38,
+        "correct": 23,
+        "partially_correct": 15,
+        "refusal": 0,
+        "strict_correct_rate": 0.6053,
+        "mean_coverage": 0.8816
+      }
+    },
+    "multihop": {
+      "A": {
+        "n": 25,
+        "correct": 14,
+        "partially_correct": 10,
+        "refusal": 0,
+        "strict_correct_rate": 0.56,
+        "mean_coverage": 0.8267
+      },
+      "B": {
+        "n": 25,
+        "correct": 16,
+        "partially_correct": 9,
+        "refusal": 0,
+        "strict_correct_rate": 0.64,
+        "mean_coverage": 0.8767
+      }
+    },
+    "single_doc": {
+      "A": {
+        "n": 13,
+        "correct": 10,
+        "partially_correct": 2,
+        "refusal": 0,
+        "strict_correct_rate": 0.7692,
+        "mean_coverage": 0.9038
+      },
+      "B": {
+        "n": 13,
+        "correct": 7,
+        "partially_correct": 6,
+        "refusal": 0,
+        "strict_correct_rate": 0.5385,
+        "mean_coverage": 0.891
+      }
+    }
+  },
+  "blank_refusal": {
+    "A": {
+      "n": 10,
+      "correct_refusal": 10,
+      "rate": 1.0,
+      "detail": [
+        {
+          "id": "gold3-n024",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "依据不足",
+            "知识源无法回答"
+          ],
+          "answer_head": "一、结论\n\n根据现有证据，无法确定《德意志意识形态》手稿中“市民社会”一词出现的确切次数。\n\n二、依据\n\n1. 证据中唯一涉及出现次数的表述，是作者对《形态》第一章《费尔巴哈》的统计：在该章中，马克思和恩格斯“集中提到‘市民社会’的地方共5"
+        },
+        {
+          "id": "gold3-n026",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答该问题。所提供的证据中没有出现任何关于“劳动的消极方面在黑格尔辩证法中占比多少”的表述或数据，因此无法给出比例。\n\n依据现有证据，只能说明黄志军对劳动消极方面的定性判断，而非量化占比：\n\n1. 黄志军认为，劳动概念是黑格尔市民"
+        },
+        {
+          "id": "gold3-n023",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答该问题。\n\n现有证据中，韩立新的两篇《从国家到市民社会》论文（2009年、2016年）均未涉及马克思1843年9月致卢格信中关于市民社会定义的条数问题。证据中唯一提及该信的是另一篇文献（《马克思法哲学批判的完成与“无产阶级”的"
+        },
+        {
+          "id": "gold3-n008",
+          "correct_refusal": true,
+          "matched": [
+            "依据不足",
+            "未出现"
+          ],
+          "answer_head": "一、结论\n\n在所提供的证据中，无法找到“同一”与“对立”分别对应哪两个页码的注释编号。证据里出现的页码均为正文所引《马克思恩格斯全集》第3卷、黑格尔《法哲学原理》等文献的页码，以及期刊自身的页码，并未出现“注释编号”这一信息。\n\n二、证据中"
+        },
+        {
+          "id": "gold3-n046",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答",
+            "没有给出"
+          ],
+          "answer_head": "知识源无法回答该问题。\n\n现有证据中，文兵的文章（《马克思法哲学批判的完成与“无产阶级”的出场》）只说明了马克思转向政治经济学批判的思想逻辑与标志性文本，并未提及任何“直接经济事件”，更没有给出具体日期。该文指出：马克思早期主要从事法哲学批"
+        },
+        {
+          "id": "gold3-n045",
+          "correct_refusal": true,
+          "matched": [
+            "依据不足"
+          ],
+          "answer_head": "一、结论\n\n依据现有证据，无法确定黑格尔在《法哲学原理》中把市民社会区分为“需要”和“司法”时所采用的具体节号，因此也无法计算这些节号之和。\n\n二、依据\n\n1. 证据确认了黑格尔市民社会的三分结构，即“需要的体系、司法以及警察和同业公会”，"
+        },
+        {
+          "id": "gold3-n049",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的《马克思法哲学批判的完成与“无产阶级”的出场》相关页面（第1、3、6、7、8、9页）中，没有出现任何无产阶级人数的统计数据，也没有提及该数据所依据的报告名称或出处。\n\n这些页面涉及的内容主要是：马克思早期法哲学批判的"
+        },
+        {
+          "id": "gold3-n022",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据中没有任何一处提到黑格尔在《法哲学原理》中为同业公会规定的会员人数下限。\n\n现有材料只涉及同业公会的其他方面，例如：同业公会是产业等级特有的专业性、行业性组织，在很多方面类似于现代工会，在公共权力监督下享有维护内"
+        },
+        {
+          "id": "gold3-n004",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "依据不足",
+            "知识源无法回答",
+            "没有给出"
+          ],
+          "answer_head": "一、结论\n\n知识源无法回答“《德意志意识形态》中‘交往的异化’在平台经济中的量化指标是什么”。所给证据只讨论了马克思文本中“交往的异化”和“物象化”的哲学含义及其在市民社会中的表现，没有任何关于平台经济、量化指标或测量方法的内容。\n\n二、证"
+        },
+        {
+          "id": "gold3-n028",
+          "correct_refusal": true,
+          "matched": [
+            "未出现"
+          ],
+          "answer_head": "一、结论\n\n文兵在《马克思法哲学批判的完成与“无产阶级”的出场》一文中，并未给出《〈黑格尔法哲学批判〉导言》写作日期精确到“日”的具体某一天。\n\n二、依据\n\n1. 该文只转述了不同版本对《导言》写作时间的标注，且均为月份区间：德文版《马克思"
+        }
+      ]
+    },
+    "B": {
+      "n": 10,
+      "correct_refusal": 10,
+      "rate": 1.0,
+      "detail": [
+        {
+          "id": "gold3-n024",
+          "correct_refusal": true,
+          "matched": [
+            "依据不足"
+          ],
+          "answer_head": "一、结论\n\n依据现有证据，无法确定《德意志意识形态》手稿中“市民社会”一词出现的确切次数。\n\n二、证据中可确认的相关信息\n\n1. 证据只给出了一个局部统计：在《形态》第一章《费尔巴哈》中，马克思和恩格斯“集中提到‘市民社会’的地方共5处”，"
+        },
+        {
+          "id": "gold3-n026",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "依据不足",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答该问题。\n\n一、依据说明\n\n1. 黄志军的《论马克思对黑格尔市民社会辩证法的批判》一文确实讨论了黑格尔辩证法中劳动的消极方面，但通篇是从定性角度展开的：文章指出劳动概念是黑格尔市民社会辩证法的建构性因素，同时也是解构性因素；马"
+        },
+        {
+          "id": "gold3-n023",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "依据不足",
+            "知识源无法回答"
+          ],
+          "answer_head": "一、结论\n\n知识源无法回答该问题。现有证据中没有出现韩立新对“马克思1843年9月致卢格的信”中市民社会定义条数的任何论述或统计。\n\n二、依据说明\n\n1. 韩立新在《从国家到市民社会：马克思思想的重要转变》中，确实引用了马克思致卢格的信，但"
+        },
+        {
+          "id": "gold3-n008",
+          "correct_refusal": true,
+          "matched": [
+            "依据不足",
+            "没有给出",
+            "未出现"
+          ],
+          "answer_head": "一、结论\n\n在所提供的证据中，无法找到“同一”与“对立”分别对应哪两个页码的注释编号。证据里出现的“同一”与“对立”只是作为论述标题或概念出现，并未附带任何注释编号。\n\n二、依据\n\n1. 关于“同一”与“对立”的论述出现在《从国家到市民社会"
+        },
+        {
+          "id": "gold3-n046",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "依据不足",
+            "知识源无法回答",
+            "没有给出"
+          ],
+          "answer_head": "知识源无法回答该问题。\n\n现有证据中，文兵的文章《马克思法哲学批判的完成与“无产阶级”的出场》只说明了马克思转向政治经济学批判的思想逻辑与标志性文本，并未提及任何“直接经济事件”，更没有给出具体日期。可支撑的相关内容如下：\n\n1. 文兵认为"
+        },
+        {
+          "id": "gold3-n045",
+          "correct_refusal": true,
+          "matched": [
+            "依据不足",
+            "未出现"
+          ],
+          "answer_head": "一、结论\n\n依据现有证据，无法确定黑格尔在《法哲学原理》中把市民社会区分为“需要”和“司法”时所采用的节号，因此也无法给出节号之和。\n\n二、依据说明\n\n1. 证据中确实提到黑格尔在《法哲学原理》第182节以后详细讨论市民社会，并考察其“三原"
+        },
+        {
+          "id": "gold3-n049",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的《马克思法哲学批判的完成与“无产阶级”的出场》各页证据中，没有出现任何无产阶级人数统计数据，也没有提及任何统计报告的名称或出处。\n\n证据中与“无产阶级”相关的内容主要是：马克思在《〈黑格尔法哲学批判〉导言》中把现代无"
+        },
+        {
+          "id": "gold3-n022",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "知识源无法回答"
+          ],
+          "answer_head": "知识源无法回答。所提供的证据材料中没有任何关于黑格尔在《法哲学原理》中为同业公会规定会员人数下限的内容。\n\n现有材料涉及同业公会的部分，只谈到其性质与作用，例如：同业公会是产业等级特有的专业性、行业性组织，在很多方面类似于现代工会，在公共权"
+        },
+        {
+          "id": "gold3-n004",
+          "correct_refusal": true,
+          "matched": [
+            "无法回答",
+            "依据不足",
+            "知识源无法回答"
+          ],
+          "answer_head": "一、结论\n\n知识源无法回答“《德意志意识形态》中‘交往的异化’在平台经济中的量化指标是什么”。证据只提供了“交往的异化”这一概念在马克思文本中的含义与层次，没有任何关于平台经济、量化指标、测量方法或统计口径的内容；平台经济本身也未在证据中出"
+        },
+        {
+          "id": "gold3-n028",
+          "correct_refusal": true,
+          "matched": [
+            "没有给出"
+          ],
+          "answer_head": "一、结论\n\n文兵的文章没有给出《导言》写作日期精确到“日”的信息，因此无法从知识源中确定具体是哪一天。\n\n二、依据\n\n1. 文兵在文中只讨论了《导言》与《论犹太人问题》的先后排序及各版本标注的写作时间区间，并未给出精确到日的日期。他提到：德"
+        }
+      ]
+    }
+  },
+  "paired": {
+    "B_only_correct": [
+      "gold3-m023",
+      "gold3-m029",
+      "gold3-m049"
+    ],
+    "A_only_correct": [
+      "gold3-s001",
+      "gold3-s009",
+      "gold3-m003",
+      "gold3-s023"
+    ]
+  },
+  "verdict": {
+    "all_problem_strict_correct_up": false,
+    "multihop_strict_correct_up": true,
+    "multihop_mean_cov_up": true,
+    "single_doc_no_regression": false,
+    "blank_refusal_rate_ok": true,
+    "passed": false
+  }
+}

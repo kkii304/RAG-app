@@ -18,7 +18,7 @@ if str(ROOT) not in sys.path:
 from app.answering import prepare_answer_context, select_used_citations
 from app.config import DEFAULT_SETTINGS
 from app.db import Database
-from app.llm import generate_chat
+from app.llm import SYSTEM_PROMPT as PROD_SYSTEM_PROMPT, generate_chat
 from app.model_config import effective_settings
 from evaluation.scripts.run_smoke import build_chunks, load_json, load_jsonl
 
@@ -65,7 +65,14 @@ def main() -> int:
         default=None,
         help="盲化问题清单；默认取 dataset-dir/questions_blind_all.jsonl",
     )
+    parser.add_argument(
+        "--system-prompt",
+        choices=("eval", "prod"),
+        default="eval",
+        help="系统提示词：eval=冻结评测提示词（默认，复现历史输出）；prod=生产 app.llm.SYSTEM_PROMPT",
+    )
     args = parser.parse_args()
+    system_prompt = PROD_SYSTEM_PROMPT if args.system_prompt == "prod" else PROMPT
 
     run_dir = RESULT_ROOT / args.run_id
     cache_dir = run_dir / "cache"
@@ -97,7 +104,8 @@ def main() -> int:
         "question_count": len(questions),
         "top_k": args.top_k,
         "strict_grounded": True,
-        "generation_prompt_sha256": prompt_hash(PROMPT),
+        "generation_prompt_name": args.system_prompt,
+        "generation_prompt_sha256": prompt_hash(system_prompt),
         "generation_model": settings.llm_model,
         "generation_temperature": 0.0,
         "embedding_backend": chunks[0]["embedding_source"] if chunks else None,
@@ -144,7 +152,7 @@ def main() -> int:
             result = generate_chat(
                 settings=settings,
                 messages=[
-                    {"role": "system", "content": PROMPT},
+                    {"role": "system", "content": system_prompt},
                     {
                         "role": "user",
                         "content": (

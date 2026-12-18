@@ -17,8 +17,8 @@
 | 0.1 | 送达上下文口径评测（delivered FER/soft，复现 `build_llm_context`） | 无 | ✅ 完成 |
 | 0.2 | MRR@20 计算 bug 修正 + v3 重算 | 无 | ✅ 完成 |
 | 0.3 | gold 缺陷独立修正（`gold_v3_corrections.json`） | 无 | ✅ 完成 |
-| 1 | 生产上下文生成 A/B（SYSTEM_PROMPT 773872df × 预算 12000 vs 32000） | deepseek 付费（先 dev 38 题，通过后全量 150） | 待做 |
-| 2 | PRF 扩展消融（去掉碎片化 PRF query，零 API 固定锚点检索 A/B） | 无 | 待做 |
+| 1 | 生产上下文生成 A/B（SYSTEM_PROMPT 773872df × 预算 12000 vs 32000） | deepseek 付费（先 dev 38 题，通过后全量 150） | 初筛通过（max_tokens 修正为 2000）；全量 150 因 DeepSeek 余额 402 中断（A 71/150 已缓存，待充值续跑） |
+| 2 | PRF 扩展消融（去掉碎片化 PRF query，零 API 固定锚点检索 A/B） | 无 | ✅ 完成（建议 `QUERY_PRF_ENABLED=false`，待确认） |
 | 3 | 可选：top20 父块去重 / 样本扩到 300+ / 第二份人工评分 | — | 按需 |
 
 ### 步骤 0 结果摘要（已完成，零 API）
@@ -35,17 +35,39 @@
   审计注记 n015 空白判定边界、m026/m033 单薄 gold、m048 泛化 gold。
   注：s004/s008 的 B 输出在 @12000 已收到完整证据父块，但答案仍漏点（s004 只覆盖 1/3），属生成侧未用好证据。
 
-### 步骤 1 方案（待做）
+### 步骤 1 方案与执行进展（初筛完成；全量被 API 余额阻塞）
 
-1. 复用冻结检索结果（`rag_outputs.jsonl` 的 `retrieved` + `query_plan`），**用真实 `build_llm_context` 构造送模上下文**（修复 `opt_p1_grounded_realb.py` 用 top20 子块拼 13.6k 文本、与生产 12k 父块上下文不一致的问题）。
-2. 提示词用生产 `app.llm.SYSTEM_PROMPT`（hash `773872df`）；同步给 `run_b_eval.py` 加 `--system-prompt eval|prod` 以便复现。
-3. 双臂：A = `CONTEXT_MAX_CHARS=12000`（生产现状）；B = `CONTEXT_MAX_CHARS=32000`（父块全送达）。可选 C 臂 = 旧评测提示词 `0cd7aac8` × 12000。
-4. 先 dev 38 题初筛（含空白题），验收：core 正确率升、跨文档正确率升、空白拒答 ≥0.98、单文档不回退；通过后全量 150 题。
+1. 复用冻结检索结果（`rag_outputs.jsonl` 的 `retrieved` + `query_plan.standalone_query`），**用真实 `build_llm_context` 构造送模上下文**（修复 `opt_p1_grounded_realb.py` 用 top20 子块拼 13.6k 文本、与生产 12k 父块上下文不一致的问题）。
+2. 提示词用生产 `app.llm.SYSTEM_PROMPT`（hash `773872df`）；`run_b_eval.py` 已加 `--system-prompt eval|prod`。
+3. 双臂：A = `CONTEXT_MAX_CHARS=12000`（生产现状）；B = `CONTEXT_MAX_CHARS=32000`（父块全送达）。
+4. 先 dev 38 题初筛（含 10 道空白题），验收：core 正确率升、跨文档正确率升、空白拒答 ≥0.98、单文档不回退；通过后全量 150 题。
 
-### 步骤 2 方案（待做，零 API）
+**执行进展（2026-12-18，脚本 `scripts/opt_p2_prod_context_{ab,blind,judge,summary}.py`，报告 `results/opt_p2_prod_context/SCREEN_REPORT.md`）**：
 
-- `app/retrieval.build_prf_query` 产生的第 3 条扩展 query 混入 PDF 字间空格碎片词（132/450 条扩展受影响，130/150 题至少 1 条），且生产 `QUERY_PRF_ENABLED=true` 从未消融。
-- 固定锚点：去掉该 PRF query（或整条 PRF 不进 RRF）重跑检索，比较 strict/parent FER@20 与 delivered FER（12000/32000 两预算），一次只改一个变量。
+- **关键发现：生产 `app/llm.py` 硬编码 `max_tokens=900` 截断答案**。同 payload 裸测 s001：900→`finish_reason=length`（900 tokens，句中截断），2000→`stop`（1246 tokens，完整）。在 2000 上限下 A/B 两臂仍有 31/48、33/48 题 completion_tokens>900，即生产上限会截断约 2/3 答案；`_post_chat_payload` 忽略 `finish_reason`。
+- **初筛 1（max_tokens=900，协议被截断污染，作废）**：A strict 0.6316 / cov 0.8531，B 0.6053 / 0.8816，验收未过（B 上下文更长→答案更长→截断更重）。可答题句末无终止符 A 29/38、B 33/38。
+- **初筛 2（max_tokens=2000，唯一协议修正，验收通过）**：
+  - 总体 strict：A 0.7105 → B **0.8158**（+10.53pt）；mean coverage：0.8882 → **0.9364**（+4.82pt）
+  - 多跳 strict：0.68 → **0.80**；单文档 strict：0.7692 → **0.8462**；空白拒答双臂 10/10
+  - 配对：B 独对 5 题（s003/s023/m021/m047/m049），A 独对 1 题（s001）
+  - 仅提高 max_tokens（同 12000 预算）：strict +7.89pt；32000 预算下：+21.05pt（截断掩盖收益）
+  - 残余截断：finish=length A 3/48（m003/m007/m021）、B 6/48（m005/m007/m009/s011/m021/m029）
+- **全量 150 题（`full_mt2000/`，max_tokens=2000）阻塞**：A 臂完成 71/150（answerable 51 + blank 20）后 DeepSeek 返回 **402 Insufficient Balance**，B 臂 0/150；断点缓存已保留（`full_mt2000/arm_A_12000/cache/` 71 条）。充值后同一命令自动续跑：
+  ```bash
+  ZHIHUI_ENV_FILE="D:/知识库项目/.env" DATA_DIR="D:/知识库项目/data" \
+    "D:/知识库项目/.venv/Scripts/python.exe" evaluation/scripts/opt_p2_prod_context_ab.py \
+    --arms A,B --set full --subdir full_mt2000 --max-tokens 2000
+  ```
+- **生产改动候选（均未改生产代码，待用户确认）**：`app/llm.py` `generate_with_llm`/`stream_with_llm` 的 `max_tokens` 900→2000（建议并检查 `finish_reason`）；`CONTEXT_MAX_CHARS` 12000→32000（初筛 +10.53pt strict，输入 tokens 约 2.1×，prompt 缓存命中后成本增量有限）。
+
+### 步骤 2 结果摘要（✅ 完成，零 API，报告 `results/opt_p2_prf_ablation/PRF_REPORT.md`）
+
+- `app/retrieval.build_prf_query` 产生的第 3 条扩展 query 混入 PDF 字间空格碎片词（如 `... 思看 家与 系时 与市 尔看 导致`），且生产 `QUERY_PRF_ENABLED=true` 从未消融。
+- 固定锚点（冻结 `query_plan`，本地 BGE+BM25+RRF 重放，`prod_prf` 重放与冻结 top20 exact set 75/75、PRF 复算 75/75 一致），只去掉 PRF query 重跑：
+  - parent_unit FER@20（主指标）：0.3867 → **0.4267**（+4.00pt，得 m015/m033/m034/s003，失 m043）；strict FER@20：0.2533 → **0.2800**（+2.67pt）
+  - 排序类基本不变/微降：Hit 0.8667→0.8533、nDCG 0.3711→0.3710、MRR 0.4054→0.3983
+  - delivered FER@12000：0.2533→0.2667（+1.33pt，新增命中多在 top20 尾部被预算截掉：丢弃 required 单元 34→39）；delivered@32000：0.3867→0.4000
+- 建议：`QUERY_PRF_ENABLED=false` 可作为零成本候选，与预算扩容（步骤 1）叠加；**未改生产 `.env`，待用户确认**。
 
 ---
 

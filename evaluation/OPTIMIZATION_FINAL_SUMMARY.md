@@ -131,7 +131,9 @@
 | FER@20 strict | 0.2533 | 0.6000 | 0.0800 |
 | FER@20 parent_unit | 0.3867 | 0.7200 | 0.2200 |
 | 软证据召回 parent | 0.6800 | 0.8667 | 0.5867 |
-| Hit@20 / MRR@20 / nDCG@20 | 0.8667 / 0.398 / 0.3711 | — | — |
+| Hit@20 / MRR@20 / nDCG@20 | 0.8667 / 0.4054 / 0.3711 | — | — |
+
+> 注：MRR@20 原报告 0.398 系 `evaluate_b_retrieval.py` 误用 `ranked[:10]`（实为 MRR@10）所致，P2 步骤 0.2 已修正并重算为 0.4054；FER/Hit/nDCG 不受影响。
 
 **答案质量**：核心正确率 0.64（CI 0.527–0.739，n=75）、空白拒答 0.98（49/50）、变体 0.72（18/25）。
 判定分布：correct 66 / partially_correct 30 / refusal 4 / correct_refusal 49 / unsupported_answer 1。
