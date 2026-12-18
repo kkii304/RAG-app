@@ -1,0 +1,5103 @@
+{
+  "meta": {
+    "note": "P2 步骤2 PRF 扩展消融（零 API）：冻结 query_plan 去掉最后一条 PRF query 重放检索",
+    "chunks": 348,
+    "answerable_core": 75,
+    "embedding_source": "local:BAAI/bge-small-zh-v1.5:e21e4a97",
+    "top_k": 20,
+    "settings": {
+      "query_original_weight": 2.0,
+      "query_rewrite_weight": 1.5,
+      "query_expansion_weight": 1.0,
+      "query_prf_weight": 0.75,
+      "query_prf_seed_count": 3,
+      "query_prf_max_terms": 6,
+      "query_coverage_fusion_enabled": true,
+      "retrieval_multi_query_candidates": 40,
+      "retrieval_rerank_backend": "none",
+      "retrieval_lexical_weight": 1.0,
+      "retrieval_vector_weight": 1.5,
+      "retrieval_rrf_k": 60
+    },
+    "prf_repro_check": {
+      "checked": 75,
+      "matched": 75,
+      "mismatched_ids": []
+    },
+    "replay_fidelity": {
+      "prod_prf_exact_set": 75,
+      "prod_prf_top10_prefix": 75,
+      "no_prf_changed_vs_prod_prf": 75,
+      "no_prf_changed_vs_frozen": 75,
+      "prod_prf_mean_overlap": 20.0
+    }
+  },
+  "arms": {
+    "prod_prf": {
+      "dual_overall": {
+        "full_evidence_recall_at_10": 0.1733,
+        "full_evidence_recall_at_20": 0.2533,
+        "full_evidence_recall_at_5": 0.1333,
+        "hit_at_10": 0.76,
+        "hit_at_20": 0.8667,
+        "hit_at_5": 0.5333,
+        "mrr_at_10": 0.398,
+        "mrr_at_20": 0.4054,
+        "mrr_at_5": 0.3664,
+        "ndcg_at_10": 0.3359,
+        "ndcg_at_20": 0.3711,
+        "ndcg_at_5": 0.2746,
+        "required_chunk_recall_at_10": 0.4422,
+        "required_chunk_recall_at_20": 0.5467,
+        "required_chunk_recall_at_5": 0.2956,
+        "query_count": 75,
+        "parent_full_evidence_recall_at_5": 0.2133,
+        "parent_required_evidence_recall_at_5": 0.4222,
+        "parent_full_evidence_recall_at_10": 0.2533,
+        "parent_required_evidence_recall_at_10": 0.5267,
+        "parent_full_evidence_recall_at_20": 0.3867,
+        "parent_required_evidence_recall_at_20": 0.68
+      },
+      "dual_by_task_type": {
+        "single_doc_fact": {
+          "full_evidence_recall_at_10": 0.48,
+          "full_evidence_recall_at_20": 0.6,
+          "full_evidence_recall_at_5": 0.36,
+          "hit_at_10": 0.72,
+          "hit_at_20": 0.8,
+          "hit_at_5": 0.6,
+          "mrr_at_10": 0.4861,
+          "mrr_at_20": 0.4915,
+          "mrr_at_5": 0.468,
+          "ndcg_at_10": 0.4816,
+          "ndcg_at_20": 0.5109,
+          "ndcg_at_5": 0.4273,
+          "required_chunk_recall_at_10": 0.6133,
+          "required_chunk_recall_at_20": 0.7067,
+          "required_chunk_recall_at_5": 0.4667,
+          "query_count": 25,
+          "parent_full_evidence_recall_at_5": 0.56,
+          "parent_required_evidence_recall_at_5": 0.68,
+          "parent_full_evidence_recall_at_10": 0.6,
+          "parent_required_evidence_recall_at_10": 0.7267,
+          "parent_full_evidence_recall_at_20": 0.72,
+          "parent_required_evidence_recall_at_20": 0.8667
+        },
+        "multihop": {
+          "full_evidence_recall_at_10": 0.02,
+          "full_evidence_recall_at_20": 0.08,
+          "full_evidence_recall_at_5": 0.02,
+          "hit_at_10": 0.78,
+          "hit_at_20": 0.9,
+          "hit_at_5": 0.5,
+          "mrr_at_10": 0.354,
+          "mrr_at_20": 0.3623,
+          "mrr_at_5": 0.3157,
+          "ndcg_at_10": 0.263,
+          "ndcg_at_20": 0.3013,
+          "ndcg_at_5": 0.1982,
+          "required_chunk_recall_at_10": 0.3567,
+          "required_chunk_recall_at_20": 0.4667,
+          "required_chunk_recall_at_5": 0.21,
+          "query_count": 50,
+          "parent_full_evidence_recall_at_5": 0.04,
+          "parent_required_evidence_recall_at_5": 0.2933,
+          "parent_full_evidence_recall_at_10": 0.08,
+          "parent_required_evidence_recall_at_10": 0.4267,
+          "parent_full_evidence_recall_at_20": 0.22,
+          "parent_required_evidence_recall_at_20": 0.5867
+        }
+      },
+      "delivered": {
+        "prod": {
+          "n": 75,
+          "fer": 0.2533,
+          "soft": 0.5111,
+          "budget_dropped_units": 34,
+          "not_retrieved_units": 67,
+          "delivered_units": 85,
+          "required_units": 186
+        },
+        "full": {
+          "n": 75,
+          "fer": 0.3867,
+          "soft": 0.68,
+          "budget_dropped_units": 0,
+          "not_retrieved_units": 67,
+          "delivered_units": 119,
+          "required_units": 186
+        }
+      },
+      "delivered_by_task_type": {
+        "single_doc_fact": {
+          "parent_fer20": 0.72,
+          "delivered_fer_prod": 0.6,
+          "delivered_soft_prod": 0.7133,
+          "delivered_fer_full": 0.72,
+          "delivered_soft_full": 0.8667
+        },
+        "multihop": {
+          "parent_fer20": 0.22,
+          "delivered_fer_prod": 0.08,
+          "delivered_soft_prod": 0.41,
+          "delivered_fer_full": 0.22,
+          "delivered_soft_full": 0.5867
+        }
+      }
+    },
+    "no_prf": {
+      "dual_overall": {
+        "full_evidence_recall_at_10": 0.1733,
+        "full_evidence_recall_at_20": 0.28,
+        "full_evidence_recall_at_5": 0.1333,
+        "hit_at_10": 0.76,
+        "hit_at_20": 0.8533,
+        "hit_at_5": 0.56,
+        "mrr_at_10": 0.3914,
+        "mrr_at_20": 0.3983,
+        "mrr_at_5": 0.3651,
+        "ndcg_at_10": 0.3328,
+        "ndcg_at_20": 0.371,
+        "ndcg_at_5": 0.2816,
+        "required_chunk_recall_at_10": 0.4356,
+        "required_chunk_recall_at_20": 0.5489,
+        "required_chunk_recall_at_5": 0.3089,
+        "query_count": 75,
+        "parent_full_evidence_recall_at_5": 0.2,
+        "parent_required_evidence_recall_at_5": 0.4222,
+        "parent_full_evidence_recall_at_10": 0.2533,
+        "parent_required_evidence_recall_at_10": 0.5156,
+        "parent_full_evidence_recall_at_20": 0.4267,
+        "parent_required_evidence_recall_at_20": 0.6978
+      },
+      "dual_by_task_type": {
+        "single_doc_fact": {
+          "full_evidence_recall_at_10": 0.48,
+          "full_evidence_recall_at_20": 0.64,
+          "full_evidence_recall_at_5": 0.36,
+          "hit_at_10": 0.72,
+          "hit_at_20": 0.76,
+          "hit_at_5": 0.6,
+          "mrr_at_10": 0.4987,
+          "mrr_at_20": 0.5024,
+          "mrr_at_5": 0.4813,
+          "ndcg_at_10": 0.4873,
+          "ndcg_at_20": 0.5205,
+          "ndcg_at_5": 0.4391,
+          "required_chunk_recall_at_10": 0.6,
+          "required_chunk_recall_at_20": 0.7,
+          "required_chunk_recall_at_5": 0.4667,
+          "query_count": 25,
+          "parent_full_evidence_recall_at_5": 0.52,
+          "parent_required_evidence_recall_at_5": 0.64,
+          "parent_full_evidence_recall_at_10": 0.6,
+          "parent_required_evidence_recall_at_10": 0.7133,
+          "parent_full_evidence_recall_at_20": 0.76,
+          "parent_required_evidence_recall_at_20": 0.8867
+        },
+        "multihop": {
+          "full_evidence_recall_at_10": 0.02,
+          "full_evidence_recall_at_20": 0.1,
+          "full_evidence_recall_at_5": 0.02,
+          "hit_at_10": 0.78,
+          "hit_at_20": 0.9,
+          "hit_at_5": 0.54,
+          "mrr_at_10": 0.3377,
+          "mrr_at_20": 0.3462,
+          "mrr_at_5": 0.307,
+          "ndcg_at_10": 0.2556,
+          "ndcg_at_20": 0.2963,
+          "ndcg_at_5": 0.2029,
+          "required_chunk_recall_at_10": 0.3533,
+          "required_chunk_recall_at_20": 0.4733,
+          "required_chunk_recall_at_5": 0.23,
+          "query_count": 50,
+          "parent_full_evidence_recall_at_5": 0.04,
+          "parent_required_evidence_recall_at_5": 0.3133,
+          "parent_full_evidence_recall_at_10": 0.08,
+          "parent_required_evidence_recall_at_10": 0.4167,
+          "parent_full_evidence_recall_at_20": 0.26,
+          "parent_required_evidence_recall_at_20": 0.6033
+        }
+      },
+      "delivered": {
+        "prod": {
+          "n": 75,
+          "fer": 0.2667,
+          "soft": 0.5,
+          "budget_dropped_units": 39,
+          "not_retrieved_units": 64,
+          "delivered_units": 83,
+          "required_units": 186
+        },
+        "full": {
+          "n": 75,
+          "fer": 0.4,
+          "soft": 0.6889,
+          "budget_dropped_units": 2,
+          "not_retrieved_units": 64,
+          "delivered_units": 120,
+          "required_units": 186
+        }
+      },
+      "delivered_by_task_type": {
+        "single_doc_fact": {
+          "parent_fer20": 0.76,
+          "delivered_fer_prod": 0.6,
+          "delivered_soft_prod": 0.7133,
+          "delivered_fer_full": 0.76,
+          "delivered_soft_full": 0.8867
+        },
+        "multihop": {
+          "parent_fer20": 0.26,
+          "delivered_fer_prod": 0.1,
+          "delivered_soft_prod": 0.3933,
+          "delivered_fer_full": 0.22,
+          "delivered_soft_full": 0.59
+        }
+      }
+    }
+  },
+  "paired": {
+    "parent_fer20": {
+      "prod_prf_mean": 0.3867,
+      "no_prf_mean": 0.4267,
+      "no_prf_gained": [
+        "gold3-m015",
+        "gold3-m033",
+        "gold3-m034",
+        "gold3-s003"
+      ],
+      "no_prf_lost": [
+        "gold3-m043"
+      ]
+    },
+    "delivered_fer_prod": {
+      "prod_prf_mean": 0.2533,
+      "no_prf_mean": 0.2667,
+      "no_prf_gained": [
+        "gold3-m031"
+      ],
+      "no_prf_lost": []
+    },
+    "delivered_fer_full": {
+      "prod_prf_mean": 0.3867,
+      "no_prf_mean": 0.4,
+      "no_prf_gained": [
+        "gold3-m015",
+        "gold3-s003"
+      ],
+      "no_prf_lost": [
+        "gold3-m043"
+      ]
+    }
+  },
+  "replay_meta": {
+    "gold3-s001": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-s002": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-s003": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-s004": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-s005": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-s006": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-s007": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-s008": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-s009": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-s010": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m001": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m002": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m003": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m004": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m005": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m006": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m007": {
+      "prod_prf": {
+        "n_base_queries": 4,
+        "n_coverage_ids": 3,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 4,
+        "n_coverage_ids": 3,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m008": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m009": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m010": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m011": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m012": {
+      "prod_prf": {
+        "n_base_queries": 4,
+        "n_coverage_ids": 3,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 4,
+        "n_coverage_ids": 3,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m013": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m014": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m015": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m016": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m017": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m018": {
+      "prod_prf": {
+        "n_base_queries": 4,
+        "n_coverage_ids": 3,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 4,
+        "n_coverage_ids": 3,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m019": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m020": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-s011": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-s012": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-s013": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-s014": {
+      "prod_prf": {
+        "n_base_queries": 4,
+        "n_coverage_ids": 3,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 4,
+        "n_coverage_ids": 3,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-s015": {
+      "prod_prf": {
+        "n_base_queries": 4,
+        "n_coverage_ids": 3,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 4,
+        "n_coverage_ids": 3,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-s016": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-s017": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-s018": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-s019": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-s020": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-s021": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-s022": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-s023": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-s024": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-s025": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m021": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m022": {
+      "prod_prf": {
+        "n_base_queries": 4,
+        "n_coverage_ids": 3,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 4,
+        "n_coverage_ids": 3,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m023": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m024": {
+      "prod_prf": {
+        "n_base_queries": 4,
+        "n_coverage_ids": 3,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 4,
+        "n_coverage_ids": 3,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m025": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m026": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m027": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m028": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m029": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m030": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m031": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m032": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m033": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m034": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m035": {
+      "prod_prf": {
+        "n_base_queries": 4,
+        "n_coverage_ids": 3,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 4,
+        "n_coverage_ids": 3,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m036": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m037": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m038": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m039": {
+      "prod_prf": {
+        "n_base_queries": 4,
+        "n_coverage_ids": 3,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 4,
+        "n_coverage_ids": 3,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m040": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m041": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m042": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m043": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m044": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m045": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m046": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m047": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m048": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m049": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    },
+    "gold3-m050": {
+      "prod_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": true
+      },
+      "no_prf": {
+        "n_base_queries": 3,
+        "n_coverage_ids": 2,
+        "prf_reproduced": null
+      }
+    }
+  },
+  "per_question": {
+    "prod_prf": {
+      "gold3-s001": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 3,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 3,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 13,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s002": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 2,
+          "n_not_retrieved_units": 0,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 3,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 17,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s003": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 10,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s004": {
+        "prod": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 12,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s005": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 2,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 12,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s006": {
+        "prod": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 16,
+          "truncated_blocks": 1
+        }
+      },
+      "gold3-s007": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 0,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 14,
+          "truncated_blocks": 1
+        }
+      },
+      "gold3-s008": {
+        "prod": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 8,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s009": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 13,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s010": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 18,
+          "truncated_blocks": 1
+        }
+      },
+      "gold3-m001": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 13,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m002": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 18,
+          "truncated_blocks": 1
+        }
+      },
+      "gold3-m003": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 11,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m004": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 12,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m005": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 16,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m006": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 15,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m007": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 2,
+          "n_not_retrieved_units": 0,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 3,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 15,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m008": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 15,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m009": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 16,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m010": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 12,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m011": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 2,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 14,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m012": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 17,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m013": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 15,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m014": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 11,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m015": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 12,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m016": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 16,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m017": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 8,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m018": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 10,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m019": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 14,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m020": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 11,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s011": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 0,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 13,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s012": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 12,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s013": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 15,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s014": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 13,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s015": {
+        "prod": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 17,
+          "truncated_blocks": 1
+        }
+      },
+      "gold3-s016": {
+        "prod": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 12,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s017": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 14,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s018": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 14,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s019": {
+        "prod": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 13,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s020": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 11,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s021": {
+        "prod": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 10,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 18,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s022": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 11,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s023": {
+        "prod": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 17,
+          "truncated_blocks": 1
+        }
+      },
+      "gold3-s024": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 17,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s025": {
+        "prod": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 10,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m021": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 0,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 3,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 15,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m022": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 3,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 3,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 11,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m023": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 3,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 3,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 12,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m024": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 10,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m025": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 13,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m026": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 0,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 9,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m027": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 13,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m028": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 0,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 3,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 14,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m029": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 13,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m030": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 0,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 3,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 0,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 3,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 16,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m031": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 0,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 3,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 11,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m032": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 14,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m033": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 16,
+          "truncated_blocks": 1
+        }
+      },
+      "gold3-m034": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 16,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m035": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 12,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m036": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 10,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m037": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 16,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m038": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 12,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m039": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 0,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 3,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 0,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 3,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 16,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m040": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 15,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m041": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 13,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m042": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 15,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m043": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 2,
+          "n_not_retrieved_units": 0,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 3,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 15,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m044": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 0,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 13,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m045": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 15,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m046": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 0,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 3,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 0,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 3,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 11,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m047": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 15,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m048": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 10,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m049": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 16,
+          "truncated_blocks": 1
+        }
+      },
+      "gold3-m050": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 12,
+          "truncated_blocks": 0
+        }
+      }
+    },
+    "no_prf": {
+      "gold3-s001": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 3,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 3,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 13,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s002": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 2,
+          "n_not_retrieved_units": 0,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 3,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 18,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s003": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 0,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 11,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s004": {
+        "prod": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 12,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s005": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 2,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 12,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s006": {
+        "prod": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 15,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s007": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 0,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 14,
+          "truncated_blocks": 1
+        }
+      },
+      "gold3-s008": {
+        "prod": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 8,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s009": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 12,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s010": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 18,
+          "truncated_blocks": 1
+        }
+      },
+      "gold3-m001": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 13,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m002": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 18,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m003": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 11,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m004": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 12,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m005": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 17,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m006": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 16,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m007": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 2,
+          "n_not_retrieved_units": 0,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 3,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 15,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m008": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 15,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m009": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 15,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m010": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 12,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m011": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 2,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 15,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m012": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 17,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m013": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 15,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m014": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 11,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m015": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 0,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 12,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m016": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 15,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m017": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 8,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m018": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 10,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m019": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 15,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m020": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 11,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s011": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 0,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 13,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s012": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 12,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s013": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 16,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s014": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 14,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s015": {
+        "prod": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 16,
+          "truncated_blocks": 1
+        }
+      },
+      "gold3-s016": {
+        "prod": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 12,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s017": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 14,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s018": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 15,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s019": {
+        "prod": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 12,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s020": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 12,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s021": {
+        "prod": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 10,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 18,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s022": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 10,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s023": {
+        "prod": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 17,
+          "truncated_blocks": 1
+        }
+      },
+      "gold3-s024": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 18,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-s025": {
+        "prod": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 1,
+          "n_required_units": 1,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 10,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m021": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 0,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 3,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 15,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m022": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 3,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 3,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 11,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m023": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 3,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 3,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 12,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m024": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 10,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m025": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 12,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m026": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 0,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 9,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m027": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 14,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m028": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 2,
+          "n_not_retrieved_units": 0,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 3,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 14,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m029": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 13,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m030": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 0,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 3,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 0,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 3,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 17,
+          "truncated_blocks": 1
+        }
+      },
+      "gold3-m031": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 3,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 3,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 11,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m032": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 15,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m033": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 0,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 0,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 17,
+          "truncated_blocks": 1
+        }
+      },
+      "gold3-m034": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 2,
+          "n_not_retrieved_units": 0,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 3,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 0,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 16,
+          "truncated_blocks": 1
+        }
+      },
+      "gold3-m035": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 11,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m036": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 2,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 10,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m037": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 17,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m038": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 13,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m039": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 0,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 3,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 0,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 3,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 16,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m040": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 16,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m041": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 14,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m042": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 16,
+          "truncated_blocks": 1
+        }
+      },
+      "gold3-m043": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 16,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m044": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 2,
+          "n_not_retrieved_units": 0,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 0,
+          "fer": 1.0,
+          "soft": 1.0,
+          "blocks": 14,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m045": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 14,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m046": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 0,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 3,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 0,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 3,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 11,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m047": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 15,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m048": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 8,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 2,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 11,
+          "truncated_blocks": 0
+        }
+      },
+      "gold3-m049": {
+        "prod": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 0,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.0,
+          "blocks": 7,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 2,
+          "n_required_units": 2,
+          "n_required_units_in_top20_parents": 1,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.5,
+          "blocks": 16,
+          "truncated_blocks": 1
+        }
+      },
+      "gold3-m050": {
+        "prod": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 1,
+          "n_budget_dropped_units": 1,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.3333333333333333,
+          "blocks": 6,
+          "truncated_blocks": 1
+        },
+        "full": {
+          "n_required_chunks": 3,
+          "n_required_units": 3,
+          "n_required_units_in_top20_parents": 2,
+          "n_required_units_delivered": 2,
+          "n_budget_dropped_units": 0,
+          "n_not_retrieved_units": 1,
+          "fer": 0.0,
+          "soft": 0.6666666666666666,
+          "blocks": 11,
+          "truncated_blocks": 0
+        }
+      }
+    }
+  }
+}
