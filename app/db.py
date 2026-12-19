@@ -1200,6 +1200,19 @@ class Database:
             "created_at": timestamp,
         }
 
+    def rename_knowledge_base(self, kb_id: str, name: str) -> dict[str, Any] | None:
+        """重命名知识库；返回更新后的行，kb 不存在时返回 None。"""
+        with self.connect() as conn:
+            conn.execute(
+                "UPDATE knowledge_bases SET name = ? WHERE id = ?",
+                (name, kb_id),
+            )
+            conn.commit()
+            row = conn.execute(
+                "SELECT * FROM knowledge_bases WHERE id = ?", (kb_id,)
+            ).fetchone()
+        return dict(row) if row else None
+
     def get_accessible_kb(self, kb_id: str, user_id: str) -> dict[str, Any] | None:
         with self.connect() as conn:
             row = conn.execute(

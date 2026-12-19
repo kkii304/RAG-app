@@ -625,9 +625,21 @@ input:focus, textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 4px r
 .qa-expand-btn { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; padding: 8px 14px; font-size: 13px; }
 .qa-expand-icon { font-size: 16px; line-height: 1; }
 
+/* V1.3 修复：放大按钮放在回答框右上方（最近会话框上方的左边） */
+.chat-card { position: relative; }
+.chat-card-toolbar {
+  position: absolute; top: 14px; right: 18px; z-index: 5;
+  display: flex; justify-content: flex-end;
+}
+.chat-card-toolbar .qa-expand-btn {
+  padding: 6px 12px; font-size: 12px;
+  background: var(--paper); box-shadow: var(--shadow);
+}
+body.chat-expanded .chat-card-toolbar { display: none !important; }
+
 /* 默认加高对话区，观看更舒适 */
 .chat-card { min-height: 76vh; }
-.chat-messages { max-height: none; min-height: 62vh; }
+.chat-messages { max-height: none; min-height: 62vh; padding-top: 56px; }
 
 /* 放大模式：对话卡片铺满整个视口 */
 body.chat-expanded { overflow: hidden; }
@@ -697,3 +709,21 @@ body.chat-expanded .qa-float-collapse { display: inline-flex; }
   border-radius: 4px; cursor: pointer; vertical-align: baseline;
 }
 .inline-citation:hover { background: var(--teal); color: #fff; text-decoration: none; }
+
+/* ===== V1.3 修复：邀请红点 ===== */
+.nav-section-button { position: relative; }
+.nav-badge {
+  position: absolute; top: 12px; right: 14px;
+  min-width: 9px; height: 9px; border-radius: 50%;
+  background: var(--red, #d94841); color: transparent;
+  font-size: 0; line-height: 0;
+  box-shadow: 0 0 0 2px var(--paper);
+  animation: badgePulse 1.6s ease-in-out infinite;
+}
+@keyframes badgePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .55; transform: scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-badge { animation: none; }
+}

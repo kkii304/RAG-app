@@ -139,6 +139,10 @@ class KnowledgeBaseAccessUpdate(BaseModel):
     members: list[KnowledgeBaseAccessMember] = Field(default_factory=list)
 
 
+class KnowledgeBaseRename(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+
+
 class AskRequest(BaseModel):
     question: str = Field(min_length=1, max_length=2_000)
     top_k: int = Field(default=8, ge=1, le=16)
@@ -1600,6 +1604,35 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 for member in members
             ],
         }
+
+    @app.patch("/api/knowledge-bases/{kb_id}/rename")
+    def rename_knowledge_base(
+        kb_id: str,
+        payload: KnowledgeBaseRename,
+        user: CurrentUser,
+    ):
+        kb = require_kb(kb_id, user["id"])
+        membership = database.get_workspace_membership(kb["workspace_id"], user["id"])
+        can_rename = (
+            membership
+            and membership["role"] in {"owner", "admin"}
+        ) or kb.get("created_by") == user["id"]
+        if not can_rename:
+            raise HTTPException(status_code=403, detail="只有所有者或管理员可以重命名知识库")
+        name = payload.name.strip()
+        if not name:
+            raise HTTPException(status_code=422, detail="名称不能为空")
+        updated = database.rename_knowledge_base(kb_id, name)
+        if not updated:
+            raise HTTPException(status_code=404, detail="知识库不存在")
+        database.add_audit_event(
+            user_id=user["id"],
+            action="kb.rename",
+            resource_type="knowledge_base",
+            resource_id=kb_id,
+            metadata={"name": name},
+        )
+        return {"ok": True, "id": kb_id, "name": name}
 
     @app.put("/api/knowledge-bases/{kb_id}/access")
     def update_knowledge_base_access(
