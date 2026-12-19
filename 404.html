@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#fefdfc">
   <title>知汇 KnowledgeHub</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/static/app.css?v=1.3.0">
-  <link rel="stylesheet" href="/static/steep-theme.css?v=1.3.0">
-  <script src="/static/runtime-config.js?v=1.3.0"></script>
-  <script src="/static/collab.js?v=1.3.0" defer></script>
-  <script src="/static/app.js?v=1.3.0" defer></script>
+  <link rel="stylesheet" href="/static/app.css?v=1.3.1">
+  <link rel="stylesheet" href="/static/steep-theme.css?v=1.3.1">
+  <script src="/static/runtime-config.js?v=1.3.1"></script>
+  <script src="/static/collab.js?v=1.3.1" defer></script>
+  <script src="/static/app.js?v=1.3.1" defer></script>
 </head>
 <body>
   <div id="auth-view" class="auth-shell">
@@ -134,6 +134,7 @@
             <strong>工作区</strong>
             <small id="workspace-nav-summary">个人与团队</small>
           </span>
+          <span id="invite-badge" class="nav-badge" hidden aria-label="有新邀请">•</span>
         </button>
         <div class="nav-section-group">
           <div class="nav-section-row">
@@ -270,7 +271,8 @@
         <header class="workspace-header">
           <div>
             <div class="breadcrumb">个人工作区 / <span id="kb-owner">我的知识库</span></div>
-            <h1 id="kb-title">我的知识库</h1>
+            <h1 id="kb-title" title="双击可重命名知识库">我的知识库</h1>
+            <input id="kb-title-input" class="kb-title-input" type="text" maxlength="120" hidden aria-label="知识库名称">
             <p id="kb-description"></p>
           </div>
           <div class="header-actions">
@@ -342,12 +344,14 @@
               <h2>直接问答</h2>
               <span>基于同一知识库生成可核对的上下文回答</span>
             </div>
-            <button id="toggle-chat-expand" class="button button-secondary qa-expand-btn" type="button" aria-pressed="false">
-              <span class="qa-expand-icon">⤢</span><span class="qa-expand-label">放大对话窗口</span>
-            </button>
           </div>
           <div class="ask-layout">
             <section class="chat-card">
+              <div class="chat-card-toolbar">
+                <button id="toggle-chat-expand" class="button button-secondary qa-expand-btn" type="button" aria-pressed="false">
+                  <span class="qa-expand-icon">⤢</span><span class="qa-expand-label">放大对话窗口</span>
+                </button>
+              </div>
               <div id="chat-messages" class="chat-messages">
                 <div class="chat-empty">
                   <span class="ask-glyph">⌕</span>

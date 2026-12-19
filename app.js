@@ -120,11 +120,12 @@ function formatAnswerHtml(text, citations = []) {
   const lines = String(text || "").replaceAll("\r\n", "\n").split("\n");
   const output = [];
   let paragraph = [];
-  // V1.3：把正文中的 [S1] 变成可点击引用（点击可跳转/查看原文）
+  // V1.3 修复：把正文中的引用标记变成可点击。兼容 [S1]/【S1】/[s1]/【s1】
+  // 保留原标记文案，仅补可点击能力；无可用引用时退回纯文本。
   const linkCitations = (escaped) =>
-    escaped.replace(/\[S(\d+)\]/g, (match, num) => {
+    escaped.replace(/(\[|【)\s*[Ss]\s*(\d+)\s*(\]|】)/g, (match, open, num, close) => {
       if (!citations.length) return match;
-      return `<button class="inline-citation" type="button" data-inline-cite="${num}" title="查看原文 [S${num}]">[S${num}]</button>`;
+      return `<button class="inline-citation" type="button" data-inline-cite="${num}" title="查看原文 S${num}">${escapeHtml(open)}S${num}${escapeHtml(close)}</button>`;
     });
   const flush = () => {
     if (!paragraph.length) return;
@@ -140,17 +141,17 @@ function formatAnswerHtml(text, citations = []) {
     const escaped = escapeHtml(line);
     if (/^[一二三四五六七八九十]+、/.test(line)) {
       flush();
-      output.push(`<h3>${escaped}</h3>`);
+      output.push(`<h3>${linkCitations(escaped)}</h3>`);
       continue;
     }
     if (/^\d+\.\s*/.test(line)) {
       flush();
-      output.push(`<h4>${escaped}</h4>`);
+      output.push(`<h4>${linkCitations(escaped)}</h4>`);
       continue;
     }
     if (/^（\d+）/.test(line)) {
       flush();
-      output.push(`<p class="answer-subpoint">${escaped}</p>`);
+      output.push(`<p class="answer-subpoint">${linkCitations(escaped)}</p>`);
       continue;
     }
     paragraph.push(
@@ -308,6 +309,8 @@ async function navigateMainSection(section, options = {}) {
   } else if (section === "workspaces") {
     renderWorkspaceDirectory();
     loadInvitations();
+    // V1.3 修复：用户查看邀请后消除红点
+    window.setTimeout(markInvitationsSeen, 600);
   } else if (section === "topics") {
     renderTopics();
   } else if (section === "models") {
@@ -341,6 +344,8 @@ async function loadInitialData() {
     showApp();
     await loadWorkspacesAndKbs();
     await acceptInviteFromUrl();
+    // V1.3 修复：登录后即检查邀请红点（后台，不阻塞主界面）
+    loadInvitations();
   } catch {
     showAuth();
   }
@@ -527,14 +532,57 @@ function renderWorkspaceDirectory() {
   );
 }
 
+function invitationSeenKey() {
+  return `knowledgehub.invite_seen_at.${state.user?.id || "anon"}`;
+}
+
+function getInviteSeenAt() {
+  try {
+    return Number(window.localStorage.getItem(invitationSeenKey()) || 0);
+  } catch {
+    return 0;
+  }
+}
+
+function markInvitationsSeen() {
+  try {
+    window.localStorage.setItem(invitationSeenKey(), String(Date.now()));
+  } catch {
+    // 隐私模式下存储不可用时，本次会话内仍清除红点
+  }
+  const badge = $("#invite-badge");
+  if (badge) badge.hidden = true;
+}
+
+function updateInviteBadge(incomingItems, sentItems) {
+  const seenAt = getInviteSeenAt();
+  const toMs = (value) => {
+    const t = Date.parse(value || "");
+    return Number.isFinite(t) ? t : 0;
+  };
+  // 新收到的邀请（created_at 晚于上次查看时间）
+  const hasNewIncoming = (incomingItems || []).some(
+    (item) => toMs(item.created_at) > seenAt,
+  );
+  // 已接受、且接受时间晚于上次查看时间（对方接受了你发出的邀请）
+  const hasNewAccepted = (sentItems || []).some(
+    (item) => item.status === "accepted" && toMs(item.accepted_at) > seenAt,
+  );
+  const badge = $("#invite-badge");
+  if (badge) badge.hidden = !(hasNewIncoming || hasNewAccepted);
+}
+
 async function loadInvitations() {
   try {
     const [incoming, sent] = await Promise.all([
       api("/api/invitations/inbox"),
       api("/api/invitations/sent"),
     ]);
-    renderIncomingInvitations(incoming.items || []);
-    renderSentInvitations(sent.items || []);
+    const incomingItems = incoming.items || [];
+    const sentItems = sent.items || [];
+    renderIncomingInvitations(incomingItems);
+    renderSentInvitations(sentItems);
+    updateInviteBadge(incomingItems, sentItems);
   } catch (err) {
     // 邀请信息加载失败不应阻断工作区页面。
     console.warn("加载邀请信息失败", err);
@@ -695,6 +743,8 @@ async function selectKnowledgeBase(kbId, rerender = true) {
   document.body.classList.remove("sidebar-open");
   state.mainView = "knowledge";
   $("#kb-title").textContent = kb.name;
+  $("#kb-title").hidden = false;
+  $("#kb-title-input").hidden = true;
   $("#kb-owner").textContent = kb.name;
   $("#kb-description").textContent = kb.description || "上传资料后即可检索和提问";
   // 切换知识库时清空上一个库的问答记录与会话选中态，避免串库显示。
@@ -706,6 +756,49 @@ async function selectKnowledgeBase(kbId, rerender = true) {
   await loadConversations();
   await loadCollaboration();
   await navigateMainSection("knowledge");
+}
+
+async function saveKbRename() {
+  const input = $("#kb-title-input");
+  const title = $("#kb-title");
+  const kb = state.selectedKb;
+  if (!kb || input.hidden) return;
+  const name = input.value.trim();
+  input.hidden = true;
+  title.hidden = false;
+  if (!name || name === kb.name) {
+    title.textContent = kb.name;
+    return;
+  }
+  try {
+    const result = await api(
+      `/api/knowledge-bases/${encodeURIComponent(kb.id)}/rename`,
+      { method: "PATCH", body: JSON.stringify({ name }) },
+    );
+    kb.name = result.name || name;
+    title.textContent = kb.name;
+    // 同步侧栏与各处展示
+    const inList = state.allKnowledgeBases?.find((item) => item.id === kb.id);
+    if (inList) inList.name = kb.name;
+    $("#kb-owner").textContent = kb.name;
+    renderSidebar();
+    toast("知识库已重命名");
+  } catch (error) {
+    title.textContent = kb.name;
+    toast(error.message || "重命名失败", true);
+  }
+}
+
+function startKbRename() {
+  const kb = state.selectedKb;
+  if (!kb) return;
+  const title = $("#kb-title");
+  const input = $("#kb-title-input");
+  title.hidden = true;
+  input.hidden = false;
+  input.value = kb.name;
+  input.focus();
+  input.select();
 }
 
 async function loadCollaboration() {
@@ -2788,6 +2881,21 @@ function bindEvents() {
     }
   });
   $("#members-button").addEventListener("click", openMembers);
+  // V1.3 修复：双击知识库名称重命名
+  $("#kb-title").addEventListener("dblclick", startKbRename);
+  $("#kb-title-input").addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      saveKbRename();
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      const input = event.currentTarget;
+      input.value = state.selectedKb?.name || "";
+      input.hidden = true;
+      $("#kb-title").hidden = false;
+    }
+  });
+  $("#kb-title-input").addEventListener("blur", () => saveKbRename());
   $("#incoming-invite-list").addEventListener("click", (event) => {
     const acceptBtn = event.target.closest("[data-accept-invite]");
     if (acceptBtn) {
@@ -2998,17 +3106,28 @@ function bindEvents() {
       openCitation(button);
       return;
     }
-    // V1.3：回答正文中的 [S1] 可点击，跳到对应引用原文
+    // V1.3 修复：回答正文中的引用标记可点击，跳到对应引用原文
     const inlineCite = event.target.closest("[data-inline-cite]");
     if (inlineCite) {
       const num = Number(inlineCite.dataset.inlineCite);
       const container = inlineCite.closest(".message");
       const citeButtons = container ? $$(".citation-button", container) : [];
-      const target = citeButtons.find(
-        (b) => b.querySelector(".citation-index")?.textContent.trim() === `S${num}`,
+      // 优先按引用 id（S{n}）精确匹配；兼容底部编号带/不带 S 前缀
+      let target = citeButtons.find(
+        (b) => b.querySelector(".citation-index")?.textContent.trim().replace(/^S/i, "") === String(num),
       );
+      // 兜底：按正文标记在同类标记中的序号，对应底部引用顺序
+      if (!target && citeButtons.length) {
+        const allMarks = container
+          ? $$("[data-inline-cite]", container)
+          : [];
+        const pos = allMarks.indexOf(inlineCite);
+        if (pos >= 0 && pos < citeButtons.length) target = citeButtons[pos];
+      }
       if (target) {
         openCitation(target);
+      } else {
+        toast("未找到对应的引用原文", true);
       }
       return;
     }
