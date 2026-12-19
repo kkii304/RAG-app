@@ -36,6 +36,12 @@ services:
       OCR_BACKEND: tesseract
       OCR_LANGUAGE: "chi_sim+eng"
       SEVEN_ZIP_PATH: /usr/bin/7z
+      # 平台模型（可选）：仅在 .env 中显式提供时才注入容器，密钥值不写入本文件
+      PLATFORM_LLM_ENABLED: "${PLATFORM_LLM_ENABLED:-false}"
+      PLATFORM_LLM_LABEL: "${PLATFORM_LLM_LABEL:-平台模型 · DeepSeek}"
+      LLM_API_KEY: "${LLM_API_KEY:-}"
+      LLM_BASE_URL: "${LLM_BASE_URL:-}"
+      LLM_MODEL: "${LLM_MODEL:-}"
     volumes:
       - "${DATA_DIR:?Set DATA_DIR}:/data"
     expose:
