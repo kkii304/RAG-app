@@ -28,7 +28,7 @@ def test_provider_errors_redact_api_keys(settings, monkeypatch):
             io.BytesIO(
                 (
                     f"invalid key {secret}; "
-                    "Authorization: Bearer sk-abcdefgh12345678"
+                    "Authorization: Bearer sk-TEST-PLACEHOLDER-NOTREAL"
                 ).encode()
             ),
         )
@@ -48,7 +48,7 @@ def test_provider_errors_redact_api_keys(settings, monkeypatch):
         )
     message = str(exc_info.value)
     assert secret not in message
-    assert "sk-abcdefgh12345678" not in message
+    assert "sk-TEST-PLACEHOLDER-NOTREAL" not in message
     assert "[REDACTED]" in message
 
 
