@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import asyncio
 import hashlib
+import logging
 import ipaddress
 import os
 import re
@@ -41,14 +42,17 @@ from .db import AccountDeletionBlocked, Database, new_id
 from .embeddings import embedding_configured, embedding_model_label
 from .file_types import ALL_UPLOAD_LIMITS, ARCHIVE_LIMITS
 from .ingestion import prepare_queued_document
+from . import llm as llm_module
 from .llm import LlmUnavailable, generate_with_llm, llm_configured, stream_with_llm
 from .mailer import send_email, smtp_configured
 from .ocr import ocr_available
 from .model_config import effective_settings, encrypt_secret
 from .rate_limit import SlidingWindowLimiter
 from .security import (
+    detect_injection,
     hash_password,
     new_session_token,
+    redact_pii,
     session_expiry,
     sign_collab_token,
     token_expiry,
@@ -138,6 +142,31 @@ class KnowledgeBaseAccessUpdate(BaseModel):
 class AskRequest(BaseModel):
     question: str = Field(min_length=1, max_length=2_000)
     top_k: int = Field(default=8, ge=1, le=16)
+
+
+class FeedbackRequest(BaseModel):
+    rating: str = Field(pattern="^(up|down)$")
+    reasons: list[str] = Field(default_factory=list, max_length=10)
+    comment: str = Field(default="", max_length=500)
+
+
+class QaEventRequest(BaseModel):
+    event_type: str = Field(pattern="^(citation_open|save_note|regenerate)$")
+    payload: dict[str, Any] = Field(default_factory=dict)
+
+
+class PromptCreateRequest(BaseModel):
+    version: str = Field(min_length=1, max_length=64)
+    content: str = Field(min_length=1, max_length=20_000)
+    status: str = Field(default="archived", pattern="^(active|canary|archived)$")
+
+
+class PromptStatusRequest(BaseModel):
+    status: str = Field(pattern="^(active|canary|archived)$")
+
+
+class BadcaseStatusRequest(BaseModel):
+    status: str = Field(pattern="^(pending|triaged|fixed|regressed)$")
 
 
 class ConversationCreate(BaseModel):
@@ -321,6 +350,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     active_settings.ensure_directories()
     database = Database(active_settings.database_url or active_settings.db_path)
     database.initialize()
+    # V1.2：首次启动把内置 SYSTEM_PROMPT 作为 active 版本写入 registry（幂等）
+    try:
+        if not database.get_active_prompt("SYSTEM_PROMPT", status="active"):
+            builtin = llm_module.SYSTEM_PROMPT
+            database.add_prompt(
+                name="SYSTEM_PROMPT",
+                version="773872df",
+                content=builtin,
+                content_hash=hashlib.sha256(builtin.encode("utf-8")).hexdigest()[:8],
+                status="active",
+            )
+    except Exception:
+        pass
 
     @asynccontextmanager
     async def lifespan(application: FastAPI):
@@ -491,6 +533,45 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 detail=f"本月团队提问额度已用完（{used}/{limit}）",
             )
 
+    def enforce_qa_rate_limit(user_id: str) -> None:
+        """P2-1：问答限流，复用现有滑动窗口，防止滥用与成本失控。"""
+        window = active_settings.qa_rate_limit_window_seconds
+        limit = active_settings.qa_rate_limit_per_minute
+        if limit <= 0:
+            return
+        allowed, retry_after = rate_limiter.allow(
+            f"qa:{user_id}", limit=limit, window_seconds=window
+        )
+        if not allowed:
+            raise HTTPException(
+                status_code=429,
+                detail=f"提问过于频繁，请 {retry_after} 秒后再试",
+                headers={"Retry-After": str(retry_after)},
+            )
+
+    def resolved_prompt() -> dict[str, str]:
+        """返回本次实际使用的 prompt 内容与版本（P1-2）。
+        canary 若存在则优先；否则 active；都没有则回退到内置 SYSTEM_PROMPT。"""
+        try:
+            canary = database.get_active_prompt("SYSTEM_PROMPT", status="canary")
+            if canary and canary.get("content"):
+                return {"content": canary["content"], "version": canary["version"]}
+            active = database.get_active_prompt("SYSTEM_PROMPT", status="active")
+            if active and active.get("content"):
+                return {"content": active["content"], "version": active["version"]}
+        except Exception:
+            pass
+        return {"content": llm_module.SYSTEM_PROMPT, "version": "773872df"}
+
+    def resolved_prompt_version(settings, base_settings) -> str:
+        return resolved_prompt()["version"]
+
+    def require_any_manager(user: CurrentUser) -> None:
+        """prompt/badcase 管理是全局能力：用户需是任一工作区的 owner/admin。"""
+        workspaces = database.list_workspaces(user["id"])
+        if not any(ws.get("role") in {"owner", "admin"} for ws in workspaces):
+            raise HTTPException(status_code=403, detail="仅管理员可访问")
+
     @app.get("/", include_in_schema=False)
     def index():
         return FileResponse(static_dir / "index.html")
@@ -517,6 +598,135 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             content=payload,
             status_code=200 if payload["status"] == "ok" else 503,
         )
+
+    @app.get("/api/quality/metrics")
+    def quality_metrics(user: CurrentUser, since_minutes: int = 60):
+        metrics = database.get_quality_metrics(
+            since_minutes=max(1, min(since_minutes, 1440))
+        )
+        metrics["health"] = "ok"
+        return metrics
+
+    @app.post("/api/messages/{message_id}/feedback")
+    def submit_feedback(
+        message_id: str,
+        payload: FeedbackRequest,
+        user: CurrentUser,
+    ):
+        owner = database.get_message_owner(message_id)
+        if not owner or owner["user_id"] != user["id"]:
+            raise HTTPException(status_code=404, detail="消息不存在或无权访问")
+        feedback = database.save_feedback(
+            message_id=message_id,
+            conversation_id=owner["conversation_id"],
+            user_id=user["id"],
+            kb_id=owner["kb_id"],
+            rating=payload.rating,
+            reasons=payload.reasons,
+            comment=payload.comment,
+        )
+        # 点踩自动进 badcase 队列（P1-1 回流入口）
+        if payload.rating == "down":
+            from .evaluation_tags import classify_reason, severity_for_reason
+
+            error_type = classify_reason(payload.reasons)
+            severity = severity_for_reason(payload.reasons, error_type)
+            database.enqueue_badcase(
+                feedback_id=feedback["id"],
+                message_id=message_id,
+                error_type=error_type,
+                severity=severity,
+            )
+        database.add_audit_event(
+            user_id=user["id"],
+            action="qa.feedback",
+            resource_type="knowledge_base",
+            resource_id=owner["kb_id"],
+            workspace_id=owner["workspace_id"],
+            metadata={"message_id": message_id, "rating": payload.rating},
+        )
+        return {"ok": True, "feedback": feedback}
+
+    @app.post("/api/messages/{message_id}/qa-events")
+    def submit_qa_event(
+        message_id: str,
+        payload: QaEventRequest,
+        user: CurrentUser,
+    ):
+        owner = database.get_message_owner(message_id)
+        if not owner or owner["user_id"] != user["id"]:
+            raise HTTPException(status_code=404, detail="消息不存在或无权访问")
+        query = database.get_query_by_message(message_id)
+        if not query:
+            return {"ok": True, "recorded": False}
+        database.record_qa_event(
+            query_id=query["id"],
+            event_type=payload.event_type,
+            payload=payload.payload,
+        )
+        return {"ok": True, "recorded": True}
+
+    # ---------------- V1.2 管理接口：Prompt 版本 / Badcase ----------------
+
+    @app.get("/api/admin/prompts")
+    def list_prompts(user: CurrentUser):
+        require_any_manager(user)
+        return {"items": database.list_prompts()}
+
+    @app.post("/api/admin/prompts", status_code=201)
+    def create_prompt(payload: PromptCreateRequest, user: CurrentUser):
+        require_any_manager(user)
+        content_hash = hashlib.sha256(payload.content.encode("utf-8")).hexdigest()[:8]
+        item = database.add_prompt(
+            name="SYSTEM_PROMPT",
+            version=payload.version,
+            content=payload.content,
+            content_hash=content_hash,
+            created_by=user["id"],
+            status=payload.status,
+        )
+        database.add_audit_event(
+            user_id=user["id"],
+            action="prompt.create",
+            resource_type="prompt",
+            resource_id=item.get("id", ""),
+            metadata={"version": payload.version, "status": payload.status},
+        )
+        return item
+
+    @app.post("/api/admin/prompts/{prompt_id}/status")
+    def switch_prompt_status(
+        prompt_id: str,
+        payload: PromptStatusRequest,
+        user: CurrentUser,
+    ):
+        require_any_manager(user)
+        if not database.set_prompt_status(prompt_id, payload.status):
+            raise HTTPException(status_code=404, detail="Prompt 版本不存在")
+        database.add_audit_event(
+            user_id=user["id"],
+            action="prompt.status",
+            resource_type="prompt",
+            resource_id=prompt_id,
+            metadata={"status": payload.status},
+        )
+        return {"ok": True, "status": payload.status}
+
+    @app.get("/api/admin/badcases")
+    def list_badcases(user: CurrentUser, status: str | None = None, limit: int = 200):
+        require_any_manager(user)
+        return {"items": database.list_badcases(status=status, limit=min(max(limit, 1), 500))}
+
+    @app.post("/api/admin/badcases/{badcase_id}/status")
+    def set_badcase_status(
+        badcase_id: str,
+        payload: BadcaseStatusRequest,
+        user: CurrentUser,
+    ):
+        require_any_manager(user)
+        if not database.set_badcase_status(badcase_id, payload.status):
+            raise HTTPException(status_code=404, detail="Badcase 不存在")
+        return {"ok": True, "status": payload.status}
 
     @app.get("/api/config")
     def public_config():
@@ -1996,7 +2206,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             kb["workspace_id"],
         )
         enforce_question_quota(kb["workspace_id"])
+        enforce_qa_rate_limit(user["id"])
         question = payload.question.strip()
+        question_hash = hashlib.sha256(question.encode("utf-8")).hexdigest()[:16]
+        injected = active_settings.injection_guard_enabled and detect_injection(question)
+        if injected:
+            database.add_audit_event(
+                user_id=user["id"],
+                action="qa.injection_detected",
+                resource_type="knowledge_base",
+                resource_id=kb["id"],
+                workspace_id=kb["workspace_id"],
+                metadata={"question_hash": question_hash},
+            )
+        qa_started = time.monotonic()
         history = database.list_recent_messages(
             conversation_id,
             limit=answer_settings.query_history_messages,
@@ -2014,6 +2237,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             top_k=payload.top_k,
             history=history,
         )
+        prompt = resolved_prompt()
 
         def event(name: str, data: dict[str, Any]) -> str:
             return f"event: {name}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
@@ -2027,6 +2251,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             context_info = context["context_info"]
             query_plan = context["query_plan"]
             warning = context["warning"]
+            if injected:
+                warning = "；".join(
+                    v for v in (warning, "检测到疑似提示注入，已记录并做安全处理") if v
+                )
             parts: list[str] = []
             generated_by = "none"
             model_name = None
@@ -2057,6 +2285,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                             question=query_plan.standalone_query,
                             evidence=model_evidence,
                             history=generation_history,
+                            system_prompt=prompt["content"],
                         ):
                             parts.append(delta)
                             yield event("delta", {"text": delta})
@@ -2116,10 +2345,42 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                     warning=warning or "",
                     citations=used_citations,
                 )
+                # V1.2：记录问答埋点（延迟、截断、token、prompt 版本）
+                # 埋点是尽力而为的辅助能力：即使监控表缺失或写入失败，也不能拖垮已经生成的回答。
+                prompt_version = prompt["version"]
+                usage = llm_module.last_usage or {}
+                latency_ms = int((time.monotonic() - qa_started) * 1000)
+                query_id = ""
+                try:
+                    query_id = database.record_qa_query(
+                        user_id=user["id"],
+                        kb_id=kb["id"],
+                        workspace_id=kb["workspace_id"],
+                        question_hash=question_hash,
+                        generated_by=generated_by,
+                        model=model_name,
+                        citation_count=len(used_citations),
+                        latency_ms=latency_ms,
+                        finish_reason=usage.get("finish_reason", ""),
+                        prompt_version=prompt_version,
+                        prompt_tokens=int(usage.get("prompt_tokens", 0) or 0),
+                        completion_tokens=int(usage.get("completion_tokens", 0) or 0),
+                        error_type=(
+                            "injection_suspected"
+                            if injected
+                            else "llm_unavailable" if "降级" in warning else ""
+                        ),
+                        message_id=assistant["id"],
+                    )
+                except Exception as telemetry_exc:
+                    logging.getLogger("knowledgehub.telemetry").warning(
+                        "问答埋点写入失败（不影响回答）：%s", telemetry_exc
+                    )
                 yield event(
                     "completed",
                     {
                         "message_id": assistant["id"],
+                        "query_id": query_id,
                         "answer": final_answer,
                         "expanded_answer": final_answer,
                         "retrieval_results": retrieval_results,
@@ -2130,6 +2391,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                         "warning": warning,
                         "citations": used_citations,
                         "citation_info": citation_info,
+                        "finish_reason": usage.get("finish_reason", ""),
+                        "prompt_version": prompt_version,
                     },
                 )
             except Exception as exc:
@@ -2148,18 +2411,64 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def ask(kb_id: str, payload: AskRequest, user: CurrentUser):
         kb = require_kb(kb_id, user["id"])
         enforce_question_quota(kb["workspace_id"])
+        enforce_qa_rate_limit(user["id"])
         chunks = database.list_chunks_for_kb(kb_id)
         answer_settings = effective_settings(
             database,
             active_settings,
             kb["workspace_id"],
         )
+        question = payload.question.strip()
+        injected = active_settings.injection_guard_enabled and detect_injection(question)
+        if injected:
+            database.add_audit_event(
+                user_id=user["id"],
+                action="qa.injection_detected",
+                resource_type="knowledge_base",
+                resource_id=kb_id,
+                workspace_id=kb["workspace_id"],
+                metadata={"question_hash": hashlib.sha256(question.encode("utf-8")).hexdigest()[:16]},
+            )
+        qa_started = time.monotonic()
+        prompt = resolved_prompt()
         result = answer_question(
             settings=answer_settings,
             chunks=chunks,
-            question=payload.question.strip(),
+            question=question,
             top_k=payload.top_k,
+            system_prompt=prompt["content"],
         )
+        latency_ms = int((time.monotonic() - qa_started) * 1000)
+        usage = llm_module.last_usage or {}
+        # 埋点失败不影响已经生成的回答（监控表可能尚未建好或不可写）。
+        try:
+            database.record_qa_query(
+                user_id=user["id"],
+                kb_id=kb_id,
+                workspace_id=kb["workspace_id"],
+                question_hash=hashlib.sha256(question.encode("utf-8")).hexdigest()[:16],
+                generated_by=result["generated_by"],
+                model=result.get("model"),
+                citation_count=len(result["citations"]),
+                latency_ms=latency_ms,
+                finish_reason=usage.get("finish_reason", ""),
+                prompt_version=resolved_prompt_version(answer_settings, active_settings),
+                prompt_tokens=int(usage.get("prompt_tokens", 0) or 0),
+                completion_tokens=int(usage.get("completion_tokens", 0) or 0),
+                error_type=(
+                    "injection_suspected"
+                    if injected
+                    else "llm_unavailable" if "降级" in result.get("warning", "") else ""
+                ),
+            )
+        except Exception as telemetry_exc:
+            logging.getLogger("knowledgehub.telemetry").warning(
+                "问答埋点写入失败（不影响回答）：%s", telemetry_exc
+            )
+        if injected:
+            result["warning"] = "；".join(
+                v for v in (result.get("warning", ""), "检测到疑似提示注入，已记录并做安全处理") if v
+            )
         database.add_audit_event(
             user_id=user["id"],
             action="qa.ask",

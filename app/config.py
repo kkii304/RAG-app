@@ -125,6 +125,11 @@ class Settings:
     context_item_max_chars: int = 3_000
     generation_history_messages: int = 4
     generation_history_max_chars: int = 4_000
+    # V1.2 安全与成本：问答限流（0 表示关闭）、注入检测、PII 脱敏开关
+    qa_rate_limit_per_minute: int = 30
+    qa_rate_limit_window_seconds: int = 60
+    injection_guard_enabled: bool = True
+    pii_redaction_enabled: bool = True
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -278,6 +283,10 @@ class Settings:
                 "QUERY_COVERAGE_FUSION_ENABLED",
                 True,
             ),
+            qa_rate_limit_per_minute=int(os.getenv("QA_RATE_LIMIT_PER_MINUTE", "30")),
+            qa_rate_limit_window_seconds=int(os.getenv("QA_RATE_LIMIT_WINDOW_SECONDS", "60")),
+            injection_guard_enabled=_env_bool("INJECTION_GUARD_ENABLED", True),
+            pii_redaction_enabled=_env_bool("PII_REDACTION_ENABLED", True),
         )
 
     def ensure_directories(self) -> None:

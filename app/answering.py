@@ -5,6 +5,7 @@ from typing import Any
 
 from .config import Settings
 from .context_builder import build_llm_context, select_generation_history
+from .security import redact_pii
 from .llm import LlmUnavailable, generate_with_llm, llm_configured
 from .embeddings import embed_texts
 from .query_planning import QueryPlan, build_query_plan
@@ -416,13 +417,14 @@ def select_used_citations(
     }
 
 
-def answer_question(
+def _answer_question_inner(
     *,
     settings: Settings,
     chunks: list[dict[str, Any]],
     question: str,
     top_k: int,
     history: list[dict[str, Any]] | None = None,
+    system_prompt: str | None = None,
 ) -> dict[str, Any]:
     context = prepare_answer_context(
         settings=settings,
@@ -488,6 +490,7 @@ def answer_question(
             question=query_plan.standalone_query,
             evidence=model_evidence,
             history=generation_history,
+            system_prompt=system_prompt,
         )
         result.answer, valid_citations, citation_info = select_used_citations(
             normalize_answer_text(result.answer),
@@ -539,3 +542,28 @@ def answer_question(
                 if value
             ),
         }
+
+
+def answer_question(
+    *,
+    settings: Settings,
+    chunks: list[dict[str, Any]],
+    question: str,
+    top_k: int,
+    history: list[dict[str, Any]] | None = None,
+    system_prompt: str | None = None,
+) -> dict[str, Any]:
+    """对外入口：在原答案链路上叠加输出侧 PII 脱敏（V1.2）。"""
+    result = _answer_question_inner(
+        settings=settings,
+        chunks=chunks,
+        question=question,
+        top_k=top_k,
+        history=history,
+        system_prompt=system_prompt,
+    )
+    if getattr(settings, "pii_redaction_enabled", True):
+        for key in ("answer", "expanded_answer"):
+            if isinstance(result.get(key), str):
+                result[key] = redact_pii(result[key])
+    return result

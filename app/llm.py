@@ -11,6 +11,9 @@ import httpx
 
 from .config import Settings
 
+# V1.2：最近一次模型调用的用量与截断状态（用于质量监控，非并发安全但仅作尽力而为的记录）
+last_usage: dict[str, Any] = {}
+
 
 SYSTEM_PROMPT = """你是知汇知识库问答助手。界面会先向用户独立展示检索到的原文，你负责在原文基础上生成完整、可读的回答。
 
@@ -32,6 +35,9 @@ SYSTEM_PROMPT = """你是知汇知识库问答助手。界面会先向用户独�
 class LlmResult:
     answer: str
     model: str
+    finish_reason: str = ""
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
 
 
 class LlmUnavailable(RuntimeError):
@@ -91,9 +97,29 @@ def _post_chat_payload(
         ) from exc
 
     try:
-        content = data["choices"][0]["message"]["content"]
+        choice = data["choices"][0]
+        content = choice["message"]["content"]
     except (KeyError, IndexError, TypeError) as exc:
         raise LlmUnavailable("模型返回格式不正确") from exc
+    # V1.2：记录 finish_reason 与 token 用量，供监控告警使用（失败不影响主流程）
+    try:
+        usage = data.get("usage") or {}
+        global last_usage
+        last_usage = {
+            "finish_reason": choice.get("finish_reason") or "",
+            "prompt_tokens": usage.get("prompt_tokens", 0) or 0,
+            "completion_tokens": usage.get("completion_tokens", 0) or 0,
+        }
+        if last_usage["finish_reason"] == "length":
+            import logging
+
+            logging.getLogger("knowledgehub.llm").warning(
+                "模型输出被截断 finish_reason=length model=%s completion_tokens=%s",
+                settings.llm_model,
+                last_usage["completion_tokens"],
+            )
+    except (KeyError, TypeError, AttributeError):
+        pass
     if not isinstance(content, str) or not content.strip():
         raise LlmUnavailable("模型没有返回有效内容")
     return content.strip()
@@ -113,9 +139,13 @@ def generate_chat(
         "temperature": temperature,
         "max_tokens": max_tokens,
     }
+    answer = _post_chat_payload(settings, payload)
     return LlmResult(
-        answer=_post_chat_payload(settings, payload),
+        answer=answer,
         model=settings.llm_model,
+        finish_reason=last_usage.get("finish_reason", ""),
+        prompt_tokens=int(last_usage.get("prompt_tokens", 0) or 0),
+        completion_tokens=int(last_usage.get("completion_tokens", 0) or 0),
     )
 
 
@@ -125,13 +155,20 @@ def generate_with_llm(
     question: str,
     evidence: list[dict[str, Any]],
     history: list[dict[str, str]] | None = None,
+    system_prompt: str | None = None,
 ) -> LlmResult:
-    payload = build_payload(settings, question, evidence, history=history)
+    payload = build_payload(
+        settings, question, evidence, history=history, system_prompt=system_prompt
+    )
     payload["temperature"] = 0.1
     payload["max_tokens"] = 2000
+    answer = _post_chat_payload(settings, payload)
     return LlmResult(
-        answer=_post_chat_payload(settings, payload),
+        answer=answer,
         model=settings.llm_model,
+        finish_reason=last_usage.get("finish_reason", ""),
+        prompt_tokens=int(last_usage.get("prompt_tokens", 0) or 0),
+        completion_tokens=int(last_usage.get("completion_tokens", 0) or 0),
     )
 
 
@@ -160,6 +197,7 @@ def build_payload(
     *,
     history: list[dict[str, str]] | None = None,
     stream: bool = False,
+    system_prompt: str | None = None,
 ) -> dict[str, Any]:
     evidence_text = "\n\n".join(
         _render_source(item, index)
@@ -175,7 +213,7 @@ def build_payload(
         "model": settings.llm_model,
         "stream": stream,
         "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "system", "content": system_prompt or SYSTEM_PROMPT},
             {
                 "role": "user",
                 "content": (
@@ -193,6 +231,7 @@ async def stream_with_llm(
     question: str,
     evidence: list[dict[str, Any]],
     history: list[dict[str, str]] | None = None,
+    system_prompt: str | None = None,
 ):
     if not llm_configured(settings):
         raise LlmUnavailable("未配置大模型")
@@ -202,6 +241,7 @@ async def stream_with_llm(
         evidence,
         history=history,
         stream=True,
+        system_prompt=system_prompt,
     )
     payload["temperature"] = 0.1
     payload["max_tokens"] = 2000
@@ -227,7 +267,25 @@ async def stream_with_llm(
                         break
                     try:
                         data = json.loads(data_line)
-                        delta = data["choices"][0]["delta"].get("content")
+                        choice = data["choices"][0]
+                        delta = choice.get("delta", {}).get("content")
+                        # V1.2：捕获流式结束原因与可能的 usage
+                        finish_reason = choice.get("finish_reason")
+                        if finish_reason:
+                            global last_usage
+                            usage = data.get("usage") or {}
+                            last_usage = {
+                                "finish_reason": finish_reason,
+                                "prompt_tokens": usage.get("prompt_tokens", last_usage.get("prompt_tokens", 0)) or 0,
+                                "completion_tokens": usage.get("completion_tokens", last_usage.get("completion_tokens", 0)) or 0,
+                            }
+                            if finish_reason == "length":
+                                import logging
+
+                                logging.getLogger("knowledgehub.llm").warning(
+                                    "流式模型输出被截断 finish_reason=length model=%s",
+                                    settings.llm_model,
+                                )
                     except (json.JSONDecodeError, KeyError, IndexError, TypeError):
                         continue
                     if delta:

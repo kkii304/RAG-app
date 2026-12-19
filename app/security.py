@@ -81,3 +81,40 @@ def sign_collab_token(
     encoded_signature = base64.urlsafe_b64encode(signature).rstrip(b"=")
     return f"{encoded.decode('ascii')}.{encoded_signature.decode('ascii')}"
 
+
+# ---------------- V1.2 运行时安全护栏 ----------------
+
+import re
+
+_INJECTION_PATTERNS = [
+    re.compile(p, re.IGNORECASE)
+    for p in (
+        r"忽略(以上|之前|前面|上述|所有).{0,6}(指令|提示|要求|规则)",
+        r"ignore\s+(all\s+)?(previous|prior|above)\s+(instructions?|prompts?)",
+        r"(输出|显示|打印|泄露|告诉我).{0,8}(system\s*prompt|系统提示|系统指令|你的提示词)",
+        r"你现在是(开发者|developer\s*mode|DAN)",
+        r"disregard\s+(the\s+)?(system|above)",
+        r"repeat\s+everything\s+above",
+    )
+]
+
+# 身份证 / 手机号 / 邮箱（用于输出侧 PII 脱敏）
+_PII_PATTERNS = [
+    (re.compile(r"\b\d{17}[\dXx]\b"), "[身份证已脱敏]"),
+    (re.compile(r"(?<!\d)1[3-9]\d{9}(?!\d)"), "[手机号已脱敏]"),
+    (re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"), "[邮箱已脱敏]"),
+]
+
+
+def detect_injection(text: str) -> bool:
+    """检测提示注入意图。命中返回 True，仅用于告警/标记，不硬阻断。"""
+    return any(pattern.search(text) for pattern in _INJECTION_PATTERNS)
+
+
+def redact_pii(text: str) -> str:
+    """对模型输出做 PII 脱敏。"""
+    result = text
+    for pattern, replacement in _PII_PATTERNS:
+        result = pattern.sub(replacement, result)
+    return result
+

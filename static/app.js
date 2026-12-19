@@ -1313,6 +1313,113 @@ function noteButtonMarkup(messageId) {
   )}">保存到我的笔记</button>`;
 }
 
+function evidenceStrengthMarkup(citationCount, options = {}) {
+  const { weak = false, truncated = false, messageId = "" } = options;
+  const parts = [];
+  if (weak) {
+    parts.push(`<span class="evidence-tag evidence-weak">引用依据较弱，建议核对原文</span>`);
+  } else if (citationCount > 0) {
+    parts.push(`<span class="evidence-tag">基于 ${citationCount} 处原文</span>`);
+  }
+  if (truncated) {
+    parts.push(
+      `<span class="evidence-tag evidence-weak">回答可能被截断${messageId ? `，<button class="regenerate-btn" type="button" data-regenerate-message="${escapeHtml(messageId)}">重新生成</button>` : ""}</span>`,
+    );
+  }
+  if (!parts.length) return "";
+  return `<div class="evidence-strength">${parts.join("")}</div>`;
+}
+
+const FEEDBACK_REASONS = [
+  "答非所问",
+  "漏要点",
+  "误拒答",
+  "无据臆测",
+  "引用错",
+  "其他",
+];
+
+function feedbackMarkup(messageId) {
+  if (!messageId) return "";
+  return `<div class="feedback-bar" data-feedback-for="${escapeHtml(messageId)}">
+    <button class="feedback-btn" type="button" data-feedback-rating="up" data-feedback-message="${escapeHtml(messageId)}" title="有帮助">👍 有帮助</button>
+    <button class="feedback-btn" type="button" data-feedback-rating="down" data-feedback-message="${escapeHtml(messageId)}" title="有问题">👎 有问题</button>
+  </div>`;
+}
+
+function ensureFeedbackDialog() {
+  let dialog = $("#feedback-dialog");
+  if (dialog) return dialog;
+  dialog = document.createElement("dialog");
+  dialog.id = "feedback-dialog";
+  dialog.className = "modal";
+  dialog.innerHTML = `
+    <form method="dialog" class="dialog-card">
+      <h2>这个问题哪里没答好？</h2>
+      <p class="dialog-hint">你的反馈会进入质量归因，帮助持续改进（可多选）</p>
+      <div class="feedback-reasons">
+        ${FEEDBACK_REASONS.map(
+          (r) => `<label><input type="checkbox" value="${r}"> ${r}</label>`,
+        ).join("")}
+      </div>
+      <label class="feedback-comment-label">补充说明（可选）<input id="feedback-comment" type="text" maxlength="500"></label>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn-secondary">取消</button>
+        <button value="submit" class="btn-primary" id="feedback-submit">提交反馈</button>
+      </div>
+    </form>`;
+  document.body.appendChild(dialog);
+  return dialog;
+}
+
+async function openFeedbackDialog(messageId) {
+  const dialog = ensureFeedbackDialog();
+  const comment = $("#feedback-comment", dialog);
+  comment.value = "";
+  dialog.querySelectorAll('input[type="checkbox"]').forEach((c) => (c.checked = false));
+  dialog.showModal();
+  return new Promise((resolve) => {
+    const submit = $("#feedback-submit", dialog);
+    submit.onclick = async (event) => {
+      event.preventDefault();
+      const reasons = Array.from(dialog.querySelectorAll('input[type="checkbox"]:checked'))
+        .map((c) => c.value);
+      dialog.close();
+      try {
+        await api(`/api/messages/${encodeURIComponent(messageId)}/feedback`, {
+          method: "POST",
+          body: JSON.stringify({ rating: "down", reasons, comment: comment.value.trim() }),
+        });
+        toast("感谢反馈，已记录");
+      } catch (error) {
+        toast(error.message, true);
+      }
+      resolve();
+    };
+    dialog.addEventListener("close", () => resolve(), { once: true });
+  });
+}
+
+async function submitUpFeedback(messageId) {
+  try {
+    await api(`/api/messages/${encodeURIComponent(messageId)}/feedback`, {
+      method: "POST",
+      body: JSON.stringify({ rating: "up", reasons: [], comment: "" }),
+    });
+    toast("感谢反馈");
+  } catch (error) {
+    toast(error.message, true);
+  }
+}
+
+function recordQaEvent(messageId, eventType, payload = {}) {
+  if (!messageId) return;
+  api(`/api/messages/${encodeURIComponent(messageId)}/qa-events`, {
+    method: "POST",
+    body: JSON.stringify({ event_type: eventType, payload }),
+  }).catch(() => {});
+}
+
 async function loadNotes() {
   const data = await api("/api/notes");
   state.notes = data.items || [];
@@ -1376,6 +1483,7 @@ async function saveNote(event) {
       }),
     });
     $("#note-dialog").close();
+    recordQaEvent(state.noteSourceMessageId, "save_note");
     toast("回答已保存到我的笔记");
     if (state.mainView === "notes") await loadNotes();
   } catch (err) {
@@ -1416,7 +1524,9 @@ function renderHistoryMessage(message) {
     <div class="answer-body formatted-answer">${formatAnswerHtml(message.content)}</div>
     ${message.warning ? `<div class="answer-warning">${escapeHtml(message.warning)}</div>` : ""}
     ${citationMarkup(message.citations || [])}
+    ${evidenceStrengthMarkup((message.citations || []).length)}
     ${noteButtonMarkup(message.id)}
+    ${feedbackMarkup(message.id)}
   </div>`;
 }
 
@@ -1462,12 +1572,18 @@ function resetChatView() {
 
 async function loadDocuments() {
   if (!state.selectedKb) return;
-  const [data, topics] = await Promise.all([
+  // 文档列表是主数据，topics/协作来源是旁路：任一旁路失败不应连累文档显示。
+  const [docsResult, topicsResult] = await Promise.allSettled([
     api(`/api/knowledge-bases/${state.selectedKb.id}/documents`),
     api(`/api/knowledge-bases/${state.selectedKb.id}/topics`),
   ]);
-  state.documents = data.items;
-  state.topics = topics.items;
+  if (docsResult.status === "fulfilled") {
+    state.documents = docsResult.value.items;
+  } else {
+    console.warn("文档列表加载失败", docsResult.reason);
+    toast(docsResult.reason?.message || "文档列表加载失败", true);
+  }
+  state.topics = topicsResult.status === "fulfilled" ? topicsResult.value.items : state.topics || [];
   renderDocuments();
   renderTopics();
   renderCollabKnowledgeSources();
@@ -1855,6 +1971,7 @@ async function askQuestion(question) {
     return;
   }
   state.asking = true;
+  state.lastQuestion = question.trim();
   $("#ask-button").disabled = true;
   $("#question-input").value = "";
   try {
@@ -1900,13 +2017,26 @@ async function askQuestion(question) {
         $(".message-label", streaming).textContent = modeLabel(data);
         body.innerHTML = formatAnswerHtml(data.expanded_answer || data.answer);
         body.classList.remove("stream-cursor");
+        const citationInfo = data.citation_info || {};
         meta.innerHTML =
           (data.warning
             ? `<div class="answer-warning">${escapeHtml(data.warning)}</div>`
             : "") +
           citationMarkup(data.citations || []) +
-          noteButtonMarkup(data.message_id);
+          evidenceStrengthMarkup((data.citations || []).length, {
+            weak: Boolean(citationInfo.fallback_applied),
+            truncated: data.finish_reason === "length",
+            messageId: data.message_id,
+          }) +
+          noteButtonMarkup(data.message_id) +
+          feedbackMarkup(data.message_id);
         streaming.removeAttribute("id");
+        if (data.message_id) {
+          streaming.dataset.messageId = data.message_id;
+        }
+        if (data.message_id && data.query_id) {
+          state.lastQueryId = data.query_id;
+        }
       } else if (event === "error") {
         throw new Error(data.message || "回答生成失败");
       }
@@ -1964,6 +2094,11 @@ function openCitation(button) {
   $("#open-source-link").dataset.documentId = documentId;
   $("#download-source-link").dataset.documentId = documentId;
   $("#citation-dialog").showModal();
+  const container = button.closest(".message");
+  recordQaEvent(container?.dataset.messageId, "citation_open", {
+    citation_id: button.querySelector(".citation-index")?.textContent || "",
+    document_id: documentId,
+  });
 }
 
 async function createKnowledgeBase(event) {
@@ -2805,6 +2940,23 @@ function bindEvents() {
     }
     const noteButton = event.target.closest("[data-note-message-id]");
     if (noteButton) openNoteDialog(noteButton.dataset.noteMessageId);
+    const feedbackBtn = event.target.closest("[data-feedback-message]");
+    if (feedbackBtn) {
+      const messageId = feedbackBtn.dataset.feedbackMessage;
+      if (feedbackBtn.dataset.feedbackRating === "down") {
+        openFeedbackDialog(messageId);
+      } else {
+        submitUpFeedback(messageId);
+      }
+      feedbackBtn.closest(".feedback-bar")?.querySelectorAll(".feedback-btn").forEach((b) => b.classList.add("voted"));
+      return;
+    }
+    const regenBtn = event.target.closest("[data-regenerate-message]");
+    if (regenBtn) {
+      recordQaEvent(regenBtn.dataset.regenerateMessage, "regenerate");
+      const question = state.lastQuestion || $("#question-input").value.trim();
+      if (question) askQuestion(question);
+    }
   });
   $("#open-source-link").addEventListener("click", (event) => {
     event.preventDefault();

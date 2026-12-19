@@ -5,7 +5,7 @@ import hmac
 import sqlite3
 import uuid
 from contextlib import contextmanager
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any, Iterable, Iterator
 
@@ -325,6 +325,76 @@ CREATE TABLE IF NOT EXISTS workspace_quotas (
     storage_bytes INTEGER NOT NULL DEFAULT 0,
     updated_at TEXT NOT NULL
 );
+
+-- V1.2 数据飞轮：反馈、埋点、badcase、prompt 版本
+CREATE TABLE IF NOT EXISTS message_feedback (
+    id TEXT PRIMARY KEY,
+    message_id TEXT NOT NULL,
+    conversation_id TEXT NOT NULL,
+    user_id TEXT NOT NULL,
+    kb_id TEXT NOT NULL,
+    rating TEXT NOT NULL CHECK(rating IN ('up', 'down')),
+    reasons_json TEXT NOT NULL DEFAULT '[]',
+    comment TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL,
+    UNIQUE(message_id, user_id)
+);
+CREATE INDEX IF NOT EXISTS idx_feedback_message ON message_feedback(message_id);
+CREATE INDEX IF NOT EXISTS idx_feedback_user ON message_feedback(user_id, created_at);
+
+CREATE TABLE IF NOT EXISTS qa_queries (
+    id TEXT PRIMARY KEY,
+    message_id TEXT,
+    user_id TEXT NOT NULL,
+    kb_id TEXT NOT NULL,
+    workspace_id TEXT NOT NULL,
+    question_hash TEXT NOT NULL DEFAULT '',
+    generated_by TEXT NOT NULL DEFAULT '',
+    model TEXT,
+    prompt_version TEXT NOT NULL DEFAULT '',
+    citation_count INTEGER NOT NULL DEFAULT 0,
+    latency_ms INTEGER NOT NULL DEFAULT 0,
+    finish_reason TEXT NOT NULL DEFAULT '',
+    prompt_tokens INTEGER NOT NULL DEFAULT 0,
+    completion_tokens INTEGER NOT NULL DEFAULT 0,
+    error_type TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_qa_queries_user ON qa_queries(user_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_qa_queries_kb ON qa_queries(kb_id, created_at);
+
+CREATE TABLE IF NOT EXISTS qa_events (
+    id TEXT PRIMARY KEY,
+    query_id TEXT NOT NULL,
+    event_type TEXT NOT NULL CHECK(event_type IN ('citation_open', 'save_note', 'regenerate')),
+    payload_json TEXT NOT NULL DEFAULT '{}',
+    created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_qa_events_query ON qa_events(query_id, event_type);
+
+CREATE TABLE IF NOT EXISTS badcase_queue (
+    id TEXT PRIMARY KEY,
+    feedback_id TEXT NOT NULL,
+    message_id TEXT NOT NULL,
+    error_type TEXT NOT NULL DEFAULT '',
+    severity TEXT NOT NULL DEFAULT 'P2' CHECK(severity IN ('P0', 'P1', 'P2')),
+    status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending', 'triaged', 'fixed', 'regressed')),
+    created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_badcase_status ON badcase_queue(status, created_at);
+
+CREATE TABLE IF NOT EXISTS prompt_registry (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    version TEXT NOT NULL,
+    content_hash TEXT NOT NULL,
+    content TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'archived' CHECK(status IN ('active', 'canary', 'archived')),
+    created_by TEXT,
+    created_at TEXT NOT NULL,
+    UNIQUE(name, version)
+);
+CREATE INDEX IF NOT EXISTS idx_prompt_status ON prompt_registry(status);
 """
 
 
@@ -2534,3 +2604,307 @@ class Database:
                 (workspace_id, limit),
             ).fetchall()
         return [dict(row) for row in rows]
+
+    # ---------------- V1.2 数据飞轮：反馈 / 埋点 / badcase / prompt ----------------
+
+    def save_feedback(
+        self,
+        *,
+        message_id: str,
+        conversation_id: str,
+        user_id: str,
+        kb_id: str,
+        rating: str,
+        reasons: list[str] | None = None,
+        comment: str = "",
+    ) -> dict[str, Any]:
+        """ upsert：同一用户对同一条消息只保留一条反馈。 """
+        with self.connect() as conn:
+            conn.execute(
+                "INSERT INTO message_feedback("
+                "id, message_id, conversation_id, user_id, kb_id, rating, "
+                "reasons_json, comment, created_at"
+                ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) "
+                "ON CONFLICT(message_id, user_id) DO UPDATE SET "
+                "rating = excluded.rating, reasons_json = excluded.reasons_json, "
+                "comment = excluded.comment, created_at = excluded.created_at",
+                (
+                    new_id(), message_id, conversation_id, user_id, kb_id, rating,
+                    json.dumps(reasons or [], ensure_ascii=False), comment[:500], now_iso(),
+                ),
+            )
+            conn.commit()
+        return self.get_feedback(message_id, user_id) or {}
+
+    def get_feedback(self, message_id: str, user_id: str) -> dict[str, Any] | None:
+        with self.connect() as conn:
+            row = conn.execute(
+                "SELECT * FROM message_feedback WHERE message_id = ? AND user_id = ?",
+                (message_id, user_id),
+            ).fetchone()
+        if not row:
+            return None
+        item = dict(row)
+        try:
+            item["reasons"] = json.loads(item.pop("reasons_json", "[]"))
+        except json.JSONDecodeError:
+            item["reasons"] = []
+        return item
+
+    def get_message_owner(self, message_id: str) -> dict[str, Any] | None:
+        """取消息归属（含 kb/workspace/user），用于反馈与埋点的归属校验。"""
+        with self.connect() as conn:
+            row = conn.execute(
+                "SELECT m.id, m.conversation_id, m.role, c.user_id, c.kb_id, "
+                "kb.workspace_id FROM messages m "
+                "JOIN conversations c ON c.id = m.conversation_id "
+                "JOIN knowledge_bases kb ON kb.id = c.kb_id "
+                "WHERE m.id = ? AND m.role = 'assistant'",
+                (message_id,),
+            ).fetchone()
+        return dict(row) if row else None
+
+    def record_qa_query(
+        self,
+        *,
+        user_id: str,
+        kb_id: str,
+        workspace_id: str,
+        question_hash: str,
+        generated_by: str,
+        model: str | None,
+        citation_count: int,
+        latency_ms: int,
+        finish_reason: str = "",
+        prompt_version: str = "",
+        prompt_tokens: int = 0,
+        completion_tokens: int = 0,
+        error_type: str = "",
+        message_id: str | None = None,
+    ) -> str:
+        query_id = new_id()
+        with self.connect() as conn:
+            conn.execute(
+                "INSERT INTO qa_queries("
+                "id, message_id, user_id, kb_id, workspace_id, question_hash, "
+                "generated_by, model, prompt_version, citation_count, latency_ms, "
+                "finish_reason, prompt_tokens, completion_tokens, error_type, created_at"
+                ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (
+                    query_id, message_id, user_id, kb_id, workspace_id, question_hash,
+                    generated_by, model, prompt_version, citation_count, latency_ms,
+                    finish_reason, prompt_tokens, completion_tokens, error_type, now_iso(),
+                ),
+            )
+            conn.commit()
+        return query_id
+
+    def attach_query_to_message(self, query_id: str, message_id: str) -> None:
+        with self.connect() as conn:
+            conn.execute(
+                "UPDATE qa_queries SET message_id = ? WHERE id = ?",
+                (message_id, query_id),
+            )
+            conn.commit()
+
+    def get_query_by_message(self, message_id: str) -> dict[str, Any] | None:
+        with self.connect() as conn:
+            row = conn.execute(
+                "SELECT * FROM qa_queries WHERE message_id = ? "
+                "ORDER BY created_at DESC LIMIT 1",
+                (message_id,),
+            ).fetchone()
+        return dict(row) if row else None
+
+    def record_qa_event(
+        self,
+        *,
+        query_id: str,
+        event_type: str,
+        payload: dict[str, Any] | None = None,
+    ) -> None:
+        with self.connect() as conn:
+            conn.execute(
+                "INSERT INTO qa_events(id, query_id, event_type, payload_json, created_at) "
+                "VALUES (?, ?, ?, ?, ?)",
+                (
+                    new_id(), query_id, event_type,
+                    json.dumps(payload or {}, ensure_ascii=False), now_iso(),
+                ),
+            )
+            conn.commit()
+
+    def enqueue_badcase(
+        self,
+        *,
+        feedback_id: str,
+        message_id: str,
+        error_type: str = "",
+        severity: str = "P2",
+    ) -> bool:
+        with self.connect() as conn:
+            exists = conn.execute(
+                "SELECT id FROM badcase_queue WHERE feedback_id = ?", (feedback_id,)
+            ).fetchone()
+            if exists:
+                return False
+            conn.execute(
+                "INSERT INTO badcase_queue("
+                "id, feedback_id, message_id, error_type, severity, status, created_at"
+                ") VALUES (?, ?, ?, ?, ?, 'pending', ?)",
+                (new_id(), feedback_id, message_id, error_type, severity, now_iso()),
+            )
+            conn.commit()
+        return True
+
+    def list_badcases(
+        self,
+        *,
+        status: str | None = None,
+        limit: int = 200,
+    ) -> list[dict[str, Any]]:
+        with self.connect() as conn:
+            if status:
+                rows = conn.execute(
+                    "SELECT b.*, f.rating, f.reasons_json, f.comment, m.content AS answer "
+                    "FROM badcase_queue b "
+                    "JOIN message_feedback f ON f.id = b.feedback_id "
+                    "LEFT JOIN messages m ON m.id = b.message_id "
+                    "WHERE b.status = ? ORDER BY b.created_at DESC LIMIT ?",
+                    (status, limit),
+                ).fetchall()
+            else:
+                rows = conn.execute(
+                    "SELECT b.*, f.rating, f.reasons_json, f.comment, m.content AS answer "
+                    "FROM badcase_queue b "
+                    "JOIN message_feedback f ON f.id = b.feedback_id "
+                    "LEFT JOIN messages m ON m.id = b.message_id "
+                    "ORDER BY b.created_at DESC LIMIT ?",
+                    (limit,),
+                ).fetchall()
+        result = []
+        for row in rows:
+            item = dict(row)
+            try:
+                item["reasons"] = json.loads(item.pop("reasons_json", "[]"))
+            except json.JSONDecodeError:
+                item["reasons"] = []
+            result.append(item)
+        return result
+
+    def set_badcase_status(self, badcase_id: str, status: str) -> bool:
+        with self.connect() as conn:
+            cursor = conn.execute(
+                "UPDATE badcase_queue SET status = ? WHERE id = ?",
+                (status, badcase_id),
+            )
+            conn.commit()
+            return cursor.rowcount > 0
+
+    def get_active_prompt(self, name: str, status: str = "active") -> dict[str, Any] | None:
+        with self.connect() as conn:
+            row = conn.execute(
+                "SELECT * FROM prompt_registry WHERE name = ? AND status = ? "
+                "ORDER BY created_at DESC LIMIT 1",
+                (name, status),
+            ).fetchone()
+        return dict(row) if row else None
+
+    def list_prompts(self, name: str = "SYSTEM_PROMPT") -> list[dict[str, Any]]:
+        with self.connect() as conn:
+            rows = conn.execute(
+                "SELECT id, name, version, content_hash, status, created_by, created_at, "
+                "LENGTH(content) AS content_length FROM prompt_registry "
+                "WHERE name = ? ORDER BY created_at DESC",
+                (name,),
+            ).fetchall()
+        return [dict(row) for row in rows]
+
+    def add_prompt(
+        self,
+        *,
+        name: str,
+        version: str,
+        content: str,
+        content_hash: str,
+        created_by: str | None = None,
+        status: str = "archived",
+    ) -> dict[str, Any]:
+        prompt_id = new_id()
+        with self.connect() as conn:
+            conn.execute(
+                "INSERT INTO prompt_registry("
+                "id, name, version, content_hash, content, status, created_by, created_at"
+                ") VALUES (?, ?, ?, ?, ?, ?, ?, ?) "
+                "ON CONFLICT(name, version) DO UPDATE SET "
+                "content_hash = excluded.content_hash, content = excluded.content, "
+                "status = excluded.status",
+                (prompt_id, name, version, content_hash, content, status, created_by, now_iso()),
+            )
+            conn.commit()
+        return self.get_prompt_by_id(prompt_id) or {}
+
+    def get_prompt_by_id(self, prompt_id: str) -> dict[str, Any] | None:
+        with self.connect() as conn:
+            row = conn.execute(
+                "SELECT * FROM prompt_registry WHERE id = ?", (prompt_id,)
+            ).fetchone()
+        return dict(row) if row else None
+
+    def set_prompt_status(self, prompt_id: str, status: str) -> bool:
+        """切换状态；置 active 时先把同名其他 active 归档，保证全局唯一。"""
+        with self.connect() as conn:
+            row = conn.execute(
+                "SELECT name FROM prompt_registry WHERE id = ?", (prompt_id,)
+            ).fetchone()
+            if not row:
+                return False
+            if status == "active":
+                conn.execute(
+                    "UPDATE prompt_registry SET status = 'archived' "
+                    "WHERE name = ? AND status = 'active' AND id <> ?",
+                    (row["name"], prompt_id),
+                )
+            conn.execute(
+                "UPDATE prompt_registry SET status = ? WHERE id = ?",
+                (status, prompt_id),
+            )
+            conn.commit()
+            return True
+
+    def get_quality_metrics(self, *, since_minutes: int = 60) -> dict[str, Any]:
+        """近 N 分钟质量指标：query 数、失败数、截断数、点踩率、p95 延迟。"""
+        since = (datetime.now(UTC) - timedelta(minutes=since_minutes)).isoformat()
+        with self.connect() as conn:
+            row = conn.execute(
+                "SELECT COUNT(*) AS total, "
+                "SUM(CASE WHEN error_type <> '' THEN 1 ELSE 0 END) AS errors, "
+                "SUM(CASE WHEN finish_reason = 'length' THEN 1 ELSE 0 END) AS truncations "
+                "FROM qa_queries WHERE created_at >= ?",
+                (since,),
+            ).fetchone()
+            latencies = conn.execute(
+                "SELECT latency_ms FROM qa_queries WHERE created_at >= ? "
+                "ORDER BY latency_ms ASC",
+                (since,),
+            ).fetchall()
+            fb = conn.execute(
+                "SELECT COUNT(*) AS total, "
+                "SUM(CASE WHEN rating = 'down' THEN 1 ELSE 0 END) AS downs "
+                "FROM message_feedback WHERE created_at >= ?",
+                (since,),
+            ).fetchone()
+        values = sorted(int(r["latency_ms"]) for r in latencies)
+        p95 = values[max(0, int(len(values) * 0.95) - 1)] if values else 0
+        fb_total = int(fb["total"] or 0)
+        fb_downs = int(fb["downs"] or 0)
+        return {
+            "window_minutes": since_minutes,
+            "query_count": int(row["total"] or 0),
+            "error_count": int(row["errors"] or 0),
+            "truncation_count": int(row["truncations"] or 0),
+            "feedback_count": fb_total,
+            "downvote_count": fb_downs,
+            "downvote_rate": round(fb_downs / fb_total, 4) if fb_total else 0.0,
+            "p95_latency_ms": p95,
+        }
