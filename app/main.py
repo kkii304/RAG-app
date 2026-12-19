@@ -732,7 +732,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def public_config():
         return {
             "app_name": active_settings.app_name,
-            "llm_configured": llm_configured(active_settings),
+            "llm_configured": llm_configured(active_settings) and active_settings.platform_llm_enabled,
+            "platform_llm_available": bool(
+                active_settings.platform_llm_enabled and active_settings.llm_api_key
+            ),
             "ocr_enabled": ocr_available(active_settings),
             "embedding_configured": embedding_configured(active_settings),
             "embedding_backend": active_settings.embedding_backend,
@@ -1342,11 +1345,24 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             active_settings,
             workspace_id,
         )
+        # V1.3：平台模型可用性（只下发布尔标志，绝不下发平台 Key）
+        platform_enabled = bool(
+            active_settings.platform_llm_enabled and active_settings.llm_api_key
+        )
+        workspace_config = database.get_workspace_model_config(workspace_id) or {}
+        workspace_has_own_llm = bool(
+            workspace_config.get("llm_base_url")
+            or workspace_config.get("llm_model")
+            or workspace_config.get("llm_api_key_encrypted")
+        )
         return {
             "llm_configured": llm_configured(model_settings),
             "llm_base_url": model_settings.llm_base_url,
             "llm_model": model_settings.llm_model or None,
             "has_llm_api_key": bool(model_settings.llm_api_key),
+            "platform_llm_available": platform_enabled,
+            "platform_llm_label": active_settings.platform_llm_label if platform_enabled else None,
+            "using_platform_llm": bool(platform_enabled and not workspace_has_own_llm),
             "embedding_configured": embedding_configured(model_settings),
             "embedding_backend": model_settings.embedding_backend,
             "embedding_base_url": model_settings.embedding_base_url,

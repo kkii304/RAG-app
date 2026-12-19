@@ -130,6 +130,9 @@ class Settings:
     qa_rate_limit_window_seconds: int = 60
     injection_guard_enabled: bool = True
     pii_redaction_enabled: bool = True
+    # V1.3 平台模型：开启后服务端 LLM_API_KEY 作为默认模型，用户免配置即可用
+    platform_llm_enabled: bool = True
+    platform_llm_label: str = "平台模型 · DeepSeek"
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -287,6 +290,8 @@ class Settings:
             qa_rate_limit_window_seconds=int(os.getenv("QA_RATE_LIMIT_WINDOW_SECONDS", "60")),
             injection_guard_enabled=_env_bool("INJECTION_GUARD_ENABLED", True),
             pii_redaction_enabled=_env_bool("PII_REDACTION_ENABLED", True),
+            platform_llm_enabled=_env_bool("PLATFORM_LLM_ENABLED", True),
+            platform_llm_label=os.getenv("PLATFORM_LLM_LABEL", "平台模型 · DeepSeek").strip(),
         )
 
     def ensure_directories(self) -> None:

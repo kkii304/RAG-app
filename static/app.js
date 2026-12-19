@@ -116,10 +116,16 @@ function formatDate(value) {
   }).format(new Date(value));
 }
 
-function formatAnswerHtml(text) {
+function formatAnswerHtml(text, citations = []) {
   const lines = String(text || "").replaceAll("\r\n", "\n").split("\n");
   const output = [];
   let paragraph = [];
+  // V1.3：把正文中的 [S1] 变成可点击引用（点击可跳转/查看原文）
+  const linkCitations = (escaped) =>
+    escaped.replace(/\[S(\d+)\]/g, (match, num) => {
+      if (!citations.length) return match;
+      return `<button class="inline-citation" type="button" data-inline-cite="${num}" title="查看原文 [S${num}]">[S${num}]</button>`;
+    });
   const flush = () => {
     if (!paragraph.length) return;
     output.push(`<p>${paragraph.join("<br>")}</p>`);
@@ -148,7 +154,9 @@ function formatAnswerHtml(text) {
       continue;
     }
     paragraph.push(
-      escaped.replace(/^([^：:]{1,20}[：:])/, "<strong>$1</strong>"),
+      linkCitations(
+        escaped.replace(/^([^：:]{1,20}[：:])/, "<strong>$1</strong>"),
+      ),
     );
   }
   flush();
@@ -418,13 +426,13 @@ async function refreshWorkspaceModelStatus() {
   try {
     const models = await api(`/api/workspaces/${workspace.id}/admin/models`);
     state.modelStatus = models;
-    const configured = Boolean(models.llm_configured);
+    const configured = Boolean(models.llm_configured || models.platform_llm_available);
+    let modelLabel = models.llm_model || "OpenAI-compatible";
+    if (models.using_platform_llm) modelLabel = models.platform_llm_label || "平台模型";
     $("#llm-status").innerHTML = configured
-      ? `<b>模型已配置</b><br>${escapeHtml(
-          models.llm_model || "OpenAI-compatible",
-        )}`
+      ? `<b>${models.using_platform_llm ? "平台模型已就绪" : "模型已配置"}</b><br>${escapeHtml(modelLabel)}`
       : "<b>尚未配置模型</b><br>当前仅使用本地检索摘录";
-    $("#answer-mode").textContent = configured ? "模型补充回答" : "本地检索";
+    $("#answer-mode").textContent = configured ? "回答" : "本地检索";
     settingsButton.classList.toggle("needs-setup", !configured);
     banner.hidden = configured;
     renderModelPage();
@@ -1313,6 +1321,25 @@ function noteButtonMarkup(messageId) {
   )}">保存到我的笔记</button>`;
 }
 
+function toggleChatExpanded(expand) {
+  const body = document.body;
+  const shouldExpand = expand ?? !body.classList.contains("chat-expanded");
+  if (shouldExpand) {
+    body.classList.remove("chat-collapsing");
+    body.classList.add("chat-expanded");
+    $("#toggle-chat-expand")?.setAttribute("aria-pressed", "true");
+    window.setTimeout(() => {
+      const msgs = $("#chat-messages");
+      if (msgs) msgs.scrollTop = msgs.scrollHeight;
+    }, 340);
+  } else {
+    body.classList.add("chat-collapsing");
+    body.classList.remove("chat-expanded");
+    $("#toggle-chat-expand")?.setAttribute("aria-pressed", "false");
+    window.setTimeout(() => body.classList.remove("chat-collapsing"), 280);
+  }
+}
+
 function evidenceStrengthMarkup(citationCount, options = {}) {
   const { weak = false, truncated = false, messageId = "" } = options;
   const parts = [];
@@ -1517,11 +1544,12 @@ function renderHistoryMessage(message) {
   if (message.role === "user") {
     return `<div class="message user"><div>${escapeHtml(message.content).replaceAll("\n", "<br>")}</div></div>`;
   }
+  const isLlm = message.generated_by === "llm";
   return `<div class="message assistant">
-    <div class="message-label">${message.generated_by === "llm" ? `模型回答 · ${escapeHtml(message.model || "")}` : "本地检索摘录"}</div>
-    ${retrievalMarkup(message.citations || [])}
-    <div class="answer-layer-title">模型补充回答</div>
-    <div class="answer-body formatted-answer">${formatAnswerHtml(message.content)}</div>
+    <div class="message-label">${isLlm ? `回答 · ${escapeHtml(message.model || "")}` : "本地检索摘录"}</div>
+    ${isLlm ? "" : retrievalMarkup(message.citations || [])}
+    ${isLlm ? "" : '<div class="answer-layer-title">检索摘录</div>'}
+    <div class="answer-body formatted-answer">${formatAnswerHtml(message.content, message.citations || [])}</div>
     ${message.warning ? `<div class="answer-warning">${escapeHtml(message.warning)}</div>` : ""}
     ${citationMarkup(message.citations || [])}
     ${evidenceStrengthMarkup((message.citations || []).length)}
@@ -1998,15 +2026,15 @@ async function askQuestion(question) {
     const body = $(".answer-body", streaming);
     const meta = $(".stream-meta", streaming);
     let accumulated = "";
+    let startedData = null;
     await parseSseResponse(response, (event, data) => {
       if (event === "started") {
+        startedData = data;
         const retrievalResults = data.retrieval_results || data.citations || [];
-        $(".retrieval-results", streaming).innerHTML =
-          retrievalMarkup(retrievalResults);
-        $(".answer-layer-title", streaming).hidden = !retrievalResults.length;
-        $(".message-label", streaming).textContent = retrievalResults.length
-          ? `已检索到 ${retrievalResults.length} 条原文，正在生成补充回答`
-          : "正在生成补充回答";
+        // V1.3：先不展示检索原文，等 completed 时按是否有模型决定
+        $(".retrieval-results", streaming).innerHTML = "";
+        $(".answer-layer-title", streaming).hidden = true;
+        $(".message-label", streaming).textContent = "正在检索并生成回答…";
       } else if (event === "delta") {
         accumulated += data.text;
         body.textContent = accumulated;
@@ -2014,8 +2042,21 @@ async function askQuestion(question) {
         accumulated = data.text;
         body.textContent = accumulated;
       } else if (event === "completed") {
-        $(".message-label", streaming).textContent = modeLabel(data);
-        body.innerHTML = formatAnswerHtml(data.expanded_answer || data.answer);
+        const isLlm = data.generated_by === "llm";
+        $(".message-label", streaming).textContent = isLlm
+          ? `回答 · ${data.model || "模型"}`
+          : modeLabel(data);
+        // V1.3：有模型时不展示检索原文区，只展示模型回答
+        if (!isLlm) {
+          const retrievalResults = (startedData?.retrieval_results || data.retrieval_results || data.citations || []);
+          $(".retrieval-results", streaming).innerHTML = retrievalMarkup(retrievalResults);
+          $(".answer-layer-title", streaming).hidden = !retrievalResults.length;
+          $(".answer-layer-title", streaming).textContent = "检索摘录";
+        }
+        body.innerHTML = formatAnswerHtml(
+          data.expanded_answer || data.answer,
+          data.citations || [],
+        );
         body.classList.remove("stream-cursor");
         const citationInfo = data.citation_info || {};
         meta.innerHTML =
@@ -2348,19 +2389,13 @@ async function openAdminCenter() {
       </div>`;
     $("#model-llm-base-url").value = models.llm_base_url || "";
     $("#model-llm-name").value = models.llm_model || "";
-    $("#model-embedding-base-url").value = models.embedding_base_url || "";
-    $("#model-embedding-name").value =
-      models.embedding_model === "本地哈希向量" ? "" : models.embedding_model || "";
     $("#model-llm-key").value = "";
-    $("#model-embedding-key").value = "";
     $("#model-llm-key").placeholder = models.has_llm_api_key
       ? "已保存，留空表示保留"
-      : "输入 API Key";
-    $("#model-embedding-key").placeholder = models.has_embedding_api_key
-      ? "已保存，留空表示保留"
-      : "输入 API Key";
+      : models.platform_llm_available
+        ? "留空使用平台模型"
+        : "输入 API Key";
     $("#clear-llm-key").checked = false;
-    $("#clear-embedding-key").checked = false;
     $("#quota-questions").value = quota.monthly_questions || 0;
     $("#quota-storage-mb").value = quota.storage_bytes
       ? Math.round(quota.storage_bytes / (1024 * 1024))
@@ -2425,10 +2460,10 @@ async function saveModelConfig(event) {
         llm_model: $("#model-llm-name").value.trim(),
         llm_api_key: $("#model-llm-key").value || null,
         clear_llm_api_key: $("#clear-llm-key").checked,
-        embedding_base_url: $("#model-embedding-base-url").value.trim(),
-        embedding_model: $("#model-embedding-name").value.trim(),
-        embedding_api_key: $("#model-embedding-key").value || null,
-        clear_embedding_api_key: $("#clear-embedding-key").checked,
+        embedding_base_url: "",
+        embedding_model: "",
+        embedding_api_key: null,
+        clear_embedding_api_key: false,
       }),
     });
     toast("模型配置已保存");
@@ -2448,22 +2483,40 @@ async function openModelSettings() {
     const models = await api(
       `/api/workspaces/${state.selectedWorkspace.id}/admin/models`,
     );
-    $("#model-provider").value = "custom";
-    $("#model-settings-llm-url").value = models.llm_base_url || "";
-    $("#model-settings-llm-name").value = models.llm_model || "";
-    $("#model-settings-embedding-url").value = models.embedding_base_url || "";
-    $("#model-settings-embedding-name").value =
-      models.embedding_model === "本地哈希向量" ? "" : models.embedding_model || "";
+    // 平台模型提示（只根据布尔标志，Key 永不下发）
+    const notice = $("#platform-model-notice");
+    if (notice) {
+      notice.hidden = !models.platform_llm_available;
+      if (models.platform_llm_label) {
+        $("#platform-model-label").textContent =
+          `${models.platform_llm_label}${models.using_platform_llm ? " · 当前使用中" : ""}`;
+      }
+    }
+    const hint = $("#model-settings-hint");
+    if (hint) {
+      hint.textContent = models.platform_llm_available
+        ? "选择服务商后填入 API Key 即可切换到你自己的模型；留空则使用平台默认模型。"
+        : "请填入你自己的 API Key 后使用模型。配置会加密保存在当前工作区。";
+    }
+    // 根据当前模型名反推服务商预设
+    const currentModel = (models.llm_model || "").toLowerCase();
+    let provider = "deepseek";
+    if (currentModel.includes("gpt")) provider = "openai";
+    else if (currentModel.includes("qwen")) provider = "qwen";
+    else if (currentModel.includes("moonshot")) provider = "moonshot";
+    else if (currentModel.includes("deepseek")) provider = "deepseek";
+    $("#model-provider").value = provider;
+    applyModelPreset();
+    if (models.llm_model && !MODEL_PRESETS[provider]) {
+      $("#model-settings-llm-name").value = models.llm_model;
+    }
     $("#model-settings-llm-key").value = "";
-    $("#model-settings-embedding-key").value = "";
     $("#model-settings-llm-key").placeholder = models.has_llm_api_key
-      ? "已保存，留空表示保留"
-      : "输入 API Key";
-    $("#model-settings-embedding-key").placeholder = models.has_embedding_api_key
-      ? "已保存，留空表示保留"
-      : "输入 Embedding API Key";
+      ? "已保存自定义 Key，留空表示保留"
+      : models.platform_llm_available
+        ? "留空使用平台模型；填写则使用你自己的 Key"
+        : "输入 API Key";
     $("#model-settings-clear-llm").checked = false;
-    $("#model-settings-clear-embedding").checked = false;
     $("#model-settings-dialog").showModal();
   } catch (err) {
     toast(err.message, true);
@@ -2489,10 +2542,10 @@ async function saveModelSettings(event) {
         llm_model: $("#model-settings-llm-name").value.trim(),
         llm_api_key: $("#model-settings-llm-key").value || null,
         clear_llm_api_key: $("#model-settings-clear-llm").checked,
-        embedding_base_url: $("#model-settings-embedding-url").value.trim(),
-        embedding_model: $("#model-settings-embedding-name").value.trim(),
-        embedding_api_key: $("#model-settings-embedding-key").value || null,
-        clear_embedding_api_key: $("#model-settings-clear-embedding").checked,
+        embedding_base_url: "",
+        embedding_model: "",
+        embedding_api_key: null,
+        clear_embedding_api_key: false,
       }),
     });
     await refreshWorkspaceModelStatus();
@@ -2927,6 +2980,13 @@ function bindEvents() {
       toast(error.message, true);
     }
   });
+  $("#toggle-chat-expand")?.addEventListener("click", () => toggleChatExpanded(true));
+  $("#qa-float-collapse")?.addEventListener("click", () => toggleChatExpanded(false));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && document.body.classList.contains("chat-expanded")) {
+      toggleChatExpanded(false);
+    }
+  });
   $("#chat-messages").addEventListener("click", (event) => {
     const prompt = event.target.closest(".prompt-suggestions button");
     if (prompt) {
@@ -2936,6 +2996,20 @@ function bindEvents() {
     const button = event.target.closest(".citation-button");
     if (button) {
       openCitation(button);
+      return;
+    }
+    // V1.3：回答正文中的 [S1] 可点击，跳到对应引用原文
+    const inlineCite = event.target.closest("[data-inline-cite]");
+    if (inlineCite) {
+      const num = Number(inlineCite.dataset.inlineCite);
+      const container = inlineCite.closest(".message");
+      const citeButtons = container ? $$(".citation-button", container) : [];
+      const target = citeButtons.find(
+        (b) => b.querySelector(".citation-index")?.textContent.trim() === `S${num}`,
+      );
+      if (target) {
+        openCitation(target);
+      }
       return;
     }
     const noteButton = event.target.closest("[data-note-message-id]");

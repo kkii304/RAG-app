@@ -51,6 +51,9 @@ def effective_settings(
     settings: Settings,
     workspace_id: str,
 ) -> Settings:
+    # V1.3：平台开关关闭时，清空服务端平台 Key，迫使用户自己配置
+    if not settings.platform_llm_enabled:
+        settings = replace(settings, llm_api_key="")
     config = database.get_workspace_model_config(workspace_id)
     if not config:
         return settings

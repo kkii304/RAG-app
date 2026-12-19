@@ -338,8 +338,13 @@
 
         <div id="ask-view" class="panel-view knowledge-qa">
           <div class="section-heading qa-heading">
-            <h2>直接问答</h2>
-            <span>先在下方检索原文，再基于同一知识库生成上下文回答</span>
+            <div class="qa-heading-copy">
+              <h2>直接问答</h2>
+              <span>基于同一知识库生成可核对的上下文回答</span>
+            </div>
+            <button id="toggle-chat-expand" class="button button-secondary qa-expand-btn" type="button" aria-pressed="false">
+              <span class="qa-expand-icon">⤢</span><span class="qa-expand-label">放大对话窗口</span>
+            </button>
           </div>
           <div class="ask-layout">
             <section class="chat-card">
@@ -651,16 +656,7 @@
             <input id="model-llm-key" type="password" placeholder="留空表示保留已有密钥">
           </label>
           <label class="inline-check"><input id="clear-llm-key" type="checkbox"> 清除 LLM 密钥</label>
-          <label>Embedding Base URL
-            <input id="model-embedding-base-url" placeholder="https://api.example.com/v1">
-          </label>
-          <label>Embedding 模型
-            <input id="model-embedding-name" placeholder="embedding-model">
-          </label>
-          <label>Embedding API Key
-            <input id="model-embedding-key" type="password" placeholder="留空表示保留已有密钥">
-          </label>
-          <label class="inline-check"><input id="clear-embedding-key" type="checkbox"> 清除 Embedding 密钥</label>
+          <p class="form-note span-2">Embedding 使用本地模型，无需配置。</p>
           <p id="model-config-error" class="form-error" role="alert" hidden></p>
           <button class="button button-primary" type="submit">保存模型配置</button>
         </form>
@@ -690,40 +686,32 @@
     <form id="model-settings-form" class="modal-card">
       <button class="modal-close" type="button" data-close-dialog="model-settings-dialog" aria-label="关闭">×</button>
       <p class="eyebrow">MODEL CONFIGURATION</p>
-      <h2>配置大模型与检索</h2>
-      <p>配置会保存在当前工作区，API Key 加密存储。个人工作区也可以配置。</p>
+      <h2>配置大模型</h2>
+      <p id="model-settings-hint">选择服务商后填入 API Key 即可；不填则使用平台默认模型。</p>
+      <div id="platform-model-notice" class="platform-model-notice" hidden>
+        <span class="platform-model-dot"></span>
+        <div><strong id="platform-model-label">平台模型已就绪</strong><small>无需配置即可直接使用，填写下方 Key 可切换到你自己的模型</small></div>
+      </div>
       <label>服务商预设
         <select id="model-provider">
-          <option value="custom">自定义 OpenAI-compatible</option>
+          <option value="deepseek">DeepSeek（推荐）</option>
           <option value="openai">OpenAI</option>
-          <option value="deepseek">DeepSeek</option>
           <option value="qwen">通义千问兼容模式</option>
           <option value="moonshot">Moonshot</option>
           <option value="siliconflow">硅基流动</option>
+          <option value="custom">自定义 OpenAI-compatible</option>
         </select>
       </label>
       <div class="model-settings-grid">
-        <label>回答模型 Base URL
-          <input id="model-settings-llm-url" placeholder="https://api.example.com/v1">
+        <label class="span-2">模型名称（自动识别，无需填写）
+          <input id="model-settings-llm-name" placeholder="选择服务商后自动填充" readonly>
         </label>
-        <label>回答模型名称
-          <input id="model-settings-llm-name" placeholder="model-name">
+        <label class="span-2">API Key
+          <input id="model-settings-llm-key" type="password" placeholder="留空使用平台模型；填写则使用你自己的 Key">
         </label>
-        <label class="span-2">回答模型 API Key
-          <input id="model-settings-llm-key" type="password" placeholder="留空表示保留已有密钥">
-        </label>
-        <label class="inline-check span-2"><input id="model-settings-clear-llm" type="checkbox"> 清除已有回答模型密钥</label>
-        <label>Embedding Base URL（可选）
-          <input id="model-settings-embedding-url" placeholder="https://api.example.com/v1">
-        </label>
-        <label>Embedding 模型（可选）
-          <input id="model-settings-embedding-name" placeholder="embedding-model">
-        </label>
-        <label class="span-2">Embedding API Key（可选）
-          <input id="model-settings-embedding-key" type="password" placeholder="留空表示保留已有密钥">
-        </label>
-        <label class="inline-check span-2"><input id="model-settings-clear-embedding" type="checkbox"> 清除已有 Embedding 密钥</label>
+        <label class="inline-check span-2"><input id="model-settings-clear-llm" type="checkbox"> 清除自定义 Key，恢复使用平台模型</label>
       </div>
+      <input id="model-settings-llm-url" type="hidden">
       <p id="model-settings-error" class="form-error" role="alert" hidden></p>
       <div class="model-settings-actions">
         <button id="test-model-settings" class="button button-secondary" type="button">测试连接</button>
@@ -731,6 +719,10 @@
       </div>
     </form>
   </dialog>
+
+  <button id="qa-float-collapse" class="qa-float-collapse" type="button" aria-label="缩小对话窗口">
+    <span class="qa-expand-icon">⤡</span> 缩小对话窗口
+  </button>
 
   <dialog id="note-dialog" class="modal">
     <form id="note-form" class="modal-card">
