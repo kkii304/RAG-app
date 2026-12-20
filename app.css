@@ -728,19 +728,25 @@ body.chat-expanded .qa-float-collapse { display: inline-flex; }
   .nav-badge { animation: none; }
 }
 
-/* ===== 使用指引入口 ===== */
-.auth-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+/* ===== 网站功能导览入口 ===== */
+.auth-story { position: relative; }
+.auth-story .gallery-ring { left: calc(50% + (100vw - 100%) / 2); }
 .guide-link {
   display: inline-flex; align-items: center; gap: 6px;
   text-decoration: none; font-size: 13px; font-weight: 650;
   transition: opacity .16s ease, transform .16s ease;
 }
 .guide-link:hover { opacity: .82; transform: translateY(-1px); }
-.guide-link-hero {
-  color: #25221e; padding-bottom: 3px;
+.auth-story > .guide-link-corner {
+  position: absolute; top: 34px; right: clamp(34px, 5vw, 78px);
+  z-index: 3; color: #25221e; padding-bottom: 3px;
   border-bottom: 1px dashed rgba(37, 34, 30, .55);
 }
-.guide-link-hero span { font-size: 12px; }
+.auth-story > .guide-link-corner span { font-size: 12px; }
+.auth-copy .auth-cta { font-size: 16px; padding: 16px 28px; min-width: 180px; }
+@media (max-width: 640px) {
+  .auth-story > .guide-link-corner { top: 18px; right: 18px; font-size: 12px; }
+}
 .sidebar-guide-link {
   margin: 0 7px 12px; padding: 10px;
   display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 9px;
