@@ -727,3 +727,33 @@ body.chat-expanded .qa-float-collapse { display: inline-flex; }
 @media (prefers-reduced-motion: reduce) {
   .nav-badge { animation: none; }
 }
+
+/* ===== 使用指引入口 ===== */
+.auth-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.guide-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  text-decoration: none; font-size: 13px; font-weight: 650;
+  transition: opacity .16s ease, transform .16s ease;
+}
+.guide-link:hover { opacity: .82; transform: translateY(-1px); }
+.guide-link-hero {
+  color: #25221e; padding-bottom: 3px;
+  border-bottom: 1px dashed rgba(37, 34, 30, .55);
+}
+.guide-link-hero span { font-size: 12px; }
+.sidebar-guide-link {
+  margin: 0 7px 12px; padding: 10px;
+  display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 9px;
+  border: 1px solid rgba(255,255,255,.12); border-radius: 10px;
+  background: rgba(255,255,255,.04); color: rgba(255,255,255,.72);
+  text-decoration: none; transition: background .16s ease, border-color .16s ease, color .16s ease;
+}
+.sidebar-guide-link:hover { color: #fff; background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.3); }
+.sidebar-guide-link .nav-glyph {
+  width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px;
+  background: rgba(255,255,255,.08); font-weight: 800; font-size: 13px;
+}
+.sidebar-guide-link .nav-copy { min-width: 0; }
+.sidebar-guide-link strong { display: block; font-size: 12px; font-weight: 650; }
+.sidebar-guide-link small { display: block; font-size: 10px; color: rgba(255,255,255,.42); margin-top: 2px; }
+.sidebar-guide-link .guide-link-arrow { color: rgba(255,255,255,.45); font-size: 12px; }

@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fefdfc">
   <title>知汇 KnowledgeHub</title>
-  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/static/app.css?v=1.3.1">
-  <link rel="stylesheet" href="/static/steep-theme.css?v=1.3.1">
-  <script src="/static/runtime-config.js?v=1.3.1"></script>
-  <script src="/static/collab.js?v=1.3.1" defer></script>
-  <script src="/static/app.js?v=1.3.1" defer></script>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./app.css?v=1.3.2">
+  <link rel="stylesheet" href="./steep-theme.css?v=1.3.2">
+  <script src="./runtime-config.js?v=1.3.2"></script>
+  <script src="./collab.js?v=1.3.2" defer></script>
+  <script src="./app.js?v=1.3.2" defer></script>
 </head>
 <body>
   <div id="auth-view" class="auth-shell">
     <section class="auth-story">
-      <a class="brand brand-light" href="/" aria-label="知汇首页">
+      <a class="brand brand-light" href="./" aria-label="知汇首页">
         <span class="brand-mark" aria-hidden="true">
           <span></span><span></span><span></span>
         </span>
@@ -44,10 +44,15 @@
           <span>原文引用</span>
           <span>跨端账号</span>
         </div>
-        <a id="experience-button" class="auth-cta" href="#auth-panel">
-          <span>立即体验</span>
-          <span aria-hidden="true">↓</span>
-        </a>
+        <div class="auth-cta-row">
+          <a id="experience-button" class="auth-cta" href="#auth-panel">
+            <span>立即体验</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+          <a class="guide-link guide-link-hero" href="./user-guide.html" target="_blank" rel="noopener">
+            使用指引 <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
       <div class="knowledge-preview" aria-hidden="true">
         <div class="preview-orbit orbit-a"></div>
@@ -121,7 +126,7 @@
 
   <div id="app-view" class="app-shell" hidden>
     <aside class="sidebar">
-      <a class="brand" href="/" aria-label="知汇首页">
+      <a class="brand" href="./" aria-label="知汇首页">
         <span class="brand-mark" aria-hidden="true">
           <span></span><span></span><span></span>
         </span>
@@ -175,6 +180,14 @@
         </div>
       </nav>
       <div class="sidebar-spacer"></div>
+      <a class="sidebar-guide-link" href="./user-guide.html" target="_blank" rel="noopener" aria-label="打开使用指引">
+        <span class="nav-glyph" aria-hidden="true">?</span>
+        <span class="nav-copy">
+          <strong>使用指引</strong>
+          <small>图文手册与常见问题</small>
+        </span>
+        <span class="guide-link-arrow" aria-hidden="true">↗</span>
+      </a>
       <div class="user-card">
         <span id="user-avatar" class="avatar">U</span>
         <div>
@@ -189,7 +202,7 @@
 
     <main class="workspace">
       <header class="mobile-header">
-        <a class="brand" href="/">
+        <a class="brand" href="./">
           <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
           <span>知汇</span>
         </a>

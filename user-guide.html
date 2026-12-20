@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>使用指引 · 知汇 KnowledgeHub</title>
+  <style>
+    :root { --navy:#14233f; --muted:#667085; --line:#e5e9f0; --teal:#0b8f82; --bg:#f7f8fb; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--navy); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; line-height:1.75; }
+    .guide-top { background:linear-gradient(135deg,#11233e,#1c3f5d); color:#fff; padding:26px 20px 30px; }
+    .guide-top-inner { max-width:920px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .guide-top h1 { margin:0; font-size:24px; letter-spacing:-.02em; }
+    .guide-top p { margin:6px 0 0; color:rgba(255,255,255,.7); font-size:13px; }
+    .guide-back { color:#fff; text-decoration:none; border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:7px 14px; font-size:12px; white-space:nowrap; }
+    .guide-back:hover { background:rgba(255,255,255,.12); }
+    .guide-card { max-width:920px; margin:-14px auto 40px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:34px 42px 46px; box-shadow:0 18px 50px rgba(20,35,63,.08); }
+    h1,h2,h3 { line-height:1.35; letter-spacing:-.01em; }
+    h1 { font-size:30px; margin:0 0 18px; }
+    h2 { font-size:22px; margin:38px 0 14px; padding-bottom:9px; border-bottom:1px solid var(--line); }
+    h3 { font-size:17px; margin:26px 0 8px; color:#234a6b; }
+    p { margin:10px 0; font-size:14px; }
+    ul { padding-left:22px; margin:10px 0; }
+    li { margin:5px 0; font-size:14px; }
+    a { color:var(--teal); }
+    code { background:#f1f5f9; border-radius:5px; padding:1px 6px; font-size:12px; }
+    blockquote { margin:16px 0; padding:12px 16px; border-left:3px solid var(--teal); background:#f2faf8; color:#345; border-radius:0 8px 8px 0; font-size:13px; }
+    hr { border:0; border-top:1px solid var(--line); margin:32px 0; }
+    .guide-shot { margin:18px 0 22px; }
+    .guide-shot img { display:block; width:100%; border:1px solid var(--line); border-radius:12px; box-shadow:0 8px 24px rgba(20,35,63,.07); background:#fff; }
+    .guide-shot figcaption { margin-top:8px; text-align:center; color:var(--muted); font-size:12px; }
+    @media (max-width:700px) { .guide-card { margin:0 12px 24px; padding:24px 18px 32px; } .guide-top-inner { align-items:flex-start; flex-direction:column; } }
+  </style>
+</head>
+<body>
+  <header class="guide-top">
+    <div class="guide-top-inner">
+      <div>
+        <h1>知汇 KnowledgeHub · 使用指引</h1>
+        <p>文字说明 + 真实界面截图，跟着做一遍就能上手</p>
+      </div>
+      <a class="guide-back" href="./">← 返回知汇</a>
+    </div>
+  </header>
+  <main class="guide-card">
+<h1 id="知汇-knowledgehub-使用指引">知汇 KnowledgeHub 使用指引</h1>
+<blockquote>欢迎使用知汇！这份手册用「文字说明 + 真实界面截图」带你走完最常用的功能。跟着做一遍，你就能上手检索问答、团队知识库、协作编辑和评论。</blockquote>
+<p>&gt;</p>
+<blockquote>截图均来自当前线上版本（V1.3），与实际界面一致。</blockquote>
+<hr>
+<h2 id="目录">目录</h2>
+<ul>
+<li><a href="#一快速开始3-分钟跑通第一次问答">一、快速开始：3 分钟跑通第一次问答</a></li>
+<li><a href="#二检索问答让每一条回答都可核对">二、检索问答：让每一条回答都可核对</a></li>
+<li><a href="#三团队知识库与他人共享资料">三、团队知识库：与他人共享资料</a></li>
+<li><a href="#四协作知识卡多人共同编辑">四、协作知识卡：多人共同编辑</a></li>
+<li><a href="#五评论围绕知识卡讨论">五、评论：围绕知识卡讨论</a></li>
+<li><a href="#六模型配置用自己的-key-或直接用平台模型">六、模型配置：用自己的 Key 或直接用平台模型</a></li>
+<li><a href="#七常见问题">七、常见问题</a></li>
+</ul>
+<hr>
+<h2 id="一快速开始3-分钟跑通第一次问答">一、快速开始：3 分钟跑通第一次问答</h2>
+<h3 id="1.-进入网站并注册">1. 进入网站并注册</h3>
+<p>打开网站首页，左侧是产品介绍，右侧是登录卡片。点击 <strong>注册</strong>，填写邮箱和密码，点击「创建账号与默认知识库」。系统会自动为你创建一个个人工作区和一个名叫「我的知识库」的默认知识库。</p>
+<figure class="guide-shot"><img src="guide-screenshots/00_home.png" alt="首页与登录" loading="lazy"><figcaption>首页与登录</figcaption></figure>
+<blockquote>注册成功后无需额外配置——平台模型默认可用，你可以直接提问（见第六章）。</blockquote>
+<h3 id="2.-认识主界面">2. 认识主界面</h3>
+<p>进入后你会看到三部分（如下图）：</p>
+<ul>
+<li><strong>左侧导航</strong>：工作区、知识库、主题知识卡、我的笔记、模型配置，以及最下方的个人账号。</li>
+<li><strong>上方资料区</strong>：上传资料、查看已上传的文档。</li>
+<li><strong>下方「直接问答」区</strong>：输入问题、查看回答，右侧是「最近会话」。</li>
+</ul>
+<figure class="guide-shot"><img src="guide-screenshots/01_main_empty.png" alt="主界面" loading="lazy"><figcaption>主界面</figcaption></figure>
+<h3 id="3.-上传第一份资料">3. 上传第一份资料</h3>
+<p>点击右上角「上传资料」，或直接把文件拖进资料区。支持 PDF、Word、PPT、Excel、CSV、TXT、Markdown、图片和压缩包，单文件上限 50 MB。</p>
+<p>上传后系统会<strong>自动解析、OCR、切片和建立索引</strong>，你会在文档右侧看到「可检索」状态——这表示它已经可以被提问了。</p>
+<figure class="guide-shot"><img src="guide-screenshots/02_after_upload.png" alt="上传资料后可检索" loading="lazy"><figcaption>上传资料后可检索</figcaption></figure>
+<blockquote>处理是后台异步的，上传后不用干等，可以去做别的事。</blockquote>
+<hr>
+<h2 id="二检索问答让每一条回答都可核对">二、检索问答：让每一条回答都可核对</h2>
+<h3 id="1.-如何提问">1. 如何提问</h3>
+<p>在「直接问答」区的输入框里输入问题，按回车或点「提问」。系统会在你当前选中的知识库里检索证据，再基于证据生成回答。</p>
+<p>建议问<strong>具体、可概括</strong>的问题，例如「产品发布的流程分为哪几个阶段？各阶段分别做什么？」，比笼统地问「这个文档讲了什么」效果更好。</p>
+<figure class="guide-shot"><img src="guide-screenshots/03_answer.png" alt="提问与回答" loading="lazy"><figcaption>提问与回答</figcaption></figure>
+<h3 id="2.-读懂回答">2. 读懂回答</h3>
+<p>回答有几个关键部分，看懂它们能帮你判断答案是否可信：</p>
+<ul>
+<li><strong>标题行</strong>：例如「回答 · deepseek-chat」，说明这是模型基于证据生成的回答。</li>
+<li><strong>中文分级排版</strong>：用「一、二、」「1. 2. 3.」组织，便于阅读。</li>
+<li><strong>红色引用标记 <code>[S1]</code></strong>：出现在关键结论后面，<strong>可以点击</strong>（见下一步）。</li>
+<li><strong>「基于 N 处原文」</strong>：告诉你这条回答依据了多少处原文。</li>
+<li><strong>回答下方的按钮</strong>：保存到我的笔记、👍 有帮助、👎 有问题。</li>
+</ul>
+<h3 id="3.-点击引用查看原文">3. 点击引用，查看原文</h3>
+<p>回答正文里的 <code>[S1]</code>、底部汇总里的引用标记<strong>都可以点击</strong>。点击后会弹出「来源证据」窗口，显示该引用对应的原文片段和所在位置（文件 / 章节 / 页码），你可以据此核对模型有没有答对。</p>
+<figure class="guide-shot"><img src="guide-screenshots/04_citation_dialog.png" alt="引用原文弹窗" loading="lazy"><figcaption>引用原文弹窗</figcaption></figure>
+<blockquote>也就是说，你既能在阅读回答的过程中随时点 <code>[S1]</code> 跳到原文，也能在回答末尾的引用汇总里统一查看——两处都能索引。</blockquote>
+<h3 id="4.-放大对话窗口">4. 放大对话窗口</h3>
+<p>回答框右上角有一个「放大对话窗口」按钮。点击后对话区会平滑铺满整个屏幕，适合长时间阅读或投屏演示；右上角会出现「缩小对话窗口」按钮，点击或按 <code>Esc</code> 即可还原。</p>
+<figure class="guide-shot"><img src="guide-screenshots/06_expanded.png" alt="放大对话窗口" loading="lazy"><figcaption>放大对话窗口</figcaption></figure>
+<h3 id="5.-反馈告诉系统哪里没答好">5. 反馈：告诉系统哪里没答好</h3>
+<p>如果回答有问题，点「👎 有问题」，会弹出反馈窗口。勾选问题类型（答非所问 / 漏要点 / 误拒答 / 无依据臆测 / 引用错 / 其他），可以补充文字说明，再点「提交反馈」。</p>
+<figure class="guide-shot"><img src="guide-screenshots/05_feedback.png" alt="反馈弹窗" loading="lazy"><figcaption>反馈弹窗</figcaption></figure>
+<blockquote>你的反馈会自动进入系统的 badcase 队列，帮助产品团队定位问题、回归修复。觉得回答好的话，点「👍 有帮助」即可。</blockquote>
+<hr>
+<h2 id="三团队知识库与他人共享资料">三、团队知识库：与他人共享资料</h2>
+<p>个人工作区只属于你。要和朋友或同事共享资料，需要创建<strong>团队工作区</strong>。</p>
+<h3 id="1.-创建团队工作区">1. 创建团队工作区</h3>
+<p>点击左侧「工作区」导航，在工作区页右上角点「创建团队工作区」，填写团队名称（例如「产品研发团队」），点「创建团队空间」。</p>
+<figure class="guide-shot"><img src="guide-screenshots/07_workspaces.png" alt="工作区页面" loading="lazy"><figcaption>工作区页面</figcaption></figure>
+<p>创建成功后，系统会自动切换到这个团队，左侧导航会出现「团队」分组。团队里自带一个「团队知识库」，上传的资料由团队成员共享。</p>
+<figure class="guide-shot"><img src="guide-screenshots/08_team_created.png" alt="进入团队知识库" loading="lazy"><figcaption>进入团队知识库</figcaption></figure>
+<h3 id="2.-邀请成员">2. 邀请成员</h3>
+<p>在团队知识库页面，点击右上角「团队成员」，弹出「团队成员与权限」窗口。填入成员邮箱、选择角色（编辑者 / 只读成员 / 管理员），点击「邀请成员」。</p>
+<figure class="guide-shot"><img src="guide-screenshots/10_members.png" alt="团队成员与邀请" loading="lazy"><figcaption>团队成员与邀请</figcaption></figure>
+<p>角色说明：</p>
+<ul>
+<li><strong>管理员</strong>：可管理成员、配置模型、查看审计。</li>
+<li><strong>编辑者</strong>：可上传资料、编辑协作知识卡。</li>
+<li><strong>只读成员</strong>：只能查看和提问，不能编辑。</li>
+</ul>
+<h3 id="3.-查看邀请状态与红点">3. 查看邀请状态与红点</h3>
+<p>回到「工作区」页，下方有两个区块：<strong>收到的邀请</strong>（别人邀请你加入的团队）和<strong>我发出的邀请</strong>（你邀请别人，可查看对方是否接受、或撤销邀请）。</p>
+<figure class="guide-shot"><img src="guide-screenshots/11_sent_invite.png" alt="我发出的邀请" loading="lazy"><figcaption>我发出的邀请</figcaption></figure>
+<blockquote>当你收到新邀请、或你发出的邀请被对方接受时，左侧「工作区」导航上会出现<strong>红点</strong>提示；点进工作区页查看后，红点自动消除。</blockquote>
+<hr>
+<h2 id="四协作知识卡多人共同编辑">四、协作知识卡：多人共同编辑</h2>
+<p>团队知识库里可以创建「协作知识卡」，多人实时共同编辑，适合记录讨论结论、项目进展和带引用的知识整理。</p>
+<h3 id="1.-进入协作视图">1. 进入协作视图</h3>
+<p>在团队知识库页面，点击上方的「协作」标签，进入协作视图。界面分为三栏：</p>
+<ul>
+<li><strong>左栏</strong>：知识卡列表（点「＋」新建）。</li>
+<li><strong>中栏</strong>：知识卡编辑区，标题旁显示「已同步 / 未连接」和在线人数。</li>
+<li><strong>右栏</strong>：知识资料 / 版本提交 / 评论 三个标签页。</li>
+</ul>
+<figure class="guide-shot"><img src="guide-screenshots/12_collab_empty.png" alt="协作视图" loading="lazy"><figcaption>协作视图</figcaption></figure>
+<h3 id="2.-新建并编辑知识卡">2. 新建并编辑知识卡</h3>
+<p>点击左栏的「＋」，输入标题（例如「产品发布方案讨论」），点「创建知识卡」。然后在中栏编辑区直接输入内容——内容会实时同步给在线的协作者。</p>
+<figure class="guide-shot"><img src="guide-screenshots/14_collab_content.png" alt="协作编辑" loading="lazy"><figcaption>协作编辑</figcaption></figure>
+<h3 id="3.-把资料导入编辑器">3. 把资料导入编辑器</h3>
+<p>在右栏「知识资料」标签页，会列出当前知识库里的资料。点击资料旁的「导入」，即可把资料或主题知识卡带入编辑器，作为讨论的素材。</p>
+<blockquote>小提示：在线状态显示在知识卡标题右侧；内容会自动保存并同步，标题下方会显示「已同步」。</blockquote>
+<hr>
+<h2 id="五评论围绕知识卡讨论">五、评论：围绕知识卡讨论</h2>
+<h3 id="1.-发表评论">1. 发表评论</h3>
+<p>在协作视图右栏切换到「评论」标签页，在输入框写下你的意见，点击「发表评论」。</p>
+<figure class="guide-shot"><img src="guide-screenshots/15_comments.png" alt="评论" loading="lazy"><figcaption>评论</figcaption></figure>
+<h3 id="2.-评论管理">2. 评论管理</h3>
+<p>每条评论会显示作者和时间。你可以对自己的评论进行<strong>回复、编辑、删除</strong>；团队成员可以围绕同一张知识卡展开讨论，所有评论按时间展示。</p>
+<blockquote>版本管理：右栏的「版本提交」标签页可以保存命名版本，并在需要时恢复——适合在重大修改前留一个快照。</blockquote>
+<hr>
+<h2 id="六模型配置用自己的-key-或直接用平台模型">六、模型配置：用自己的 Key 或直接用平台模型</h2>
+<h3 id="1.-直接用平台模型默认">1. 直接用平台模型（默认）</h3>
+<p>平台模型默认可用，左侧导航下方会显示「平台模型已就绪」。这种情况下你<strong>无需任何配置</strong>，注册后即可直接提问。</p>
+<h3 id="2.-配置自己的模型">2. 配置自己的模型</h3>
+<p>如需使用自己的 API Key，点击左侧「模型配置」。选择服务商预设（DeepSeek / OpenAI / 通义千问等），系统会自动带出模型名和接口地址，你只需填入自己的 API Key 并保存。</p>
+<figure class="guide-shot"><img src="guide-screenshots/16_model_settings.png" alt="模型配置" loading="lazy"><figcaption>模型配置</figcaption></figure>
+<blockquote>你的 Key 会加密存储，接口只返回「是否已配置」而不返回明文，随时可以清除；清除后若平台模型开启则回落到平台模型，否则需要重新填写。模型配置按工作区生效，个人与团队互不影响。</blockquote>
+<hr>
+<h2 id="七常见问题">七、常见问题</h2>
+<p><strong>Q：上传的资料多久能检索？</strong> A：一般几十秒内。文档状态显示「可检索」即可提问；如果显示「处理失败」，可以点重试。</p>
+<p><strong>Q：回答里没有引用正常吗？</strong> A：如果没有检索到足够依据，系统会说明「知识源无法回答」或给出本地检索摘录，不会强行编造。建议你换一种更具体的问法，或确认资料已上传成功。</p>
+<p><strong>Q：个人工作区能邀请别人吗？</strong> A：不能。邀请成员需要先创建团队工作区（见第三章）。</p>
+<p><strong>Q：为什么有些功能按钮是灰的？</strong> A：部分功能需要相应角色。例如团队管理、成员邀请仅所有者/管理员可用；只读成员不能编辑协作知识卡。</p>
+<p><strong>Q：我的资料会被拿去训练模型吗？</strong> A：不会。资料仅用于你自己的知识库检索；Embedding 在本地计算，不外送向量接口。</p>
+<hr>
+<p><em>文档版本：V1.0 · 对应产品版本 V1.3 · 截图取自线上真实界面</em></p>
+  </main>
+</body>
+</html>
