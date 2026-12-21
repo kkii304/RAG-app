@@ -3194,9 +3194,8 @@ textarea {
   align-items: start;
   gap: 18px;
 }
-/* 奇数卡轻微上浮、偶数卡下沉，形成错落；动效仍在 cardSettle */
-.topic-grid .topic-card:nth-child(odd) { transform: translateY(0); }
-.topic-grid .topic-card:nth-child(even) { transform: translateY(14px); }
+/* 主题卡统一高度对齐（移除原奇偶错落，避免与卡片上浮冲突）；
+   卡片上浮/阴影由末尾 CARD ELEVATION 覆盖层统一处理。 */
 .topic-grid .topic-card {
   border-radius: var(--radius-lg);
   min-height: 150px;
@@ -3416,4 +3415,78 @@ textarea {
 .library-panel .document-row,
 .chat-card .message.user div {
   background: rgba(255, 255, 255, 0.72);
+}
+
+/* ================================================================== *
+ *  CARD ELEVATION · 卡片静态轻微上浮 + 更立体阴影（更突出）
+ *  静态抬起 2px、hover 抬起 5px；只动 transform/box-shadow，保留底色/圆角/动效。
+ * ================================================================== */
+:root {
+  --elev-float: 0 10px 26px rgba(89, 75, 68, 0.13),
+    0 3px 8px rgba(89, 75, 68, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --elev-float-hover: 0 20px 44px rgba(89, 75, 68, 0.2),
+    0 6px 14px rgba(89, 75, 68, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+/* 主要卡片容器：静态上浮 2px + 立体阴影 */
+.workspace-directory .directory-panel,
+.invite-center .invite-panel,
+.upload-panel,
+.library-panel,
+.ask-layout .chat-card,
+.ask-layout .recent-session-card,
+.topic-card,
+.note-card,
+.collab-list-card,
+.collab-editor-card,
+.collab-side-card,
+.workspace-card {
+  transform: translateY(-2px);
+  box-shadow: var(--elev-float);
+  transition:
+    transform var(--dur-ui) var(--ease-out),
+    box-shadow var(--dur-ui) var(--ease-out),
+    background var(--dur-ui) var(--ease-out);
+}
+
+/* hover 再抬升一档，形成明确的"可交互"反馈 */
+@media (hover: hover) and (pointer: fine) {
+  .workspace-directory .directory-panel:hover,
+  .invite-center .invite-panel:hover,
+  .upload-panel:hover,
+  .library-panel:hover,
+  .ask-layout .chat-card:hover,
+  .ask-layout .recent-session-card:hover,
+  .topic-card:hover,
+  .note-card:hover,
+  .collab-list-card:hover,
+  .collab-editor-card:hover,
+  .collab-side-card:hover,
+  .workspace-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--elev-float-hover);
+  }
+}
+
+/* 注意：cardSettle/heroRise 入场动画同样改 transform，动画结束后由
+   animation-fill-mode:both 保持终态；此处静态 transform 作为兜底，
+   动画期间以 keyframes 为准，不冲突。 */
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-directory .directory-panel,
+  .invite-center .invite-panel,
+  .upload-panel,
+  .library-panel,
+  .ask-layout .chat-card,
+  .ask-layout .recent-session-card,
+  .topic-card,
+  .note-card,
+  .collab-list-card,
+  .collab-editor-card,
+  .collab-side-card,
+  .workspace-card {
+    transform: none;
+  }
 }
