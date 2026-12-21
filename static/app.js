@@ -1990,7 +1990,7 @@ function addUserMessage(text) {
   const messages = $("#chat-messages");
   messages.insertAdjacentHTML(
     "beforeend",
-    `<div class="message user"><div>${escapeHtml(text).replaceAll("\n", "<br>")}</div></div>`,
+    `<div class="message user is-new"><div>${escapeHtml(text).replaceAll("\n", "<br>")}</div></div>`,
   );
   messages.scrollTop = messages.scrollHeight;
 }
@@ -2017,7 +2017,7 @@ function addStreamingMessage() {
   const messages = $("#chat-messages");
   messages.insertAdjacentHTML(
     "beforeend",
-    `<div class="message assistant" id="streaming-message">
+    `<div class="message assistant is-new" id="streaming-message">
       <div class="message-label">知汇正在检索</div>
       <div class="retrieval-results"></div>
       <div class="answer-layer-title" hidden>模型补充回答</div>
