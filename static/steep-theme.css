@@ -3342,3 +3342,78 @@ textarea {
     transform: rotate(-2deg) !important;
   }
 }
+
+/* ================================================================== *
+ *  CARD TINTS · 卡片浅色底色（与背景渐变搭配的有色玻璃）
+ *  低饱和半透明，叠加在 backdrop-filter 之上；保持圆角/阴影/动效。
+ * ================================================================== */
+
+/* 工作区目录：个人=暖 cream，团队=天蓝 */
+.workspace-directory .directory-panel:nth-child(1) {
+  background: linear-gradient(150deg, rgba(255, 246, 240, 0.82), rgba(255, 253, 252, 0.55));
+}
+.workspace-directory .directory-panel:nth-child(2) {
+  background: linear-gradient(150deg, rgba(220, 234, 255, 0.7), rgba(255, 253, 252, 0.55));
+}
+
+/* 邀请中心：收到=薄荷绿，发出=淡赭粉 */
+.invite-center .invite-panel:nth-child(1) {
+  background: linear-gradient(150deg, rgba(240, 246, 223, 0.78), rgba(255, 253, 252, 0.55));
+}
+.invite-center .invite-panel:nth-child(2) {
+  background: linear-gradient(150deg, rgba(255, 235, 228, 0.72), rgba(255, 253, 252, 0.55));
+}
+
+/* 工作区两栏：上传=天蓝，资料=薄荷绿 */
+.documents-grid .upload-panel {
+  background: linear-gradient(155deg, rgba(220, 234, 255, 0.62), rgba(255, 253, 252, 0.62));
+}
+.documents-grid .library-panel {
+  background: linear-gradient(155deg, rgba(240, 246, 223, 0.62), rgba(255, 253, 252, 0.62));
+}
+
+/* 问答区：对话卡=暖 cream，会话卡=淡天蓝 */
+.ask-layout .chat-card {
+  background: linear-gradient(160deg, rgba(255, 246, 240, 0.66), rgba(255, 253, 252, 0.66));
+}
+.ask-layout .recent-session-card {
+  background: linear-gradient(160deg, rgba(220, 234, 255, 0.6), rgba(255, 253, 252, 0.66));
+}
+
+/* 主题卡：三色轮换（赭粉 / 天蓝 / 薄荷） */
+.topic-grid .topic-card:nth-child(3n + 1) {
+  background: linear-gradient(150deg, rgba(255, 235, 228, 0.7), rgba(255, 253, 252, 0.7));
+}
+.topic-grid .topic-card:nth-child(3n + 2) {
+  background: linear-gradient(150deg, rgba(220, 234, 255, 0.66), rgba(255, 253, 252, 0.7));
+}
+.topic-grid .topic-card:nth-child(3n) {
+  background: linear-gradient(150deg, rgba(240, 246, 223, 0.7), rgba(255, 253, 252, 0.7));
+}
+
+/* 笔记卡：三色轮换 */
+.note-card:nth-child(3n + 1) {
+  background: linear-gradient(150deg, rgba(240, 246, 223, 0.68), rgba(255, 253, 252, 0.7));
+}
+.note-card:nth-child(3n + 2) {
+  background: linear-gradient(150deg, rgba(255, 235, 228, 0.66), rgba(255, 253, 252, 0.7));
+}
+.note-card:nth-child(3n) {
+  background: linear-gradient(150deg, rgba(220, 234, 255, 0.66), rgba(255, 253, 252, 0.7));
+}
+
+/* 模型页与工作区管理页的通用面板：轻微色调区分 */
+.glass-grid .directory-panel,
+.invite-center .invite-panel,
+.documents-grid .glass-panel,
+.ask-layout .chat-card,
+.ask-layout .recent-session-card {
+  border-color: rgba(255, 255, 255, 0.9);
+}
+/* 卡片内部子元素保持白底，确保文字对比度与可读性 */
+.directory-panel .workspace-card,
+.invite-panel .invite-row,
+.library-panel .document-row,
+.chat-card .message.user div {
+  background: rgba(255, 255, 255, 0.72);
+}
