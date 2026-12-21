@@ -3048,3 +3048,337 @@ textarea {
     animation: none !important;
   }
 }
+
+/* ================================================================== *
+ *  DIRECTION C · 不对称混搭（去 AI 感 / ins 风 / 元素丰富）
+ *  原则：叠加不推翻——保留全部动效 token、圆角、入场动画、按压反馈。
+ *  只改构图与装饰，不动任何 JS 逻辑与既有 class。
+ * ================================================================== */
+
+/* ---------- C1. 首屏非对称双栏（≥1101px，移动端保持原样） ---------- */
+@media (min-width: 1101px) {
+  .auth-story {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-areas: "copy preview";
+    align-items: center;
+    text-align: left;
+    column-gap: 32px;
+    padding: 96px 5vw 70px;
+  }
+  .auth-copy {
+    grid-area: copy;
+    text-align: left;
+    width: 100%;
+    max-width: 620px;
+    margin: 0;
+  }
+  .auth-copy h1 {
+    margin-inline: 0;
+    max-width: 620px;
+    font-size: clamp(46px, 4.6vw, 72px);
+    letter-spacing: -0.055em;
+  }
+  .auth-lead { margin-inline: 0; max-width: 34ch; }
+  .feature-row { justify-content: flex-start; }
+  .auth-footnote { text-align: left; }
+
+  /* 启用错落浮层卡片 */
+  .knowledge-preview {
+    grid-area: preview;
+    display: block;
+    min-height: 440px;
+    margin: 0;
+  }
+  .preview-orbit { display: none; } /* 用错落卡片替代同心圆 */
+
+  /* 主卡片：放大 + 轻微旋转，成为记忆点 */
+  .preview-main {
+    right: 8%;
+    top: 8%;
+    width: min(400px, 92%);
+    padding: 26px;
+    transform: rotate(-4deg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--elev-3);
+    animation:
+      heroRise 620ms var(--ease-out) 320ms both,
+      previewFloatA 7s var(--ease-in-out) 1s infinite;
+  }
+  /* 浮层小卡片：反向旋转、错开位置，制造错落感 */
+  .preview-float {
+    right: 0%;
+    bottom: 14%;
+    padding: 16px 20px;
+    transform: rotate(5deg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--elev-3);
+    animation:
+      heroRise 620ms var(--ease-out) 440ms both,
+      previewFloatB 6s var(--ease-in-out) 1.2s infinite;
+  }
+  /* 装饰：第三张更小的卡片，丰富层次 */
+  .knowledge-preview::after {
+    content: "3 条引用 · 可追溯";
+    position: absolute;
+    left: 6%;
+    top: 20%;
+    padding: 10px 16px;
+    border-radius: var(--radius-pill);
+    background: var(--color-sky-wash);
+    color: var(--color-cobalt-link);
+    font-size: 12px;
+    font-weight: 600;
+    transform: rotate(-8deg);
+    box-shadow: var(--elev-2);
+    animation: heroRise 620ms var(--ease-out) 560ms both;
+  }
+  .preview-line { border-radius: var(--radius-pill); }
+  .preview-answer {
+    border-radius: var(--radius-md);
+    border: 0;
+    padding: 14px 16px;
+  }
+  .status-dot { border-radius: 50%; }
+}
+
+/* 浮层卡片的缓慢呼吸（错落旋转的延续，不用 bounce） */
+@keyframes previewFloatA {
+  0%, 100% { transform: rotate(-4deg) translateY(0); }
+  50% { transform: rotate(-3deg) translateY(-8px); }
+}
+@keyframes previewFloatB {
+  0%, 100% { transform: rotate(5deg) translateY(0); }
+  50% { transform: rotate(6deg) translateY(7px); }
+}
+
+/* ---------- C2. 首屏 eyebrow 去 AI 感：加彩色圆点徽章 ---------- */
+.auth-copy .eyebrow,
+.section-page-head .eyebrow,
+.workspace-header .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.auth-copy .eyebrow::before,
+.section-page-head .eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-deep-ember);
+  box-shadow: 0 0 0 4px rgba(227, 68, 50, 0.12);
+}
+
+/* ---------- C3. 标题重点词强调：给"知识"上色（frontend-design 允许的单点 bold） ---------- */
+.auth-copy h1 em,
+.auth-copy h1 .accent {
+  font-style: normal;
+  color: var(--color-deep-ember);
+}
+
+/* ---------- C4. 工作区目录错落化（保留圆角/阴影/动效） ---------- */
+.glass-grid.workspace-directory {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: start;
+  gap: 20px;
+}
+/* 第二个面板下沉，制造错落节奏 */
+.glass-grid.workspace-directory .directory-panel:nth-child(2) {
+  margin-top: 28px;
+}
+/* 面板标题区：eyebrow 改为 numbered 徽章感，去 AI 大写套路 */
+.directory-panel .eyebrow,
+.invite-panel .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--color-pencil);
+}
+.directory-panel .eyebrow::before,
+.invite-panel .eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--color-deep-ember);
+  transform: rotate(45deg);
+}
+/* 团队面板用不同色徽章区分（彩色元素，非纯灰） */
+.directory-panel:nth-child(2) .eyebrow::before {
+  background: var(--color-cobalt-link);
+}
+.invite-center .invite-panel:nth-child(2) .eyebrow::before {
+  background: var(--color-forest);
+}
+
+/* 工作区卡片：首张更大更突出，保留圆角 elev 与按压反馈 */
+.workspace-card-list .workspace-card:first-child {
+  padding: 16px;
+  min-height: 76px;
+  background: linear-gradient(100deg, rgba(227, 68, 50, 0.05), rgba(255, 255, 255, 0.6));
+}
+.workspace-card-icon { border-radius: 10px; }
+/* 激活卡片的图标徽章强调 */
+.workspace-card.is-active .workspace-card-icon {
+  background: var(--color-deep-ember);
+  color: var(--color-paper);
+}
+
+/* ---------- C5. 主题卡 Masonry 式错落（保留圆角/阴影/入场） ---------- */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  align-items: start;
+  gap: 18px;
+}
+/* 奇数卡轻微上浮、偶数卡下沉，形成错落；动效仍在 cardSettle */
+.topic-grid .topic-card:nth-child(odd) { transform: translateY(0); }
+.topic-grid .topic-card:nth-child(even) { transform: translateY(14px); }
+.topic-grid .topic-card {
+  border-radius: var(--radius-lg);
+  min-height: 150px;
+}
+/* 主题卡顶部加装饰色条（丰富元素，去单调） */
+.topic-card::before {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--color-deep-ember);
+  margin-bottom: 12px;
+}
+.topic-card:nth-child(3n + 2)::before { background: var(--color-cobalt-link); }
+.topic-card:nth-child(3n)::before { background: var(--color-forest); }
+
+/* ---------- C6. 统计条：彩色数字徽章（丰富元素） ---------- */
+.stat-strip > div {
+  position: relative;
+  padding-left: 14px;
+}
+.stat-strip > div::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+  background: var(--color-deep-ember);
+}
+.stat-strip > div:nth-child(2)::before { background: var(--color-cobalt-link); }
+.stat-strip > div:nth-child(3)::before { background: var(--color-forest); }
+.stat-strip > div:nth-child(4)::before { background: var(--color-teal-dusk); }
+
+/* ---------- C7. 侧栏导航图标：彩色徽章化（丰富元素 + 去单调） ---------- */
+.nav-section-button .nav-glyph {
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.6);
+  transition:
+    background var(--dur-ui) var(--ease-out),
+    transform var(--dur-ui) var(--ease-out);
+}
+/* 每个导航项不同色调，像 App 图标 */
+.nav-section-button[data-main-section="workspaces"] .nav-glyph { color: var(--color-deep-ember); }
+.nav-section-button[data-main-section="knowledge"] .nav-glyph { color: var(--color-cobalt-link); }
+.nav-section-button[data-main-section="topics"] .nav-glyph { color: var(--color-forest); }
+.nav-section-button[data-main-section="notes"] .nav-glyph { color: var(--color-teal-dusk); }
+.nav-section-button[data-main-section="models"] .nav-glyph { color: var(--color-pencil); }
+/* 激活时图标徽章填充颜色 */
+.nav-section-button.is-active .nav-glyph {
+  background: var(--color-deep-ember);
+  color: var(--color-paper);
+  transform: scale(1.06);
+}
+.nav-section-button.is-active[data-main-section="knowledge"] .nav-glyph { background: var(--color-cobalt-link); }
+.nav-section-button.is-active[data-main-section="topics"] .nav-glyph { background: var(--color-forest); }
+.nav-section-button.is-active[data-main-section="notes"] .nav-glyph { background: var(--color-teal-dusk); }
+
+/* ---------- C8. 页面标题装饰：标题左侧彩色竖条 + 编号感 ---------- */
+.section-page-head h1,
+.workspace-header h1 {
+  position: relative;
+  padding-left: 16px;
+}
+.section-page-head h1::before,
+.workspace-header h1::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.12em;
+  bottom: 0.12em;
+  width: 5px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, var(--color-deep-ember), var(--color-ember-red));
+}
+
+/* ---------- C9. 收敛"卡片套卡片"：主题页大容器弱化 ---------- */
+.topic-page-panel {
+  background: linear-gradient(135deg, rgba(255, 246, 240, 0.4), rgba(255, 255, 255, 0.5));
+  border-style: dashed;
+  border-color: rgba(215, 214, 212, 0.8);
+}
+
+/* ---------- C10. 笔记卡丰富度：左侧彩色条 + 悬浮强调 ---------- */
+.note-card {
+  position: relative;
+  overflow: hidden;
+}
+.note-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--color-cobalt-link);
+}
+.note-card:nth-child(3n + 2)::before { background: var(--color-forest); }
+.note-card:nth-child(3n)::before { background: var(--color-deep-ember); }
+
+/* ---------- C11. 空状态：装饰性图标徽章（丰富元素，去空洞感） ---------- */
+.empty-mark,
+.chat-empty .ask-glyph {
+  position: relative;
+  border-radius: 18px;
+  box-shadow: 0 0 0 8px rgba(227, 68, 50, 0.06), 0 0 0 16px rgba(227, 68, 50, 0.03);
+}
+
+/* ---------- C12. 主按钮：渐变 + 光晕，去纯黑生硬感 ---------- */
+.button-primary,
+.auth-cta {
+  background: linear-gradient(120deg, var(--color-ink), var(--color-charcoal));
+  box-shadow: 0 8px 20px rgba(37, 34, 30, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.button-primary:hover,
+.auth-cta:hover {
+  background: linear-gradient(120deg, var(--color-charcoal), #2e2a26);
+  box-shadow: 0 12px 26px rgba(37, 34, 30, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* ---------- C13. 标签栏：激活 tab 加彩色指示点 ---------- */
+.workspace-tab.is-active::before,
+.auth-tab.is-active::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-deep-ember);
+}
+
+/* ---------- C14. reduced-motion：C 方向新增的循环动画降级 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .preview-main,
+  .preview-float {
+    animation: none !important;
+    transform: rotate(-2deg) !important;
+  }
+}
