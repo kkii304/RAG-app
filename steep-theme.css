@@ -35,6 +35,52 @@
     rgba(37, 34, 30, 0.18) 0 10px 48px 0;
   --shadow-subtle: rgba(37, 34, 30, 0.04) 0 1px 0 0;
   --radius: 8px;
+
+  /* ---- Motion tokens (Emil Kowalski / aiforui.dev) ----
+     入场统一用 ease-out，绝不用 ease-in；只动 transform / opacity。 */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-press: 120ms;
+  --dur-ui: 180ms;
+  --dur-panel: 300ms;
+  --dur-enter: 400ms;
+
+  /* ---- Spatial system (impeccable /layout)：4 单位刻度 ----
+     用有节奏的间距替代散乱的一off值；tight 与 generous 交替形成韵律。 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* 圆角层级：按信息层级区分，不再所有卡片一个值 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* 阴影层级：0=贴地 1=卡片 2=悬浮 3=弹层 */
+  --elev-0: none;
+  --elev-1: 0 1px 2px rgba(37, 34, 30, 0.04), 0 2px 8px rgba(37, 34, 30, 0.05);
+  --elev-2: 0 4px 14px rgba(89, 75, 68, 0.10), 0 1px 3px rgba(89, 75, 68, 0.06);
+  --elev-3: 0 18px 44px rgba(89, 75, 68, 0.16), 0 4px 12px rgba(89, 75, 68, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  /* 字阶：display 用宋体，UI 用无衬线，层级拉开 */
+  --type-display: clamp(44px, 5.8vw, 82px);
+  --type-h1: clamp(30px, 3.2vw, 44px);
+  --type-h2: clamp(22px, 2.2vw, 30px);
+  --type-h3: 17px;
+  --type-body: 14px;
+  --type-caption: 12px;
+  --type-micro: 11px;
 }
 
 html {
@@ -1314,7 +1360,7 @@ body {
   max-width: 880px;
   margin: 0 auto;
   text-align: center;
-  animation: entryRise 720ms cubic-bezier(0.22, 0.8, 0.28, 1) both;
+  /* 入场改为内部元素错峰（见 MOTION PASS 阶段 3），容器不再整体动画 */
 }
 
 .auth-copy h1 {
@@ -2465,5 +2511,982 @@ textarea {
 
   .section-in-enter {
     animation-name: sectionInForward;
+  }
+}
+
+/* ================================================================== *
+ *  MOTION PASS · 阶段 1：统一 token + 按压反馈
+ *  原则：高频控件只给近不可察的即时反馈；用 ease-out，不用 ease-in。
+ * ================================================================== */
+
+/* 1. 数字不再抖动（计数、统计、状态值） */
+.stagger-stat b,
+.stat-value,
+.kb-stat strong,
+.workspace-header b,
+.nav-badge,
+.doc-count,
+.storage-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 2. 按钮按压反馈：所有主/次按钮与图标按钮，按下瞬间轻微回弹 */
+.button:active:not(:disabled),
+.auth-cta:active,
+.icon-button:active:not(.is-disabled),
+.nav-add-button:active,
+.prompt-suggestions button:active,
+button.button:active {
+  transform: scale(0.97);
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+/* 侧栏导航项本就有 hover 位移，按下时收回成轻微缩放，避免"粘住" */
+.nav-section-button:active:not(.is-disabled) {
+  transform: scale(0.985) translateX(2px);
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+/* 3. 统一基础按钮/图标的过渡曲线到 token（覆盖 app.css 的裸 ease） */
+.button,
+.icon-button,
+.prompt-suggestions button,
+.auth-tab {
+  transition:
+    background var(--dur-ui) var(--ease-out),
+    border-color var(--dur-ui) var(--ease-out),
+    color var(--dur-ui) var(--ease-out),
+    transform var(--dur-ui) var(--ease-out),
+    box-shadow var(--dur-ui) var(--ease-out);
+}
+
+/* 4. 输入框聚焦：柔和的柔和外圈，替代生硬边框 */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: var(--color-deep-ember);
+  box-shadow: 0 0 0 3px rgba(227, 68, 50, 0.12);
+  transition:
+    border-color var(--dur-ui) var(--ease-out),
+    box-shadow var(--dur-ui) var(--ease-out);
+}
+
+/* 5. 焦点可见性：键盘用户始终有清晰焦点环 */
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--color-deep-ember);
+  outline-offset: 2px;
+}
+
+/* 6. 精确指针设备才启用 hover 位移，避免触屏"黏滞 hover" */
+@media (hover: hover) and (pointer: fine) {
+  .document-row:hover,
+  .recent-session-card:hover,
+  .context-card:hover {
+    transform: translateY(-2px);
+    transition:
+      transform var(--dur-ui) var(--ease-out),
+      box-shadow var(--dur-ui) var(--ease-out);
+  }
+}
+
+/* ================================================================== *
+ *  MOTION PASS · 阶段 2：交互状态转场
+ *  tab 下划线滑动、消息入场、面板切换、上传进度、空状态。
+ *  全部 transform / opacity，ease-out，绝不 scale(0)。
+ * ================================================================== */
+
+/* 1. Tab 下划线：从中心展开（伪元素 scaleX），替代生硬的 border 换色 */
+.auth-tab,
+.workspace-tab {
+  position: relative;
+}
+.auth-tab::after,
+.workspace-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-deep-ember);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+.auth-tab.is-active::after,
+.workspace-tab.is-active::after {
+  transform: scaleX(1);
+}
+/* 让原生 border 退场，避免双线 */
+.auth-tab.is-active,
+.workspace-tab.is-active {
+  border-bottom-color: transparent;
+}
+
+/* 2. 消息入场：用户消息从右轻微滑入，回答从下淡入；动态插入即触发 */
+/* 只给"新发送/新生成"的消息加 is-new；历史消息静默渲染，不逐条飞入 */
+.message.user.is-new {
+  animation: messageInUser var(--dur-ui) var(--ease-out) both;
+}
+.message.assistant.is-new {
+  animation: messageInAssistant var(--dur-panel) var(--ease-out) both;
+}
+@keyframes messageInUser {
+  from {
+    opacity: 0;
+    transform: translateX(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+@keyframes messageInAssistant {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 3. 面板切换：内容区淡入上移，配合已有的 section 转场。
+       tab 切换属高频（tens/day），收敛到 180ms、位移仅 8px。 */
+.panel-view,
+.documents-view,
+.ask-view {
+  animation: panelIn var(--dur-ui) var(--ease-out) both;
+}
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 4. 上传进度：把裸 ease 换成 token，并让进度块出现更柔和 */
+.progress-track span {
+  transition: width var(--dur-ui) var(--ease-out);
+}
+.upload-progress {
+  animation: panelIn var(--dur-ui) var(--ease-out) both;
+}
+
+/* 5. Toast：从下方滑入、同侧退出，ease-out 曲线（覆盖 app.css 的 .2s ease） */
+.toast {
+  transition:
+    opacity var(--dur-ui) var(--ease-out),
+    transform var(--dur-ui) var(--ease-out),
+    background var(--dur-ui) var(--ease-out);
+}
+
+/* 6. 引用卡片、回答块：轻微错峰入场（delight 只在高情绪时刻） */
+.citation-list .citation-button {
+  animation: panelIn var(--dur-ui) var(--ease-out) both;
+}
+.citation-list .citation-button:nth-child(2) { animation-delay: 40ms; }
+.citation-list .citation-button:nth-child(3) { animation-delay: 80ms; }
+.citation-list .citation-button:nth-child(4) { animation-delay: 120ms; }
+.citation-list .citation-button:nth-child(n + 5) { animation-delay: 160ms; }
+
+/* 7. 空状态图标：极缓慢的呼吸浮动，让"空"也有生命感（低频、克制） */
+.chat-empty .ask-glyph,
+.empty-state .ask-glyph {
+  animation: gentleFloat 4s var(--ease-in-out) infinite;
+}
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* 8. 数字/计数出现时用 tabular-nums 已是阶段1；这里给状态徽标一个来讯脉冲 */
+.nav-badge:not([hidden]) {
+  animation: badgePulse 1.8s var(--ease-in-out) infinite;
+}
+@keyframes badgePulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+
+/* ================================================================== *
+ *  MOTION PASS · 阶段 3：首屏错峰入场（choreograph）
+ *  非均匀 stagger，ease-out，不阻塞交互；delight 只给首次进入。
+ * ================================================================== */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-story > .brand,
+.auth-copy .eyebrow,
+.auth-copy h1,
+.auth-copy .auth-lead,
+.auth-copy .feature-row,
+.auth-copy .auth-cta,
+.auth-footnote {
+  animation: heroRise var(--dur-enter) var(--ease-out) both;
+}
+/* 非均匀节奏：标题稍作停顿后发力，CTA 与脚注收尾 */
+.auth-story > .brand { animation-delay: 0ms; }
+.auth-copy .eyebrow { animation-delay: 80ms; }
+.auth-copy h1 { animation-delay: 150ms; }
+.auth-copy .auth-lead { animation-delay: 240ms; }
+.auth-copy .feature-row { animation-delay: 310ms; }
+.auth-copy .auth-cta { animation-delay: 380ms; }
+.auth-footnote { animation-delay: 460ms; }
+
+/* 预览卡片：从下方轻微浮现，两张错峰；不用 bounce */
+.preview-card {
+  animation: heroRise 520ms var(--ease-out) both;
+}
+.preview-main { animation-delay: 320ms; }
+.preview-float { animation-delay: 440ms; }
+
+/* 登录卡片：整体轻微浮现，与左栏错峰呼应 */
+.auth-card {
+  animation: heroRise 460ms var(--ease-out) both;
+  animation-delay: 120ms;
+}
+
+/* ================================================================== *
+ *  MOTION PASS · 阶段 4：移动端 + 可访问性（mobile-native）
+ * ================================================================== */
+
+/* 1. 移动端 100vh bug：用 svh 兜底（覆盖 app.css 的纯 vh 声明） */
+.auth-shell,
+.app-shell {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+/* 2. 安全区：全面屏底部/顶部不被刘海与手势条遮挡 */
+.auth-story,
+.auth-panel,
+.sidebar,
+.workspace,
+.standalone-page {
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+
+/* 3. 触屏：去掉默认的蓝色高亮块，改用自定义的即时反馈；输入框不缩放页面 */
+button,
+a,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+input,
+select,
+textarea {
+  font-size: 16px; /* iOS 聚焦时 >=16px 不会自动放大页面 */
+}
+
+/* 4. 触屏上 sticky hover：点过的卡片保留可见的"已选"态而非黏住 hover */
+@media (hover: none) {
+  .document-row:active,
+  .recent-session-card:active,
+  .context-card:active {
+    transform: scale(0.985);
+    transition: transform var(--dur-press) var(--ease-out);
+  }
+}
+
+/* 5. 错峰入场在窄屏降级：只保留首屏元素，避免一屏内多个动画叠加 */
+@media (max-width: 720px) {
+  .auth-copy .feature-row,
+  .auth-copy .auth-cta,
+  .auth-footnote,
+  .preview-card {
+    animation: none;
+  }
+}
+
+/* 6. reduced-motion：这里统一降为温和的淡入，不保留任何位移/循环。
+       与文件上方 1968 行的全局硬归零块叠加，确保新动画也被覆盖。 */
+@media (prefers-reduced-motion: reduce) {
+  .message.user.is-new,
+  .message.assistant.is-new,
+  .panel-view,
+  .documents-view,
+  .ask-view,
+  .auth-copy .eyebrow,
+  .auth-copy h1,
+  .auth-copy .auth-lead,
+  .auth-card,
+  .preview-card,
+  .chat-empty .ask-glyph,
+  .nav-badge:not([hidden]),
+  .citation-list .citation-button {
+    animation: none !important;
+  }
+}
+
+/* ================================================================== *
+ *  VISUAL REFACTOR · 全站视觉重构（refinement：保留渐变毛玻璃身份）
+ *  方法论：impeccable /layout（squint test / 分组 / 节奏 / 密度）
+ *          + /bolder（放大胆）+ /polish，结合 emilkowalski 动效。
+ *  覆盖层放在最后，统一散乱的硬编码值到 token 体系。
+ * ================================================================== */
+
+/* ---------- 1. 字阶：拉开层级，display 更大更紧 ---------- */
+.workspace-header h1,
+.auth-copy h1,
+.section-page-head h1 {
+  font-size: var(--type-h1);
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+.auth-copy h1 { font-size: var(--type-display); }
+.glass-panel h2,
+.panel-title-row h2 { font-size: var(--type-h2); letter-spacing: -0.03em; }
+.section-heading h2 { font-size: var(--type-h2); }
+
+/* 正文行宽上限：避免长行，符合 ui-cheatsheet 的 65ch 建议 */
+.auth-lead,
+.workspace-header p,
+.answer-body,
+.formatted-answer {
+  max-width: 65ch;
+}
+
+/* ---------- 2. 卡片分层：主次有别，不再千篇一律 ---------- */
+/* 主卡片（工作区/主题/笔记/协作）：更大圆角 + elev-2 */
+.workspace-card,
+.topic-card,
+.note-card,
+.recent-session-card,
+.collab-list-card,
+.collab-side-card {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elev-2);
+  transition:
+    transform var(--dur-ui) var(--ease-out),
+    box-shadow var(--dur-ui) var(--ease-out),
+    border-color var(--dur-ui) var(--ease-out);
+}
+/* 悬浮卡片：elev-3，明确的"可交互"信号 */
+.workspace-card:hover,
+.topic-card:hover,
+.note-card:hover,
+.recent-session-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--elev-3);
+}
+/* 列表行（文档/成员/会话/邀请/主题文档）：贴地 + 细分隔，靠 proximity 分组 */
+.document-row,
+.member-row,
+.invite-row,
+.conversation-item,
+.topic-document-row,
+.retrieval-item {
+  border-radius: var(--radius-md);
+  box-shadow: var(--elev-0);
+  transition:
+    background var(--dur-ui) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+.document-row:hover,
+.member-row:hover,
+.conversation-item:hover {
+  background: rgba(255, 246, 240, 0.72);
+  transform: translateX(2px);
+}
+/* 大容器面板：中圆角 + elev-2 */
+.glass-panel,
+.upload-panel,
+.library-panel,
+.chat-card,
+.collab-editor-card,
+.auth-card,
+.modal-card {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elev-2);
+}
+/* 玻璃质感升级：更细腻的双层边框 + 柔和内高光 */
+.glass-panel,
+.upload-panel,
+.library-panel,
+.chat-card,
+.auth-card {
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    var(--elev-2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(22px) saturate(140%);
+}
+
+/* ---------- 3. 间距节奏：tight 与 generous 交替 ---------- */
+.workspace-header { padding: var(--space-12) 0 var(--space-6); }
+.workspace { padding: 0 var(--space-12) var(--space-16); }
+.section-heading { margin: var(--space-10) 0 var(--space-3); }
+.workspace-card-list,
+.topic-grid { gap: var(--space-3); }
+.panel-title-row { gap: var(--space-5); }
+.glass-panel { padding: var(--space-6); }
+
+/* 卡片内部：紧凑节奏 */
+.workspace-card { padding: var(--space-3) var(--space-4); gap: var(--space-3); }
+.topic-card,
+.note-card { padding: var(--space-5); }
+.document-row { padding: var(--space-3) var(--space-4); }
+
+/* ---------- 4. 侧栏分组：更清晰的层级与激活态 ---------- */
+.sidebar { background: rgba(255, 250, 246, 0.82); }
+.sidebar-section-title {
+  margin: var(--space-6) var(--space-2) var(--space-2);
+  font-size: var(--type-micro);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.kb-item,
+.nav-section-button,
+.sidebar-conversation-list .conversation-item {
+  border-radius: var(--radius-md);
+}
+.kb-item.is-active,
+.nav-section-button.is-active,
+.sidebar-conversation-list .conversation-item.is-active {
+  background: linear-gradient(90deg, rgba(227, 68, 50, 0.1), rgba(255, 246, 240, 0.7));
+  box-shadow: inset 2px 0 0 var(--color-deep-ember);
+}
+/* 激活导航左侧强调条 + 轻微位移，给方向感 */
+.nav-section-button.is-active { transform: translateX(2px); }
+
+/* ---------- 5. 徽标/标签：pill 化，柔化 ---------- */
+.status-badge,
+.doc-tag,
+.online-pill {
+  border-radius: var(--radius-pill);
+  padding: 3px 9px;
+  font-size: var(--type-micro);
+  letter-spacing: 0.01em;
+}
+
+/* ---------- 6. 输入框：更大圆角 + 聚焦光晕 ---------- */
+input,
+select,
+textarea {
+  border-radius: var(--radius-md);
+  transition:
+    border-color var(--dur-ui) var(--ease-out),
+    box-shadow var(--dur-ui) var(--ease-out);
+}
+.search-input,
+.document-toolbar input,
+.document-toolbar select {
+  border-radius: var(--radius-pill);
+}
+
+/* ---------- 7. 按钮层级：主按钮更实，次按钮更轻 ---------- */
+.button-primary,
+.auth-cta {
+  border-radius: var(--radius-md);
+  box-shadow: 0 6px 16px rgba(37, 34, 30, 0.16);
+}
+.button-secondary { border-radius: var(--radius-md); }
+.icon-button { border-radius: var(--radius-md); }
+
+/* ---------- 8. 提问 suggestions：pill 化，可点性更强 ---------- */
+.prompt-suggestions button {
+  border-radius: var(--radius-pill);
+  padding: 9px 14px;
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    border-color var(--dur-ui) var(--ease-out),
+    background var(--dur-ui) var(--ease-out),
+    color var(--dur-ui) var(--ease-out);
+}
+
+/* ---------- 9. 引用卡片：层级更清晰 ---------- */
+.retrieval-item {
+  border-left: 3px solid var(--color-deep-ember);
+  padding: var(--space-3) var(--space-4);
+}
+.retrieval-item header strong { font-size: var(--type-body); }
+.citation-button {
+  border-radius: var(--radius-md);
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    border-color var(--dur-ui) var(--ease-out),
+    background var(--dur-ui) var(--ease-out);
+}
+
+/* ---------- 10. 动效融合：卡片入场（review-animations 复核后收敛） ----------
+   这些列表每次切页都会看到（tens/day），按 Emil 频率表应"大幅减少"：
+   仅首屏一次轻淡入、无位移、无大 stagger，避免每次切页都等动画。 */
+@keyframes cardSettle {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.workspace-card-list .workspace-card,
+.topic-grid .topic-card {
+  animation: cardSettle 200ms var(--ease-out) both;
+}
+/* 去掉错峰：高频列表错峰会让人等待，违背"高频即减动效"原则 */
+
+/* ---------- 11. reduced-motion：新动画同样降级 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .workspace-card-list .workspace-card,
+  .topic-grid .topic-card {
+    animation: none !important;
+  }
+}
+
+/* ================================================================== *
+ *  DIRECTION C · 不对称混搭（去 AI 感 / ins 风 / 元素丰富）
+ *  原则：叠加不推翻——保留全部动效 token、圆角、入场动画、按压反馈。
+ *  只改构图与装饰，不动任何 JS 逻辑与既有 class。
+ * ================================================================== */
+
+/* ---------- C1. 首屏非对称双栏（≥1101px，移动端保持原样） ---------- */
+@media (min-width: 1101px) {
+  /* 标题块整体居中（用户要求） */
+  .auth-story {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 96px 6vw 70px;
+  }
+  .auth-copy {
+    text-align: center;
+    width: min(880px, 100%);
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  .auth-copy h1 {
+    margin-inline: auto;
+    max-width: 880px;
+    font-size: clamp(48px, 5.8vw, 82px);
+    letter-spacing: -0.055em;
+  }
+  .auth-lead { margin-inline: auto; max-width: 660px; }
+  .feature-row { justify-content: center; }
+  .auth-footnote { text-align: center; }
+
+  /* 错落卡片改为背景装饰：绝对定位到首屏两侧，不占据布局、不影响居中。
+     pointer-events:none 保证不挡交互；低透明度避免抢标题。 */
+  .knowledge-preview {
+    display: block;
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    margin: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .preview-orbit { display: none; }
+  .preview-main {
+    right: 4%;
+    top: 14%;
+    width: min(300px, 22vw);
+    padding: 18px;
+    opacity: 0.42;
+    transform: rotate(-5deg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--elev-2);
+    animation:
+      heroRise 620ms var(--ease-out) 320ms both,
+      previewFloatA 7s var(--ease-in-out) 1s infinite;
+  }
+  .preview-float {
+    left: 4%;
+    bottom: 16%;
+    right: auto;
+    padding: 12px 16px;
+    opacity: 0.42;
+    transform: rotate(6deg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--elev-2);
+    animation:
+      heroRise 620ms var(--ease-out) 440ms both,
+      previewFloatB 6s var(--ease-in-out) 1.2s infinite;
+  }
+  .knowledge-preview::after {
+    content: "3 条引用 · 可追溯";
+    position: absolute;
+    right: 8%;
+    bottom: 12%;
+    padding: 8px 14px;
+    border-radius: var(--radius-pill);
+    background: var(--color-sky-wash);
+    color: var(--color-cobalt-link);
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0.6;
+    transform: rotate(-7deg);
+    box-shadow: var(--elev-1);
+    animation: heroRise 620ms var(--ease-out) 560ms both;
+  }
+  .preview-line { border-radius: var(--radius-pill); }
+  .preview-answer {
+    border-radius: var(--radius-md);
+    border: 0;
+    padding: 12px 14px;
+  }
+  .status-dot { border-radius: 50%; }
+  /* 正文层提到卡片之上，保证可读性 */
+  .auth-copy,
+  .auth-footnote { position: relative; z-index: 1; }
+}
+
+/* 浮层卡片的缓慢呼吸（错落旋转的延续，不用 bounce） */
+@keyframes previewFloatA {
+  0%, 100% { transform: rotate(-4deg) translateY(0); }
+  50% { transform: rotate(-3deg) translateY(-8px); }
+}
+@keyframes previewFloatB {
+  0%, 100% { transform: rotate(5deg) translateY(0); }
+  50% { transform: rotate(6deg) translateY(7px); }
+}
+
+/* ---------- C2. 首屏 eyebrow 去 AI 感：加彩色圆点徽章 ---------- */
+.auth-copy .eyebrow,
+.section-page-head .eyebrow,
+.workspace-header .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.auth-copy .eyebrow::before,
+.section-page-head .eyebrow::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-deep-ember);
+  box-shadow: 0 0 0 4px rgba(227, 68, 50, 0.12);
+}
+
+/* ---------- C3. 标题重点词强调：给"知识"上色（frontend-design 允许的单点 bold） ---------- */
+.auth-copy h1 em,
+.auth-copy h1 .accent {
+  font-style: normal;
+  color: var(--color-deep-ember);
+}
+
+/* ---------- C4. 工作区目录：按用户要求恢复原样（未做错落化） ----------
+   个人/团队工作区卡片保持等宽、无错位、无菱形徽章、无首卡渐变。
+   之前 VISUAL REFACTOR 的圆角/阴影/入场动效照常保留。 */
+
+/* ---------- C5. 主题卡 Masonry 式错落（保留圆角/阴影/入场） ---------- */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  align-items: start;
+  gap: 18px;
+}
+/* 主题卡统一高度对齐（移除原奇偶错落，避免与卡片上浮冲突）；
+   卡片上浮/阴影由末尾 CARD ELEVATION 覆盖层统一处理。 */
+.topic-grid .topic-card {
+  border-radius: var(--radius-lg);
+  min-height: 150px;
+}
+/* 主题卡顶部加装饰色条（丰富元素，去单调） */
+.topic-card::before {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--color-deep-ember);
+  margin-bottom: 12px;
+}
+.topic-card:nth-child(3n + 2)::before { background: var(--color-cobalt-link); }
+.topic-card:nth-child(3n)::before { background: var(--color-forest); }
+
+/* ---------- C6. 统计条：彩色数字徽章（丰富元素） ---------- */
+.stat-strip > div {
+  position: relative;
+  padding-left: 14px;
+}
+.stat-strip > div::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+  background: var(--color-deep-ember);
+}
+.stat-strip > div:nth-child(2)::before { background: var(--color-cobalt-link); }
+.stat-strip > div:nth-child(3)::before { background: var(--color-forest); }
+.stat-strip > div:nth-child(4)::before { background: var(--color-teal-dusk); }
+
+/* ---------- C7. 侧栏导航图标：彩色徽章化（丰富元素 + 去单调） ---------- */
+.nav-section-button .nav-glyph {
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.6);
+  transition:
+    background var(--dur-ui) var(--ease-out),
+    transform var(--dur-ui) var(--ease-out);
+}
+/* 每个导航项不同色调，像 App 图标 */
+.nav-section-button[data-main-section="workspaces"] .nav-glyph { color: var(--color-deep-ember); }
+.nav-section-button[data-main-section="knowledge"] .nav-glyph { color: var(--color-cobalt-link); }
+.nav-section-button[data-main-section="topics"] .nav-glyph { color: var(--color-forest); }
+.nav-section-button[data-main-section="notes"] .nav-glyph { color: var(--color-teal-dusk); }
+.nav-section-button[data-main-section="models"] .nav-glyph { color: var(--color-pencil); }
+/* 激活时图标徽章填充颜色 */
+.nav-section-button.is-active .nav-glyph {
+  background: var(--color-deep-ember);
+  color: var(--color-paper);
+  transform: scale(1.06);
+}
+.nav-section-button.is-active[data-main-section="knowledge"] .nav-glyph { background: var(--color-cobalt-link); }
+.nav-section-button.is-active[data-main-section="topics"] .nav-glyph { background: var(--color-forest); }
+.nav-section-button.is-active[data-main-section="notes"] .nav-glyph { background: var(--color-teal-dusk); }
+
+/* ---------- C8. 页面标题装饰：标题左侧彩色竖条 + 编号感 ---------- */
+.section-page-head h1,
+.workspace-header h1 {
+  position: relative;
+  padding-left: 16px;
+}
+.section-page-head h1::before,
+.workspace-header h1::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.12em;
+  bottom: 0.12em;
+  width: 5px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(180deg, var(--color-deep-ember), var(--color-ember-red));
+}
+
+/* ---------- C9. 收敛"卡片套卡片"：主题页大容器弱化 ---------- */
+.topic-page-panel {
+  background: linear-gradient(135deg, rgba(255, 246, 240, 0.4), rgba(255, 255, 255, 0.5));
+  border-style: dashed;
+  border-color: rgba(215, 214, 212, 0.8);
+}
+
+/* ---------- C10. 笔记卡丰富度：左侧彩色条 + 悬浮强调 ---------- */
+.note-card {
+  position: relative;
+  overflow: hidden;
+}
+.note-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--color-cobalt-link);
+}
+.note-card:nth-child(3n + 2)::before { background: var(--color-forest); }
+.note-card:nth-child(3n)::before { background: var(--color-deep-ember); }
+
+/* ---------- C11. 空状态：装饰性图标徽章（丰富元素，去空洞感） ---------- */
+.empty-mark,
+.chat-empty .ask-glyph {
+  position: relative;
+  border-radius: 18px;
+  box-shadow: 0 0 0 8px rgba(227, 68, 50, 0.06), 0 0 0 16px rgba(227, 68, 50, 0.03);
+}
+
+/* ---------- C12. 主按钮：渐变 + 光晕，去纯黑生硬感 ---------- */
+.button-primary,
+.auth-cta {
+  background: linear-gradient(120deg, var(--color-ink), var(--color-charcoal));
+  box-shadow: 0 8px 20px rgba(37, 34, 30, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.button-primary:hover,
+.auth-cta:hover {
+  background: linear-gradient(120deg, var(--color-charcoal), #2e2a26);
+  box-shadow: 0 12px 26px rgba(37, 34, 30, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* ---------- C13. 标签栏：激活 tab 加彩色指示点 ---------- */
+.workspace-tab.is-active::before,
+.auth-tab.is-active::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--color-deep-ember);
+}
+
+/* ---------- C14. reduced-motion：C 方向新增的循环动画降级 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .preview-main,
+  .preview-float {
+    animation: none !important;
+    transform: rotate(-2deg) !important;
+  }
+}
+
+/* ================================================================== *
+ *  CARD TINTS · 卡片浅色底色（与背景渐变搭配的有色玻璃）
+ *  低饱和半透明，叠加在 backdrop-filter 之上；保持圆角/阴影/动效。
+ * ================================================================== */
+
+/* 工作区目录：个人=暖 cream，团队=天蓝 */
+.workspace-directory .directory-panel:nth-child(1) {
+  background: linear-gradient(150deg, rgba(255, 246, 240, 0.82), rgba(255, 253, 252, 0.55));
+}
+.workspace-directory .directory-panel:nth-child(2) {
+  background: linear-gradient(150deg, rgba(220, 234, 255, 0.7), rgba(255, 253, 252, 0.55));
+}
+
+/* 邀请中心：收到=薄荷绿，发出=淡赭粉 */
+.invite-center .invite-panel:nth-child(1) {
+  background: linear-gradient(150deg, rgba(240, 246, 223, 0.78), rgba(255, 253, 252, 0.55));
+}
+.invite-center .invite-panel:nth-child(2) {
+  background: linear-gradient(150deg, rgba(255, 235, 228, 0.72), rgba(255, 253, 252, 0.55));
+}
+
+/* 工作区两栏：上传=天蓝，资料=薄荷绿 */
+.documents-grid .upload-panel {
+  background: linear-gradient(155deg, rgba(220, 234, 255, 0.62), rgba(255, 253, 252, 0.62));
+}
+.documents-grid .library-panel {
+  background: linear-gradient(155deg, rgba(240, 246, 223, 0.62), rgba(255, 253, 252, 0.62));
+}
+
+/* 问答区：对话卡=暖 cream，会话卡=淡天蓝 */
+.ask-layout .chat-card {
+  background: linear-gradient(160deg, rgba(255, 246, 240, 0.66), rgba(255, 253, 252, 0.66));
+}
+.ask-layout .recent-session-card {
+  background: linear-gradient(160deg, rgba(220, 234, 255, 0.6), rgba(255, 253, 252, 0.66));
+}
+
+/* 主题卡：三色轮换（赭粉 / 天蓝 / 薄荷） */
+.topic-grid .topic-card:nth-child(3n + 1) {
+  background: linear-gradient(150deg, rgba(255, 235, 228, 0.7), rgba(255, 253, 252, 0.7));
+}
+.topic-grid .topic-card:nth-child(3n + 2) {
+  background: linear-gradient(150deg, rgba(220, 234, 255, 0.66), rgba(255, 253, 252, 0.7));
+}
+.topic-grid .topic-card:nth-child(3n) {
+  background: linear-gradient(150deg, rgba(240, 246, 223, 0.7), rgba(255, 253, 252, 0.7));
+}
+
+/* 笔记卡：三色轮换 */
+.note-card:nth-child(3n + 1) {
+  background: linear-gradient(150deg, rgba(240, 246, 223, 0.68), rgba(255, 253, 252, 0.7));
+}
+.note-card:nth-child(3n + 2) {
+  background: linear-gradient(150deg, rgba(255, 235, 228, 0.66), rgba(255, 253, 252, 0.7));
+}
+.note-card:nth-child(3n) {
+  background: linear-gradient(150deg, rgba(220, 234, 255, 0.66), rgba(255, 253, 252, 0.7));
+}
+
+/* 模型页与工作区管理页的通用面板：轻微色调区分 */
+.glass-grid .directory-panel,
+.invite-center .invite-panel,
+.documents-grid .glass-panel,
+.ask-layout .chat-card,
+.ask-layout .recent-session-card {
+  border-color: rgba(255, 255, 255, 0.9);
+}
+/* 卡片内部子元素保持白底，确保文字对比度与可读性 */
+.directory-panel .workspace-card,
+.invite-panel .invite-row,
+.library-panel .document-row,
+.chat-card .message.user div {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+/* ================================================================== *
+ *  CARD ELEVATION · 卡片静态轻微上浮 + 更立体阴影（更突出）
+ *  静态抬起 2px、hover 抬起 5px；只动 transform/box-shadow，保留底色/圆角/动效。
+ * ================================================================== */
+:root {
+  --elev-float: 0 10px 26px rgba(89, 75, 68, 0.13),
+    0 3px 8px rgba(89, 75, 68, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --elev-float-hover: 0 20px 44px rgba(89, 75, 68, 0.2),
+    0 6px 14px rgba(89, 75, 68, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+/* 主要卡片容器：静态上浮 2px + 立体阴影 */
+.workspace-directory .directory-panel,
+.invite-center .invite-panel,
+.upload-panel,
+.library-panel,
+.ask-layout .chat-card,
+.ask-layout .recent-session-card,
+.topic-card,
+.note-card,
+.collab-list-card,
+.collab-editor-card,
+.collab-side-card,
+.workspace-card {
+  transform: translateY(-2px);
+  box-shadow: var(--elev-float);
+  transition:
+    transform var(--dur-ui) var(--ease-out),
+    box-shadow var(--dur-ui) var(--ease-out),
+    background var(--dur-ui) var(--ease-out);
+}
+
+/* hover 再抬升一档，形成明确的"可交互"反馈 */
+@media (hover: hover) and (pointer: fine) {
+  .workspace-directory .directory-panel:hover,
+  .invite-center .invite-panel:hover,
+  .upload-panel:hover,
+  .library-panel:hover,
+  .ask-layout .chat-card:hover,
+  .ask-layout .recent-session-card:hover,
+  .topic-card:hover,
+  .note-card:hover,
+  .collab-list-card:hover,
+  .collab-editor-card:hover,
+  .collab-side-card:hover,
+  .workspace-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--elev-float-hover);
+  }
+}
+
+/* 注意：cardSettle/heroRise 入场动画同样改 transform，动画结束后由
+   animation-fill-mode:both 保持终态；此处静态 transform 作为兜底，
+   动画期间以 keyframes 为准，不冲突。 */
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-directory .directory-panel,
+  .invite-center .invite-panel,
+  .upload-panel,
+  .library-panel,
+  .ask-layout .chat-card,
+  .ask-layout .recent-session-card,
+  .topic-card,
+  .note-card,
+  .collab-list-card,
+  .collab-editor-card,
+  .collab-side-card,
+  .workspace-card {
+    transform: none;
   }
 }
