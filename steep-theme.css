@@ -3490,3 +3490,19 @@ textarea {
     transform: none;
   }
 }
+
+/* ================================================================== *
+ *  LAYOUT FIX · 知识库页内容区右侧留白
+ *  根因：app.css 给 .panel-view 设了 max-width:1180px，而工作区管理等页
+ *  用的是 .glass-grid（不受限），导致宽屏下知识库页右侧空一大片。
+ *  修复：解除该约束，让内容区跟随 .workspace 宽度（1440px 上限）。
+ * ================================================================== */
+.panel-view {
+  max-width: none;
+}
+/* 宽屏下让两栏稍微舒展，但仍保持可读的卡片比例 */
+@media (min-width: 1400px) {
+  .documents-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
