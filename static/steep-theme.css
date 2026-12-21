@@ -3057,89 +3057,95 @@ textarea {
 
 /* ---------- C1. 首屏非对称双栏（≥1101px，移动端保持原样） ---------- */
 @media (min-width: 1101px) {
+  /* 标题块整体居中（用户要求） */
   .auth-story {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    grid-template-areas: "copy preview";
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    text-align: left;
-    column-gap: 32px;
-    padding: 96px 5vw 70px;
+    justify-content: center;
+    text-align: center;
+    padding: 96px 6vw 70px;
   }
   .auth-copy {
-    grid-area: copy;
-    text-align: left;
-    width: 100%;
-    max-width: 620px;
-    margin: 0;
+    text-align: center;
+    width: min(880px, 100%);
+    max-width: 880px;
+    margin: 0 auto;
   }
   .auth-copy h1 {
-    margin-inline: 0;
-    max-width: 620px;
-    font-size: clamp(46px, 4.6vw, 72px);
+    margin-inline: auto;
+    max-width: 880px;
+    font-size: clamp(48px, 5.8vw, 82px);
     letter-spacing: -0.055em;
   }
-  .auth-lead { margin-inline: 0; max-width: 34ch; }
-  .feature-row { justify-content: flex-start; }
-  .auth-footnote { text-align: left; }
+  .auth-lead { margin-inline: auto; max-width: 660px; }
+  .feature-row { justify-content: center; }
+  .auth-footnote { text-align: center; }
 
-  /* 启用错落浮层卡片 */
+  /* 错落卡片改为背景装饰：绝对定位到首屏两侧，不占据布局、不影响居中。
+     pointer-events:none 保证不挡交互；低透明度避免抢标题。 */
   .knowledge-preview {
-    grid-area: preview;
     display: block;
-    min-height: 440px;
+    position: absolute;
+    inset: 0;
+    min-height: 0;
     margin: 0;
+    pointer-events: none;
+    z-index: 0;
   }
-  .preview-orbit { display: none; } /* 用错落卡片替代同心圆 */
-
-  /* 主卡片：放大 + 轻微旋转，成为记忆点 */
+  .preview-orbit { display: none; }
   .preview-main {
-    right: 8%;
-    top: 8%;
-    width: min(400px, 92%);
-    padding: 26px;
-    transform: rotate(-4deg);
+    right: 4%;
+    top: 14%;
+    width: min(300px, 22vw);
+    padding: 18px;
+    opacity: 0.42;
+    transform: rotate(-5deg);
     border-radius: var(--radius-lg);
-    box-shadow: var(--elev-3);
+    box-shadow: var(--elev-2);
     animation:
       heroRise 620ms var(--ease-out) 320ms both,
       previewFloatA 7s var(--ease-in-out) 1s infinite;
   }
-  /* 浮层小卡片：反向旋转、错开位置，制造错落感 */
   .preview-float {
-    right: 0%;
-    bottom: 14%;
-    padding: 16px 20px;
-    transform: rotate(5deg);
+    left: 4%;
+    bottom: 16%;
+    right: auto;
+    padding: 12px 16px;
+    opacity: 0.42;
+    transform: rotate(6deg);
     border-radius: var(--radius-lg);
-    box-shadow: var(--elev-3);
+    box-shadow: var(--elev-2);
     animation:
       heroRise 620ms var(--ease-out) 440ms both,
       previewFloatB 6s var(--ease-in-out) 1.2s infinite;
   }
-  /* 装饰：第三张更小的卡片，丰富层次 */
   .knowledge-preview::after {
     content: "3 条引用 · 可追溯";
     position: absolute;
-    left: 6%;
-    top: 20%;
-    padding: 10px 16px;
+    right: 8%;
+    bottom: 12%;
+    padding: 8px 14px;
     border-radius: var(--radius-pill);
     background: var(--color-sky-wash);
     color: var(--color-cobalt-link);
     font-size: 12px;
     font-weight: 600;
-    transform: rotate(-8deg);
-    box-shadow: var(--elev-2);
+    opacity: 0.6;
+    transform: rotate(-7deg);
+    box-shadow: var(--elev-1);
     animation: heroRise 620ms var(--ease-out) 560ms both;
   }
   .preview-line { border-radius: var(--radius-pill); }
   .preview-answer {
     border-radius: var(--radius-md);
     border: 0;
-    padding: 14px 16px;
+    padding: 12px 14px;
   }
   .status-dot { border-radius: 50%; }
+  /* 正文层提到卡片之上，保证可读性 */
+  .auth-copy,
+  .auth-footnote { position: relative; z-index: 1; }
 }
 
 /* 浮层卡片的缓慢呼吸（错落旋转的延续，不用 bounce） */
@@ -3177,55 +3183,9 @@ textarea {
   color: var(--color-deep-ember);
 }
 
-/* ---------- C4. 工作区目录错落化（保留圆角/阴影/动效） ---------- */
-.glass-grid.workspace-directory {
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  align-items: start;
-  gap: 20px;
-}
-/* 第二个面板下沉，制造错落节奏 */
-.glass-grid.workspace-directory .directory-panel:nth-child(2) {
-  margin-top: 28px;
-}
-/* 面板标题区：eyebrow 改为 numbered 徽章感，去 AI 大写套路 */
-.directory-panel .eyebrow,
-.invite-panel .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  color: var(--color-pencil);
-}
-.directory-panel .eyebrow::before,
-.invite-panel .eyebrow::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 2px;
-  background: var(--color-deep-ember);
-  transform: rotate(45deg);
-}
-/* 团队面板用不同色徽章区分（彩色元素，非纯灰） */
-.directory-panel:nth-child(2) .eyebrow::before {
-  background: var(--color-cobalt-link);
-}
-.invite-center .invite-panel:nth-child(2) .eyebrow::before {
-  background: var(--color-forest);
-}
-
-/* 工作区卡片：首张更大更突出，保留圆角 elev 与按压反馈 */
-.workspace-card-list .workspace-card:first-child {
-  padding: 16px;
-  min-height: 76px;
-  background: linear-gradient(100deg, rgba(227, 68, 50, 0.05), rgba(255, 255, 255, 0.6));
-}
-.workspace-card-icon { border-radius: 10px; }
-/* 激活卡片的图标徽章强调 */
-.workspace-card.is-active .workspace-card-icon {
-  background: var(--color-deep-ember);
-  color: var(--color-paper);
-}
+/* ---------- C4. 工作区目录：按用户要求恢复原样（未做错落化） ----------
+   个人/团队工作区卡片保持等宽、无错位、无菱形徽章、无首卡渐变。
+   之前 VISUAL REFACTOR 的圆角/阴影/入场动效照常保留。 */
 
 /* ---------- C5. 主题卡 Masonry 式错落（保留圆角/阴影/入场） ---------- */
 .topic-grid {
